@@ -1,0 +1,70 @@
+import { useEffect, useState } from 'react';
+import { home, type Go } from '../App';
+import { db, getValue, setValue } from '../db';
+import { setVolume } from '../audio';
+import { LETTERS } from '../content';
+
+const problem = () => [2 + Math.floor(Math.random() * 8), 2 + Math.floor(Math.random() * 8)];
+
+/** Parent gate (a multiplication a 4–6 year old can't do), then settings. */
+export default function Parent({ go, onSaved }: { go: Go; onSaved: () => void }) {
+  const [[a, b], setProblem] = useState(problem);
+  const [input, setInput] = useState('');
+  const [wrong, setWrong] = useState(0);
+  const [open, setOpen] = useState(false);
+
+  const submit = () => {
+    if (Number(input) === a * b) return setOpen(true);
+    setInput('');
+    if (wrong + 1 >= 3) { setProblem(problem()); setWrong(0); } else setWrong(wrong + 1);
+  };
+
+  if (open) return <Settings go={go} onSaved={onSaved} />;
+  return (
+    <div className="screen center">
+      <header><button onClick={() => home(go)} aria-label="Quay lại">⬅</button></header>
+      <h1>Dành cho phụ huynh: {a} × {b} = {input || '?'}</h1>
+      <div className="keypad">
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <button key={n} onClick={() => setInput(input + n)}>{n}</button>)}
+        <button onClick={() => setInput(input.slice(0, -1))} aria-label="Xoá">⌫</button>
+        <button onClick={() => setInput(input + 0)}>0</button>
+        <button className="primary" onClick={submit}>OK</button>
+      </div>
+    </div>
+  );
+}
+
+function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
+  const [minutes, setMinutes] = useState(15);
+  const [volume, setVol] = useState(1);
+  const [stats, setStats] = useState({ done: 0, stars: 0, reviews: 0 });
+
+  useEffect(() => {
+    getValue('sessionMinutes').then(setMinutes);
+    getValue('volume').then(setVol);
+    Promise.all([db.progress.toArray(), getValue('starsTotal'), db.reviewSessions.filter((s) => !!s.finishedAt).count()])
+      .then(([ps, bonus, reviews]) => setStats({ done: ps.length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
+  }, []);
+
+  const save = async () => {
+    await setValue('sessionMinutes', minutes);
+    await setValue('volume', volume);
+    setVolume(volume);
+    onSaved();
+    home(go);
+  };
+
+  return (
+    <div className="screen settings">
+      <h1>Cài đặt</h1>
+      <p>Bé đã tô {stats.done}/{LETTERS.length} chữ, {stats.reviews} lần ôn tập, tổng {stats.stars} ⭐.</p>
+      <label>Thời gian mỗi phiên: {minutes} phút
+        <input type="range" min={5} max={30} step={5} value={minutes} onChange={(e) => setMinutes(+e.target.value)} />
+      </label>
+      <label>Âm lượng: {Math.round(volume * 100)}%
+        <input type="range" min={0} max={1} step={0.1} value={volume} onChange={(e) => setVol(+e.target.value)} />
+      </label>
+      <button className="primary" onClick={save}>Lưu và quay lại</button>
+    </div>
+  );
+}

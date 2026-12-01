@@ -1,0 +1,55 @@
+// Web Audio for low latency. Plays ONLY pre-recorded files public/audio/<file>.mp3 (real human voice).
+// No text-to-speech anywhere (docs/chuan-tieng-viet.md mục 5): a missing file plays nothing.
+let ctx: AudioContext | null = null;
+let gain: GainNode;
+let volume = 1;
+const buffers = new Map<string, Promise<AudioBuffer | null>>();
+
+// Chuẩn mục 5: chỉ phát cho bé file đã có người đọc, người duyệt, ngày duyệt (meta.json cạnh file).
+// Bản dev phát mọi file để người lớn nghe và duyệt; bản build chỉ phát file đã duyệt.
+type Meta = { file: string; trangThai: string; nguoiDoc: string | null; nguoiDuyet: string | null; ngayDuyet: string | null };
+const metas = import.meta.glob<Meta[]>('/public/audio/**/meta.json', { import: 'default', eager: true });
+const approved = new Set(Object.values(metas).flat()
+  .filter((m) => m.trangThai === 'da-duyet' && m.nguoiDoc && m.nguoiDuyet && m.ngayDuyet)
+  .map((m) => m.file.replace(/\.mp3$/, '')));
+export const canPlay = (file: string) => import.meta.env.DEV || approved.has(file);
+
+/** Browsers only allow audio after a user gesture: call on the first touch. */
+export function unlockAudio() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    gain = ctx.createGain();
+    gain.gain.value = volume;
+    gain.connect(ctx.destination);
+  }
+  ctx.resume();
+}
+
+export function setVolume(v: number) {
+  volume = v;
+  if (ctx) gain.gain.value = v;
+}
+
+function load(file: string) {
+  if (!buffers.has(file)) {
+    buffers.set(file, fetch(`/audio/${file}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      .then((b) => ctx!.decodeAudioData(b))
+      .catch(() => {
+        if (import.meta.env.DEV) console.warn(`Thiếu file ghi âm: public/audio/${file}.mp3`);
+        return null;
+      }));
+  }
+  return buffers.get(file)!;
+}
+
+/** Play a recorded file, e.g. play('letters/b'). */
+export async function play(file: string) {
+  if (!ctx || !canPlay(file)) return;
+  const buf = await load(file);
+  if (!buf) return;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(gain);
+  src.start();
+}

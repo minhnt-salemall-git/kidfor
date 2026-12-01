@@ -1,0 +1,16 @@
+{
+  "nguon": "SHS Tiếng Việt 1 tập 1 — Kết nối tri thức với cuộc sống (docs/chuan-tieng-viet.md mục 6)",
+  "baiHoc": [
+    { "bai": 1, "noiDung": "A, a", "chu": ["a"], "trang": null },
+    { "bai": 2, "noiDung": "B, b, dấu huyền", "chu": ["b"], "trang": null },
+    { "bai": 3, "noiDung": "C, c, dấu sắc", "chu": ["c"], "trang": null },
+    { "bai": 4, "noiDung": "E, e, Ê, ê", "chu": ["e", "e-circ"], "trang": null },
+    { "bai": 6, "noiDung": "O, o, dấu hỏi", "chu": ["o"], "trang": null },
+    { "bai": 7, "noiDung": "Ô, ô, dấu chấm", "chu": ["o-circ"], "trang": null },
+    { "bai": 9, "noiDung": "Ơ, ơ, dấu ngã", "chu": ["o-horn"], "trang": null }
+  ],
+  "chuaXacMinh": {
+    "ghiChu": "TODO(chuan): Minh điền số bài và số trang từ SHS cho các chữ dưới đây (kể cả bài 8). Tạm xếp theo bảng chữ cái, sau các bài đã đối chiếu.",
+    "chu": ["a-breve", "a-circ", "d", "dd", "g", "h", "i", "k", "l", "m", "n", "p", "q", "r", "s", "t", "u", "u-horn", "v", "x", "y"]
+  }
+}

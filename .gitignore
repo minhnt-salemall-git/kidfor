@@ -1,0 +1,6 @@
+node_modules
+dist
+dev-dist
+docs/references/
+audio-src/
+.playwright-mcp/
