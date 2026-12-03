@@ -120,6 +120,269 @@
         "lợn",
         "ớt"
       ]
+    },
+    "a-breve": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "khăn",
+        "mắt",
+        "răng",
+        "trăng",
+        "bắp",
+        "rắn"
+      ]
+    },
+    "a-circ": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "nấm",
+        "cây",
+        "gấu",
+        "mây",
+        "cân",
+        "ấm"
+      ]
+    },
+    "d": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "dê",
+        "dơi",
+        "dừa",
+        "dao",
+        "dép",
+        "dứa"
+      ]
+    },
+    "dd": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "đèn",
+        "đũa",
+        "đĩa",
+        "đào",
+        "đu đủ",
+        "đồng hồ"
+      ]
+    },
+    "g": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "gà",
+        "gối",
+        "gỗ",
+        "gấu",
+        "gừng",
+        "gương"
+      ]
+    },
+    "h": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "hổ",
+        "hoa",
+        "hươu",
+        "hộp",
+        "hành"
+      ]
+    },
+    "i": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "bi",
+        "vịt",
+        "voi",
+        "gối",
+        "chổi",
+        "dơi"
+      ]
+    },
+    "k": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "kem",
+        "kẹo",
+        "kéo",
+        "kiến",
+        "kính"
+      ]
+    },
+    "l": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "lá",
+        "lê",
+        "lợn",
+        "lều",
+        "lọ",
+        "len"
+      ]
+    },
+    "m": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "mèo",
+        "mũ",
+        "mẹ",
+        "mắt",
+        "tôm",
+        "cơm"
+      ]
+    },
+    "n": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "na",
+        "nơ",
+        "nấm",
+        "nến",
+        "nón",
+        "nồi"
+      ]
+    },
+    "p": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "pin",
+        "bắp",
+        "hộp",
+        "dép",
+        "búp bê"
+      ]
+    },
+    "q": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "quà",
+        "quạt",
+        "quả",
+        "quần",
+        "quạ"
+      ]
+    },
+    "r": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "rùa",
+        "rổ",
+        "rắn",
+        "rau",
+        "răng"
+      ]
+    },
+    "s": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "sóc",
+        "sữa",
+        "sao",
+        "sách",
+        "sò"
+      ]
+    },
+    "t": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "tôm",
+        "tủ",
+        "táo",
+        "tai",
+        "ớt",
+        "bút"
+      ]
+    },
+    "u": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "cua",
+        "mũ",
+        "rùa",
+        "tủ",
+        "bút"
+      ]
+    },
+    "u-horn": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "sữa",
+        "dừa",
+        "ngựa",
+        "bướm",
+        "gừng",
+        "dứa"
+      ]
+    },
+    "v": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "voi",
+        "ve",
+        "vịt",
+        "vẹt",
+        "vở",
+        "võng"
+      ]
+    },
+    "x": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "xe",
+        "xoài",
+        "xôi",
+        "xẻng"
+      ]
+    },
+    "y": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "cây",
+        "mây",
+        "váy",
+        "tay",
+        "máy bay"
+      ]
     }
   },
   "dau": {

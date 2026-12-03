@@ -38,6 +38,15 @@ describe('mindmap', () => {
     expect(hit('thỏ', 'o')).toEqual(['ỏ']);
   });
 
+  it('bài q: q luôn đi với u, tô cả khối "qu"; bài y, p tô cả chữ ở cuối tiếng', () => {
+    const hit = (w: string, l: string) => marks(w, l).filter((m) => m.hit).map((m) => m.text);
+    expect(hit('quạt', 'q')).toEqual(['qu']);
+    expect(hit('quà', 'u')).toEqual([]);
+    expect(hit('máy bay', 'y')).toEqual(['y', 'y']);
+    expect(hit('búp bê', 'p')).toEqual(['p']);
+    expect(hit('đu đủ', 'đ')).toEqual(['đ', 'đ']);
+  });
+
   it('chế độ dấu thanh: tô nguyên âm mang dấu của bài', () => {
     const hit = (w: string, t: string) => marks(w, t, 'tone').filter((m) => m.hit).map((m) => m.text);
     expect(hit('gà', 'huyen')).toEqual(['à']);

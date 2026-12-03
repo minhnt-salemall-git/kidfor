@@ -187,3 +187,22 @@ Minh chọn: vẽ SVG theo đợt; Claude soạn nháp danh sách từ (`daXacMi
   không màn nào cuộn trang, 0 ô tràn chữ, khung ô li nằm giữa (lệch 31px khi xoay ngang vì cột nút bên trái);
   tô hết chữ a ở 667×375 và 375×667 → sang trò kéo hình. Test 188/188, `tsc` OK.
 - Không gọi vi-chuan-reviewer: chỉ đổi bố cục CSS, không chạm nét, khung ô li, âm thanh hay chuỗi tiếng Việt.
+
+## Lượt 8 — trò kéo hình cho 21 chữ còn lại (Minh: "chữ ă, â chưa có trò kéo hình, vẫn dùng trò cũ")
+
+- `src/content/mindmap.json`: thêm ă, â, d, đ, g, h, i, k, l, m, n, p, q, r, s, t, u, ư, v, x, y — 4–6 từ mỗi chữ,
+  "Claude soạn nháp… chưa đối chiếu SHS", `daXacMinh: false` (chỉ hiện ở bản dev, chốt phát hành chặn).
+- `src/mindmap.ts` `marks()`: bài q tô cả khối "qu" (q luôn đi với u); test mới trong `src/mindmap.test.ts`
+  (quạt/q, máy bay/y, búp bê/p, đu đủ/đ).
+- 46 ảnh SVG mới (`src/assets/mindmap/`), cùng kiểu đợt 1; dùng lại ảnh cũ khi trùng từ (cây, nấm, dê, gà…).
+- 46 ghi âm TTS speecher.org giọng Universal (`public/audio/words/`, meta `chua-duyet`); bản giọng Lan trong `audio-src/`.
+- Câu hỏi cho giáo viên: ảnh "quả" dễ bị đọc là "cam"; "khăn" (khăn mặt) và "tai", "tay" có rõ không; bài p chỉ có
+  "pin" đứng đầu, còn lại p cuối tiếng (bắp, hộp, dép, búp bê); bài y dùng y cuối tiếng (cây, mây, váy, tay, máy bay).
+- Chạy thử: tô ă, â, q → sơ đồ (ă/ắ, â/ấ, "qu" tô đỏ) → kéo đủ hình → Thưởng. Test 189/189, `tsc` OK.
+
+### Review lượt 8 (vi-chuan-reviewer): ĐẠT cho bản dev (release:check vẫn chặn đúng)
+
+- Đã sửa: bỏ "dù" khỏi bài u (hình cái ô trùng từ "ô" của bài ô; miền Bắc gọi là ô) — xoá duf.svg, duf.mp3, mục meta.
+- Câu hỏi giáo viên: "bắp" (từ miền Nam, phổ thông là "ngô"); "mẹ", "quả", "gỗ", "lọ", "len", "ve", "hành" khó vẽ rõ;
+  dừa/dứa cùng bảng; bài q tô cả "qu" và cách đọc; bài p có dạy cùng "ph" không; bài y toàn y cuối vần (thêm "y tá"?);
+  bài i nhiều i cuối vần; từ có vần bé chưa học tới (trăng, khăn, gấu); nghe duyệt 45 file TTS mới.
