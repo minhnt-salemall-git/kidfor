@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mindmap",
+    "file": "help/mindmap.mp3",
+    "chu": "Kéo hình vào đúng từ",
+    "cachDoc": "Kéo hình vào đúng từ",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "play-again",
+    "file": "help/play-again.mp3",
+    "chu": "Chơi lại",
+    "cachDoc": "Chơi lại",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  }
+]

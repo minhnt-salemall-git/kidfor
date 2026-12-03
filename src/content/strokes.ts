@@ -79,3 +79,25 @@ export const STROKES: Record<string, Stroke[]> = {
   x: [base(arc(0.3, 1, 0.55, 1, 100, -100)), base(arc(1.4, 1, 0.55, 1, 80, 280))],
   y: [base(L(0.1, 1.4, 0.4, 2, 0.4, 0.6), arc(0.8, 0.6, 0.4, 0.6, 180, 360), L(1.2, 2), loopDown(1.2))],
 };
+
+// --- Dấu thanh (mục 4.3): viết SAU CÙNG, khi xong chữ gốc và dấu phụ; nhỏ cỡ 1/2 đơn vị chữ (~1 li) ---
+// TODO(chuan): BẢN NHÁP do Claude dựng theo yêu cầu của Minh (2026-12-03). Chưa đối chiếu điểm đặt bút, hướng đi,
+// độ nghiêng và vị trí dấu với mẫu chữ QĐ 31/2002 / Vở Tập viết 1 — giáo viên duyệt rồi thay `DRAFT` bằng nguồn thật.
+export type ToneKey = 'huyen' | 'sac' | 'hoi' | 'nga' | 'nang';
+const toneStroke = (points: Pt[]): Stroke => ({ kind: 'tone', points, source: DRAFT });
+
+/** Nét dấu thanh đặt trên chữ có các nét `letter`, cách đỉnh chữ ~0,5 li (dấu chấm — nặng — đặt dưới đường kẻ 1). */
+export function toneOn(letter: Stroke[], tone: ToneKey): Stroke {
+  // Tâm ngang theo nét gốc đầu tiên (thân tròn của a, o), không tính nét móc bên phải của a.
+  const base = letter.find((s) => s.kind === 'base')!.points;
+  const all = letter.flatMap((s) => s.points);
+  const c = (Math.min(...base.map((p) => p[0])) + Math.max(...base.map((p) => p[0]))) / 2;
+  const top = Math.max(...all.map((p) => p[1])); // trên cả dấu phụ (mũ ô)
+  switch (tone) {
+    case 'huyen': return toneStroke(L(c - 0.35, top + 1.15, c + 0.15, top + 0.55)); // trên trái → xuống phải
+    case 'sac': return toneStroke(L(c + 0.35, top + 1.15, c - 0.15, top + 0.55)); // trên phải → xuống trái
+    case 'hoi': return toneStroke([...arc(c, top + 1.05, 0.3, 0.25, 160, -60, 12), [c + 0.02, top + 0.5]]); // móc, không chấm
+    case 'nga': return toneStroke(Array.from({ length: 13 }, (_, k): Pt => [c - 0.55 + (1.1 * k) / 12, top + 0.75 + 0.22 * Math.sin((2 * Math.PI * k) / 12)]));
+    case 'nang': return toneStroke(L(c, -0.45, c + 0.02, -0.65)); // chấm dưới chữ, như chấm i
+  }
+}

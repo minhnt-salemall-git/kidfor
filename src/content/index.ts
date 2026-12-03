@@ -1,9 +1,11 @@
 // Gói nội dung: 29 chữ cái, mỗi chữ một từ minh hoạ. Ảnh là emoji tạm; âm thanh là file thu sẵn trong
-// public/audio/ (chưa có file thì im lặng — cấm TTS, docs/chuan-tieng-viet.md mục 5).
+// public/audio/ (chưa có file thì im lặng; không gọi TTS lúc chạy — docs/chuan-tieng-viet.md mục 5).
 import { resample, type Pt } from '../tracing';
-import { STROKES, type Stroke } from './strokes';
+import { telex } from '../mindmap';
+import { STROKES, toneOn, type Stroke, type ToneKey } from './strokes';
 import { toBoard } from './board';
 import lessons from './lessons.json';
+import mindmap from './mindmap.json';
 
 export type { Stroke, StrokeKind } from './strokes';
 export { PRAISE, ENCOURAGE, S, type Line } from './strings';
@@ -11,9 +13,12 @@ export { PRAISE, ENCOURAGE, S, type Line } from './strings';
 export type Word = { id: string; text: string; image: string };
 export type Letter = {
   id: string;
+  /** 'letter' = bài chữ cái; 'tone' = bài dấu thanh (tô cả tiếng, dấu thanh sau cùng). */
+  kind: 'letter' | 'tone';
+  tone?: ToneKey;
   /** Chữ viết thường — chữ bé tô (mục 2). */
   char: string;
-  /** Chữ in hoa — chỉ để nhận mặt chữ, không bắt tô. */
+  /** Chữ in hoa — chỉ để nhận mặt chữ, không bắt tô. Bài dấu: tên dấu ("dấu huyền"). */
   upper: string;
   /** Cách đọc âm như sách, ghi bằng chữ ("bờ", không phải "bê") — mục 5. */
   sound: string;
@@ -64,6 +69,7 @@ export const LESSON_ORDER: string[] = [...lessons.baiHoc.flatMap((b) => b.chu), 
 const nfc = (s: string) => s.normalize('NFC');
 const all: Letter[] = rows.map(([id, char, sound, soundVerified, text, image]) => ({
   id,
+  kind: 'letter' as const,
   char: nfc(char),
   upper: nfc(char.toUpperCase()),
   sound: nfc(sound),
@@ -74,13 +80,60 @@ const all: Letter[] = rows.map(([id, char, sound, soundVerified, text, image]) =
 
 export const LETTERS: Letter[] = LESSON_ORDER.map((id) => all.find((l) => l.id === id)!);
 
+// Bài tô dấu thanh: mỗi dấu trong lessons.json một bài, đứng ngay sau chữ của bài đó. Bé tô cả tiếng: nguyên âm
+// của bài (bài b, c chưa có nguyên âm riêng → dùng a của bài 1), rồi dấu thanh sau cùng (chuẩn mục 4).
+// TODO(chuan): chọn tiếng để tô (à, á, ỏ, ộ, ỡ) là đề xuất của Claude — giáo viên xác nhận theo SHS.
+const VOWEL_IDS = ['a', 'e', 'e-circ', 'o', 'o-circ', 'o-horn'];
+const TONE_MARK: Record<ToneKey, string> = { huyen: '\u0300', sac: '\u0301', hoi: '\u0309', nga: '\u0303', nang: '\u0323' };
+export const TONE_LESSONS: Letter[] = lessons.baiHoc.flatMap((b) => {
+  const dau = (b as { dau?: ToneKey }).dau;
+  if (!dau) return [];
+  const v = all.find((l) => l.id === (VOWEL_IDS.includes(b.chu[0]) ? b.chu[0] : 'a'))!;
+  const char = nfc(v.char.normalize('NFD') + TONE_MARK[dau]);
+  const name = nfc(b.noiDung).match(/dấu \S+/)![0]; // tên dấu đúng như tên bài
+  return [{ id: `dau-${dau}`, kind: 'tone' as const, tone: dau, char, upper: name, sound: name, soundVerified: false, // file tones/*.mp3 chưa duyệt
+    strokes: [...v.strokes, toneOn(v.strokes, dau)], word: { id: `dau-${dau}`, text: char, image: '' } }];
+});
+
+/** Mọi bài theo thứ tự học: chữ cái, và bài dấu ngay sau chữ của bài có dấu đó. */
+export const LESSONS: Letter[] = LETTERS.flatMap((l) => {
+  const bai = lessons.baiHoc.find((b) => b.chu[b.chu.length - 1] === l.id) as { dau?: string } | undefined;
+  const t = bai?.dau && TONE_LESSONS.find((x) => x.tone === bai.dau);
+  return t ? [l, t] : [l];
+});
+
 /** Nét đã quy đổi ra toạ độ bảng tô và lấy mẫu đều — tính một lần khi tải. */
-export const BOARD_STROKES = new Map(LETTERS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));
+export const BOARD_STROKES = new Map(LESSONS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));
 export const SAMPLES = new Map([...BOARD_STROKES].map(([id, ss]) => [id, ss.map((s) => resample(s))]));
 
-export const byId = (id: string) => LETTERS.find((l) => l.id === id)!;
+export const byId = (id: string) => LESSONS.find((l) => l.id === id)!;
 
 /** Xếp các chữ/từ theo thứ tự bài học (nhóm ôn tập không tự sắp lại — mục 6). */
 export const lessonIndex = (id: string) => LESSON_ORDER.indexOf(id);
 
 export type { Pt };
+
+// Trò Sơ đồ từ sau bài chữ (mindmap.json). Bài chưa có danh sách từ thì bỏ qua trò này.
+export type MapWord = { id: string; text: string; image: string };
+/** Một sơ đồ: chữ vừa học hoặc dấu thanh của bài ở giữa, các từ xung quanh. */
+export type Board = { kind: 'letter' | 'tone'; target: string; label: string; audio: string; words: MapWord[] };
+
+const mapImages = import.meta.glob<string>('/src/assets/mindmap/*.svg', { query: '?url', import: 'default', eager: true });
+type MapEntry = { daXacMinh: boolean; tu: string[] };
+const MAP = mindmap as unknown as { chu: Record<string, MapEntry>; dau: Record<string, MapEntry> };
+
+/** Như audio.ts: bản dev hiện cả danh sách chưa đối chiếu SHS để người lớn duyệt; bản build chỉ hiện danh sách đã duyệt. */
+const shown = (e?: MapEntry): MapWord[] =>
+  (e && (import.meta.env.DEV || e.daXacMinh) ? e.tu : []).map((t) => {
+    const id = telex(t);
+    return { id, text: nfc(t), image: mapImages[`/src/assets/mindmap/${id}.svg`] };
+  });
+
+/** Sơ đồ sau khi tô xong một bài: bài chữ → sơ đồ chữ; bài dấu → sơ đồ dấu thanh. */
+export function mindmapBoards(lessonId: string): Board[] {
+  const l = byId(lessonId);
+  const board: Board = l.kind === 'tone'
+    ? { kind: 'tone', target: l.tone!, label: l.upper, audio: `tones/${l.tone}`, words: shown(MAP.dau[l.tone!]) }
+    : { kind: 'letter', target: l.char, label: l.char, audio: `letters/${l.id}`, words: shown(MAP.chu[lessonId]) };
+  return board.words.length ? [board] : [];
+}

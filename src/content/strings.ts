@@ -16,6 +16,8 @@ export const S = {
   later: nfc('Để sau'),
   play: nfc('Chơi ▶'),
   matchTitle: nfc('Nối hình với từ'),
+  mindmapTitle: line('Kéo hình vào đúng từ', 'help/mindmap'),
+  playAgain: line('Chơi lại', 'help/play-again'),
   nextLetter: nfc('Chữ tiếp'),
   sleep: nfc('Mèo con đi ngủ rồi. Hẹn bé lần sau nhé!'),
 };

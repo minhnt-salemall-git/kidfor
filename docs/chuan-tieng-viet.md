@@ -57,11 +57,16 @@ Mỗi nét ghi rõ: điểm đặt bút, hướng đi, điểm dừng bút — b
 
 - **Đọc theo âm như sách**, không đọc tên chữ cái: chữ b đọc là "bờ", c là "cờ" (không phải "bê", "xê").
   Cách gọi âm của các chữ ghép và chữ đặc biệt (gh, ngh, q/qu, gi…) lấy đúng theo SHS `[XÁC MINH từng chữ]`.
-- **Giọng người thật**, phát âm chuẩn tiếng Việt phổ thông, rõ 6 thanh, phân biệt rõ l/n, s/x, tr/ch, r/d/gi.
-  Một giọng đọc cho toàn bộ app.
-- Mỗi file âm thanh có metadata: chữ/từ, cách đọc ghi bằng chữ (ví dụ `"bờ"`), người đọc, người duyệt, ngày duyệt.
-- **Cấm TTS** cho âm, chữ, từ, lời khen. TTS tiếng Việt đọc sai thanh và đọc tên chữ thay vì âm.
-- Mỗi âm thu ít nhất 2 bản, giáo viên chọn bản đúng. Chuẩn hoá âm lượng, cắt khoảng lặng đầu/cuối.
+- **Nguồn giọng:** giọng người thật **hoặc** file tạo bằng TTS (Minh quyết định ngày 03/12/2026, thay luật cấm TTS cũ).
+  Dù nguồn nào cũng phải phát âm chuẩn tiếng Việt phổ thông, rõ 6 thanh, phân biệt rõ l/n, s/x, tr/ch, r/d/gi.
+  TTS chỉ được dùng dưới dạng file mp3 tạo sẵn trong `public/audio/`; **không gọi TTS lúc app chạy** (`speechSynthesis`).
+  TTS tiếng Việt dễ đọc sai thanh và đọc tên chữ thay vì âm, nên file TTS cũng phải qua người duyệt như file thu giọng người.
+- **Một giọng cho toàn bộ app** — mục tiêu khi phát hành. Đang chuyển đổi: chữ cái là giọng người (`letters/`), từ và câu
+  hướng dẫn là TTS (`words/`, `help/`) `[XÁC MINH: chốt một giọng]`.
+- Mỗi file âm thanh có metadata: chữ/từ, cách đọc ghi bằng chữ (ví dụ `"bờ"`), nguồn, người đọc, người duyệt, ngày duyệt.
+  Với file TTS, `nguoiDoc` ghi `"TTS <dịch vụ> (<tên giọng>)"`.
+- **Ít nhất 2 bản cho mỗi âm**, người duyệt chọn bản đúng: với giọng người là 2 lần thu; với TTS là 2 lần tạo (hai giọng hoặc
+  hai thiết lập), bản không chọn để trong `audio-src/` (không đóng gói). Chuẩn hoá âm lượng, cắt khoảng lặng đầu/cuối.
 
 ## 6. Thứ tự bài học và từ khoá
 

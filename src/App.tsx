@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
 import { db, getValue } from './db';
 import { inLessonOrder, pendingReview } from './review';
-import { byId, lessonIndex, S, type Word } from './content';
+import { byId, lessonIndex, mindmapBoards, S, type Word } from './content';
 import { setVolume, unlockAudio } from './audio';
 import Picker from './screens/Picker';
 import Trace from './screens/Trace';
 import Reward from './screens/Reward';
 import Parent from './screens/Parent';
 import Review from './screens/Review';
+import Mindmap from './screens/Mindmap';
 
 export type Go = (s: Screen) => void;
 export type Screen =
   | { name: 'picker' }
   | { name: 'trace'; letterId: string }
+  | { name: 'mindmap'; letterId: string; stars: number; step: number }
   | { name: 'reward'; letterId: string; stars: number }
   | { name: 'parent' }
   | { name: 'review'; words: Word[]; lastCompletedAt: number }
@@ -23,7 +25,9 @@ export const later = { review: false };
 
 /** Review waiting? Go there first, else where asked. */
 export async function home(go: Go, otherwise: Screen = { name: 'picker' }) {
-  const due = !later.review && pendingReview(await db.progress.toArray(), await getValue('lastReviewAt'));
+  // Ôn tập 5 từ chỉ tính bài chữ cái; bài dấu thanh không có từ khoá riêng.
+  const letters = (await db.progress.toArray()).filter((p) => byId(p.letterId)?.kind === 'letter');
+  const due = !later.review && pendingReview(letters, await getValue('lastReviewAt'));
   // The 5 words are shown in lesson order, not completion order (chuẩn mục 6).
   const words = due && inLessonOrder(due.map((p) => p.letterId), lessonIndex).map((id) => byId(id).word);
   go(due && words ? { name: 'review', words, lastCompletedAt: due[4].completedAt } : otherwise);
@@ -48,6 +52,12 @@ export default function App() {
     <div className="app" onPointerDown={unlockAudio}>
       {s.name === 'picker' && <Picker go={go} />}
       {s.name === 'trace' && <Trace key={s.letterId} letterId={s.letterId} go={go} />}
+      {s.name === 'mindmap' && (
+        <Mindmap key={`${s.letterId}-${s.step}`} letterId={s.letterId} board={mindmapBoards(s.letterId)[s.step]} go={go}
+          onDone={() => go(s.step + 1 < mindmapBoards(s.letterId).length
+            ? { ...s, step: s.step + 1 } // sơ đồ chữ xong → sơ đồ dấu thanh của bài
+            : { name: 'reward', letterId: s.letterId, stars: s.stars })} />
+      )}
       {s.name === 'reward' && <Reward letterId={s.letterId} stars={s.stars} go={go} />}
       {s.name === 'parent' && <Parent go={go} onSaved={() => setSession((n) => n + 1)} />}
       {s.name === 'review' && <Review words={s.words} lastCompletedAt={s.lastCompletedAt} go={go} />}

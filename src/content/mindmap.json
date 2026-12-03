@@ -1,0 +1,202 @@
+{
+  "ghiChu": "Từ cho trò Sơ đồ từ sau mỗi bài. Tên ảnh src/assets/mindmap/<telex>.svg và ghi âm public/audio/words/<telex>.mp3 tự sinh từ chữ theo cách gõ Telex (src/mindmap.ts: telex). 'chu': theo id chữ; 'dau': theo dấu thanh, gắn vào bài trong lessons.json.",
+  "chu": {
+    "a": {
+      "nguon": "Minh (chủ dự án) đưa danh sách, 2026-12-03",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu với SHS bài 1 (A, a). Minh đã chốt giữ cả từ mang dấu thanh (2026-12-03).",
+      "tu": [
+        "ca",
+        "cá",
+        "gà",
+        "na",
+        "bà",
+        "quà",
+        "ngan",
+        "ngà"
+      ]
+    },
+    "b": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "bà",
+        "bò",
+        "bé",
+        "bi",
+        "bóng",
+        "bút",
+        "bướm",
+        "bơ"
+      ]
+    },
+    "c": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "cá",
+        "cò",
+        "cờ",
+        "cua",
+        "cú",
+        "cam",
+        "cây",
+        "cốc"
+      ]
+    },
+    "e": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "xe",
+        "mẹ",
+        "ve",
+        "kẹo",
+        "kem",
+        "mèo",
+        "len",
+        "vẹt"
+      ]
+    },
+    "e-circ": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "dê",
+        "bê",
+        "ếch",
+        "lê",
+        "khế",
+        "nến",
+        "ghế",
+        "lều"
+      ]
+    },
+    "o": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "chó",
+        "thỏ",
+        "voi",
+        "nho",
+        "ong",
+        "sóc",
+        "lọ",
+        "cỏ"
+      ]
+    },
+    "o-circ": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "ô",
+        "bố",
+        "hổ",
+        "ốc",
+        "tôm",
+        "chổi",
+        "gối",
+        "trống"
+      ]
+    },
+    "o-horn": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "cờ",
+        "nơ",
+        "vở",
+        "phở",
+        "cơm",
+        "dơi",
+        "lợn",
+        "ớt"
+      ]
+    }
+  },
+  "dau": {
+    "huyen": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "gà",
+        "bà",
+        "bò",
+        "cò",
+        "mèo",
+        "dừa",
+        "rùa",
+        "đèn"
+      ]
+    },
+    "sac": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "cá",
+        "lá",
+        "chó",
+        "cú",
+        "bé",
+        "khế",
+        "sóc",
+        "nấm"
+      ]
+    },
+    "hoi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "thỏ",
+        "cỏ",
+        "hổ",
+        "rổ",
+        "chổi",
+        "phở",
+        "vở",
+        "tủ"
+      ]
+    },
+    "nga": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "mũ",
+        "đũa",
+        "sữa",
+        "võng",
+        "ngỗng",
+        "gỗ",
+        "lưỡi",
+        "rễ"
+      ]
+    },
+    "nang": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
+      "tu": [
+        "mẹ",
+        "kẹo",
+        "lọ",
+        "lợn",
+        "ngựa",
+        "vịt",
+        "quạt",
+        "chuột"
+      ]
+    }
+  }
+}

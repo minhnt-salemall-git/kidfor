@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hoi",
+    "file": "tones/hoi.mp3",
+    "chu": "dấu hỏi",
+    "cachDoc": "dấu hỏi",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "huyen",
+    "file": "tones/huyen.mp3",
+    "chu": "dấu huyền",
+    "cachDoc": "dấu huyền",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "nang",
+    "file": "tones/nang.mp3",
+    "chu": "dấu chấm",
+    "cachDoc": "dấu chấm",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "nga",
+    "file": "tones/nga.mp3",
+    "chu": "dấu ngã",
+    "cachDoc": "dấu ngã",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "sac",
+    "file": "tones/sac.mp3",
+    "chu": "dấu sắc",
+    "cachDoc": "dấu sắc",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": null,
+    "ngayDuyet": null,
+    "trangThai": "chua-duyet",
+    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  }
+]
