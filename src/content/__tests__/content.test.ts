@@ -1,6 +1,9 @@
 // content:check — kiểm tra gói nội dung theo docs/chuan-tieng-viet.md.
 import { describe, expect, it } from 'vitest';
-import { BOARD_STROKES, ENCOURAGE, LESSON_ORDER, LETTERS, PRAISE, S } from '..';
+import { BOARD_STROKES, byId, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS } from '..';
+import { createTracker } from '../../tracing';
+import { marks, telex, toneOf } from '../../mindmap';
+import mindmap from '../mindmap.json';
 import { BOARD } from '../board';
 import { DRAFT } from '../strokes';
 import lessons from '../lessons.json';
@@ -112,7 +115,7 @@ describe('phát âm (mục 5)', () => {
     for (const l of LETTERS) if (l.id !== 'k') expect(NAMES).not.toContain(l.sound);
   });
 
-  it('không có TTS trong mã nguồn', () => {
+  it('không gọi TTS lúc chạy (chỉ phát file mp3 đã tạo sẵn)', () => {
     const files = import.meta.glob(['/src/**/*.{ts,tsx}', '!/src/**/__tests__/**'], { query: '?raw', import: 'default', eager: true });
     expect(Object.keys(files).length).toBeGreaterThan(5);
     for (const [path, code] of Object.entries(files)) {
@@ -178,4 +181,151 @@ describe('bài học (mục 6)', () => {
       expect(l.word.text).not.toMatch(/[̀-ͯ]/);
     }
   });
+});
+
+describe('trò Sơ đồ từ (mindmap.json)', () => {
+  type Entry = { nguon: string; daXacMinh: boolean; tu: string[] };
+  const MAP = mindmap as unknown as { chu: Record<string, Entry>; dau: Record<string, Entry> };
+  const entries = [...Object.entries(MAP.chu), ...Object.entries(MAP.dau)];
+  const allWords = [...new Set(entries.flatMap(([, e]) => e.tu))];
+
+  it('mỗi bài có nguồn, 2–8 từ, không trùng, NFC, chữ thường', () => {
+    for (const [id, e] of entries) {
+      expect(e.nguon.trim(), id).not.toBe('');
+      expect(e.tu.length).toBeGreaterThanOrEqual(2);
+      expect(e.tu.length).toBeLessThanOrEqual(8);
+      expect(new Set(e.tu).size, id).toBe(e.tu.length);
+      expect(new Set(e.tu.map(telex)).size, id).toBe(e.tu.length); // tên file không trùng
+      for (const w of e.tu) {
+        expect(isNfc(w), w).toBe(true);
+        expect(w).toBe(w.toLowerCase());
+        expect(telex(w)).toMatch(/^[a-z-]+$/);
+      }
+    }
+  });
+
+  it('khoá "chu" là chữ có thật; khoá "dau" là dấu thanh của một bài trong lessons.json', () => {
+    for (const id of Object.keys(MAP.chu)) expect(LETTERS.map((l) => l.id)).toContain(id);
+    const dau = lessons.baiHoc.map((b) => (b as { dau?: string }).dau).filter(Boolean);
+    expect(Object.keys(MAP.dau).sort()).toEqual([...dau].sort());
+  });
+
+  it('mỗi từ có chữ (đứng riêng, không nằm trong chữ ghép) hoặc dấu thanh của bài', () => {
+    for (const [id, e] of Object.entries(MAP.chu)) {
+      for (const w of e.tu) expect(marks(w, byId(id).char).some((m) => m.hit), `${id}: ${w}`).toBe(true);
+    }
+    for (const [tone, e] of Object.entries(MAP.dau)) {
+      for (const w of e.tu) {
+        expect(toneOf(w), `${tone}: ${w}`).toBe(tone);
+        expect(marks(w, tone, 'tone').some((m) => m.hit), `${tone}: ${w} — không tô được chữ mang dấu`).toBe(true);
+      }
+    }
+  });
+
+  it('bài chữ có sơ đồ chữ; bài dấu có sơ đồ dấu; tên dấu đúng tên bài', () => {
+    expect(mindmapBoards('b').map((x) => x.kind)).toEqual(['letter']);
+    const h = mindmapBoards('dau-huyen');
+    expect(h.map((x) => x.kind)).toEqual(['tone']);
+    expect(h[0].label).toBe('dấu huyền');
+    expect(mindmapBoards('dau-nang')[0].label).toBe('dấu chấm'); // SHS bài 7: "Ô, ô, dấu chấm"
+  });
+
+  it('mọi từ có ảnh', () => {
+    for (const id of [...Object.keys(MAP.chu), ...TONE_LESSONS.map((t) => t.id)]) {
+      for (const board of mindmapBoards(id)) for (const w of board.words) expect(w.image, `thiếu src/assets/mindmap/${w.id}.svg`).toBeTruthy();
+    }
+  });
+
+  it('ảnh không tải gì từ ngoài máy', () => {
+    const svgs = import.meta.glob<string>('/src/assets/mindmap/*.svg', { query: '?raw', import: 'default', eager: true });
+    for (const [path, code] of Object.entries(svgs)) expect(code, path).not.toMatch(/https?:\/\/(?!www\.w3\.org)|<script|href="(?!#)/);
+  });
+
+  const mp3 = Object.keys(import.meta.glob('/public/audio/{words,help,tones}/*.mp3', { query: '?url', eager: true }));
+  const metas = Object.values(import.meta.glob('/public/audio/{words,help,tones}/meta.json', { import: 'default', eager: true })).flat() as
+    { file: string; chu: string; nguon: string; trangThai: string; nguoiDuyet: string | null; ngayDuyet: string | null }[];
+
+  it('mỗi từ, tên dấu và câu hướng dẫn có file ghi âm, metadata khớp chữ', () => {
+    const tones = TONE_LESSONS.map((t) => ({ file: `${mindmapBoards(t.id)[0].audio}.mp3`, text: t.upper }));
+    const need = [...allWords.map((w) => ({ file: `words/${telex(w)}.mp3`, text: w })), ...tones,
+      { file: `${S.mindmapTitle.audio}.mp3`, text: S.mindmapTitle.text }, { file: `${S.playAgain.audio}.mp3`, text: S.playAgain.text }];
+    for (const { file, text } of need) {
+      expect(mp3, file).toContain(`/public/audio/${file}`);
+      const m = metas.find((x) => x.file === file);
+      expect(m?.chu, file).toBe(text);
+      expect(m!.nguon.trim()).not.toBe('');
+    }
+  });
+
+  it('chốt phát hành: ghi âm từ / dấu / hướng dẫn đã có người duyệt', () => {
+    const pending = metas.filter((m) => m.trangThai !== 'da-duyet' || !m.nguoiDuyet || !m.ngayDuyet).map((m) => m.file);
+    if (import.meta.env.MODE === 'release') expect(pending, '[XÁC MINH] ghi âm chưa duyệt').toEqual([]);
+    else if (pending.length) console.warn(`[XÁC MINH] ${pending.length} file ghi âm từ/dấu/hướng dẫn chưa duyệt`);
+  });
+
+  it('chốt phát hành: danh sách từ đã đối chiếu SHS', () => {
+    const pending = entries.filter(([, e]) => !e.daXacMinh).map(([id]) => id);
+    if (import.meta.env.MODE === 'release') expect(pending, '[XÁC MINH] từ sơ đồ chưa duyệt').toEqual([]);
+    else if (pending.length) console.warn(`[XÁC MINH] từ sơ đồ chưa duyệt: ${pending.join(' ')}`);
+  });
+});
+
+describe('bài tô dấu thanh (mục 4)', () => {
+  const TONES = { huyen: 'à', sac: 'á', hoi: 'ỏ', nang: 'ộ', nga: 'ỡ' } as Record<string, string>;
+
+  it('mỗi dấu của lessons.json có một bài, đứng ngay sau chữ của bài đó', () => {
+    const dau = lessons.baiHoc.filter((b) => (b as { dau?: string }).dau);
+    expect(TONE_LESSONS.map((t) => t.tone).sort()).toEqual(dau.map((b) => (b as { dau?: string }).dau).sort());
+    for (const b of dau) {
+      const k = LESSONS.findIndex((l) => l.id === b.chu[b.chu.length - 1]);
+      expect(LESSONS[k + 1].id).toBe(`dau-${(b as { dau?: string }).dau}`);
+    }
+    expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
+  });
+
+  for (const t of TONE_LESSONS) {
+    describe(t.upper, () => {
+      it('tiếng đúng dấu, NFC, tên dấu đúng tên bài', () => {
+        expect(t.char).toBe(TONES[t.tone!]);
+        expect(isNfc(t.char) && isNfc(t.upper)).toBe(true);
+        expect(t.upper).toMatch(/^dấu /);
+      });
+
+      it('thứ tự nét: chữ gốc → dấu phụ → dấu thanh sau cùng, đúng một nét dấu thanh', () => {
+        const rank = { base: 0, mark: 1, tone: 2 };
+        const ranks = t.strokes.map((s) => rank[s.kind]);
+        expect(ranks).toEqual([...ranks].sort());
+        expect(ranks.filter((r) => r === 2)).toHaveLength(1);
+        expect(t.strokes[t.strokes.length - 1].kind).toBe('tone');
+      });
+
+      it('dấu thanh nhỏ (≤ 1,2 li) và đặt đúng chỗ: trên chữ, riêng dấu chấm (nặng) dưới đường kẻ 1', () => {
+        const tone = t.strokes[t.strokes.length - 1].points;
+        const rest = t.strokes.slice(0, -1).flatMap((s) => s.points);
+        const top = Math.max(...rest.map((p) => p[1]));
+        const [x0, x1] = [Math.min(...rest.map((p) => p[0])), Math.max(...rest.map((p) => p[0]))];
+        const ys = tone.map((p) => p[1]), xs = tone.map((p) => p[0]);
+        expect(Math.max(...ys) - Math.min(...ys)).toBeLessThanOrEqual(1.2);
+        expect(Math.max(...xs) - Math.min(...xs)).toBeLessThanOrEqual(1.2);
+        expect(Math.min(...xs)).toBeGreaterThanOrEqual(x0 - 0.3);
+        expect(Math.max(...xs)).toBeLessThanOrEqual(x1 + 0.3);
+        if (t.tone === 'nang') expect(Math.max(...ys)).toBeLessThan(-0.2);
+        else expect(Math.min(...ys)).toBeGreaterThan(top);
+      });
+
+      it('nằm trong bảng tô và tô theo đúng nét thì xong bài', () => {
+        BOARD_STROKES.get(t.id)!.flat().forEach(([x, y]) => expect(x >= 0 && x <= BOARD && y >= 0 && y <= BOARD).toBe(true));
+        const ss = SAMPLES.get(t.id)!, tr = createTracker(ss);
+        let r = '';
+        for (const s of ss) { expect(tr.down(s[0])).toBe(true); s.forEach((p) => tr.move(p)); r = tr.up(s[s.length - 1]); }
+        expect(r).toBe('done');
+      });
+
+      it('mỗi nét có nguồn; nét dấu còn nháp thì chốt phát hành chặn', () => {
+        t.strokes.forEach((s) => expect(s.source.trim()).not.toBe(''));
+        const drafts = t.strokes.filter((s) => s.source === DRAFT).length;
+        if (import.meta.env.MODE === 'release') expect(drafts, `[XÁC MINH] nét nháp: ${t.upper}`).toBe(0);
+      });
+    });
+  }
 });

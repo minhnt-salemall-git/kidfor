@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<rect width="160" height="120" rx="14" fill="#f0f8ea"/>
+<ellipse cx="80" cy="106" rx="54" ry="5" fill="#d6e8c8"/>
+<path d="M80 104q-50 0-46-40q2-20 20-24q4-20 26-20t26 20q18 4 20 24q4 40-46 40z" fill="#7cb342" stroke="#33691e" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 104q-30-6-28-40q14-14 28-14t28 14q2 34-28 40z" fill="#aed581" stroke="#558b2f" stroke-width="2.5"/>
+<path d="M80 104V36M80 80l-16-14M80 80l16-14M80 60l-12-12M80 60l12-12" stroke="#e6f2d6" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

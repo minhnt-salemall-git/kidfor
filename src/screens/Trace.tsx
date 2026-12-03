@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { Go } from '../App';
-import { BOARD_STROKES, byId, S, SAMPLES } from '../content';
+import { BOARD_STROKES, byId, mindmapBoards, S, SAMPLES } from '../content';
 import { BASELINE, BOARD, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
 import { createTracker, starsFor, type Pt } from '../tracing';
 import { saveLetter } from '../db';
@@ -30,7 +30,7 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const [, render] = useReducer((n: number) => n + 1, 0);
   const [miss, setMiss] = useState(0);
   const svg = useRef<SVGSVGElement>(null);
-  const hear = () => play(`letters/${letter.id}`);
+  const hear = () => play(letter.kind === 'tone' ? `tones/${letter.tone}` : `letters/${letter.id}`);
 
   useEffect(() => { hear(); }, [letterId]);
 
@@ -61,7 +61,8 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
       const dev = tracker.deviation();
       const stars = starsFor(dev);
       await saveLetter(letterId, stars, dev); // save before showing the reward
-      go({ name: 'reward', letterId, stars });
+      // Chữ có danh sách từ thì chơi Sơ đồ từ trước khi nhận thưởng.
+      go(mindmapBoards(letterId).length ? { name: 'mindmap', letterId, stars, step: 0 } : { name: 'reward', letterId, stars });
     }
   };
 
@@ -69,13 +70,15 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const s = samples[cur];
   const last = s ? s[s.length - 1] : null;
   return (
-    <div className="screen">
+    <div className="screen trace">
       <header>
         <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại">⬅</button>
         <button onClick={hear} aria-label="Nghe">🔊</button>
         <button onClick={() => setTracker(createTracker(samples))} aria-label="Tô lại">↺</button>
-        {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). */}
-        <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>
+        {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). Bài dấu: tiếng + tên dấu. */}
+        {letter.kind === 'tone'
+          ? <span className="letter-pair" aria-hidden="true">{letter.char} <small>{letter.upper}</small></span>
+          : <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>}
       </header>
       <svg ref={svg} className="board" viewBox={`0 0 ${BOARD} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <defs>
