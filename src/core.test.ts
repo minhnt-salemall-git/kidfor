@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTracker, resample, starsFor, type Pt } from './tracing';
+import { createTracker, DEMO, demoAt, resample, starsFor, type Pt } from './tracing';
 import { derange, distractors, inLessonOrder, pendingReview } from './review';
 import { lessonIndex, SAMPLES } from './content';
 
@@ -86,6 +86,47 @@ describe('tracing', () => {
       expect(t.stroke).toBe(S.length - 1);
     });
   }
+});
+
+describe('tracing demo', () => {
+  const line: Pt[][] = [resample([[0, 0], [100, 0]], 11), resample([[0, 50], [0, 150]], 11)]; // 2 strokes, 100 units each
+  const strokeMs = 100 / DEMO.SPEED;
+
+  it('starts at the first point of stroke 1', () => {
+    expect(demoAt(line, 0)).toEqual({ stroke: 0, index: 0, done: false });
+  });
+
+  it('draws strokes in the content order, one after another, with a pause between', () => {
+    expect(demoAt(line, strokeMs / 2)).toEqual({ stroke: 0, index: 5, done: false });
+    // During the pause stroke 1 stays complete.
+    expect(demoAt(line, strokeMs + DEMO.PAUSE / 2)).toEqual({ stroke: 0, index: 10, done: false });
+    expect(demoAt(line, strokeMs + DEMO.PAUSE + strokeMs / 2)).toEqual({ stroke: 1, index: 5, done: false });
+  });
+
+  it('is done after the last stroke and its pause', () => {
+    expect(demoAt(line, 2 * (strokeMs + DEMO.PAUSE))).toEqual({ stroke: 2, index: -1, done: true });
+    expect(demoAt(line, 1e9).done).toBe(true);
+  });
+
+  it('a dot (chấm i) still gets a visible moment', () => {
+    const dot: Pt[][] = [resample([[0, 0], [1, 0]], 11)];
+    expect(demoAt(dot, DEMO.MIN_STROKE / 2).done).toBe(false);
+  });
+
+  it('demos every lesson in stroke order, never skipping a stroke or running backwards', () => {
+    for (const [id, ss] of SAMPLES) {
+      const seen: number[] = [];
+      let prev = { stroke: 0, index: 0 };
+      for (let t = 0; ; t += 20) {
+        const at = demoAt(ss, t);
+        if (at.done) break;
+        if (seen[seen.length - 1] !== at.stroke) seen.push(at.stroke);
+        else expect(at.index, `${id} stroke ${at.stroke}`).toBeGreaterThanOrEqual(prev.index);
+        prev = at;
+      }
+      expect(seen, id).toEqual(ss.map((_, k) => k));
+    }
+  });
 });
 
 describe('review', () => {

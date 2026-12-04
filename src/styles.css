@@ -53,9 +53,9 @@ header h1 { flex: 1; text-align: center; }
 .board { flex: 1; min-height: 0; min-width: 0; width: 100%; touch-action: none; background: #fff; border-radius: 24px; }
 .stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 18; }
 .stroke.guide { stroke: #e8e2d6; }
-.stroke.done { stroke: #4a90d9; }
-.finger { fill: none; stroke: #2b5d9a; stroke-width: 5; stroke-linecap: round; opacity: 0.5; }
-.arrow { fill: none; stroke: #4a90d9; stroke-width: 3; stroke-dasharray: 4 4; }
+.stroke.done { stroke: var(--ink, #4a90d9); }
+.finger { fill: none; stroke: #2b2b2b; stroke-width: 5; stroke-linecap: round; opacity: 0.5; }
+.arrow { fill: none; stroke: var(--ink, #4a90d9); stroke-width: 3; stroke-dasharray: 4 4; }
 .grid-li line { stroke: #d6e4f2; stroke-width: 1; }
 .grid-li line.base { stroke: #8fb0d3; stroke-width: 2.5; }
 .letter-pair { margin-left: auto; font-size: 2.4rem; font-weight: 700; color: #8a7a5c; }
@@ -64,6 +64,15 @@ header h1 { flex: 1; text-align: center; }
 .start text { fill: #fff; font-size: 15px; font-weight: 700; text-anchor: middle; }
 .start.flash { animation: flash 0.5s 2; } /* 2 Hz: below the 3 flashes/s limit */
 @keyframes flash { 50% { opacity: 0.2; } }
+/* Tô mẫu: đầu bút chạy theo nét. */
+.pen { fill: #fff; stroke: var(--ink, #4a90d9); stroke-width: 5; }
+/* Chọn màu mực: một nút mở hàng ô màu, chọn xong tự đóng. */
+.ink-picker { position: relative; display: inline-flex; }
+.ink-dot { display: inline-block; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #cbbd9f; vertical-align: middle; }
+.ink-list { position: absolute; top: 100%; left: 0; z-index: 5; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; width: max-content; max-width: 70vw;
+  padding: 6px; background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
+.ink-list button { box-shadow: none; }
+.ink-list button.on { outline: 4px solid #2b2b2b; }
 
 .huge { font-size: 8rem; background: none; box-shadow: none; line-height: 1; }
 .pop { animation: pop 0.5s ease-out; }
