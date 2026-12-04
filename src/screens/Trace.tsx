@@ -2,9 +2,19 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BOARD_STROKES, byId, mindmapBoards, S, SAMPLES } from '../content';
 import { BASELINE, BOARD, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
-import { createTracker, starsFor, type Pt } from '../tracing';
-import { saveLetter } from '../db';
+import { createTracker, demoAt, starsFor, type Pt } from '../tracing';
+import { getValue, saveLetter, setValue } from '../db';
 import { play } from '../audio';
+
+/** Màu mực bé chọn để tô (chỉ là màu nét, không đổi hình chữ). Lưu số thứ tự trong cài đặt `inkColor`. */
+export const INKS = [
+  { color: '#4a90d9', label: 'Xanh dương' },
+  { color: '#e5484d', label: 'Đỏ' },
+  { color: '#2f9e44', label: 'Xanh lá' },
+  { color: '#8e4ec6', label: 'Tím' },
+  { color: '#f08c00', label: 'Cam' },
+  { color: '#d6409f', label: 'Hồng' },
+];
 
 const d = (pts: Pt[]) => (pts.length ? 'M' + pts.map((p) => p.join(' ')).join('L') : '');
 
@@ -30,9 +40,29 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const [, render] = useReducer((n: number) => n + 1, 0);
   const [miss, setMiss] = useState(0);
   const svg = useRef<SVGSVGElement>(null);
+  const [ink, setInk] = useState(0);
+  const [palette, setPalette] = useState(false);
+  // Tô mẫu: bút chạy theo đúng thứ tự nét trong dữ liệu chữ. demoStart = thời điểm bắt đầu (null = không chạy).
+  const [demoStart, setDemoStart] = useState<number | null>(null);
+  const [now, setNow] = useState(0);
   const hear = () => play(letter.kind === 'tone' ? `tones/${letter.tone}` : `letters/${letter.id}`);
+  const showDemo = () => { setTracker(createTracker(samples)); setDemoStart(performance.now()); setNow(performance.now()); };
 
-  useEffect(() => { hear(); }, [letterId]);
+  useEffect(() => { getValue('inkColor').then((k) => setInk(k % INKS.length)); }, []);
+  useEffect(() => { hear(); showDemo(); }, [letterId]);
+  useEffect(() => {
+    if (demoStart === null) return;
+    let raf = 0;
+    const tick = (t: number) => {
+      setNow(t);
+      if (demoAt(samples, t - demoStart).done) setDemoStart(null);
+      else raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [demoStart, samples]);
+
+  const pickInk = (k: number) => { setInk(k); setPalette(false); setValue('inkColor', k); };
 
   // Screen coordinates → the board's 400 × 400 box.
   const toBox = (e: { clientX: number; clientY: number }): Pt => {
@@ -41,6 +71,8 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   };
 
   const onDown = (e: React.PointerEvent) => {
+    setPalette(false);
+    setDemoStart(null); // bé chạm vào bảng thì dừng tô mẫu và tô luôn
     e.currentTarget.setPointerCapture(e.pointerId);
     if (!tracker.down(toBox(e))) {
       setMiss((n) => n + 1);
@@ -69,26 +101,58 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const cur = tracker.stroke;
   const s = samples[cur];
   const last = s ? s[s.length - 1] : null;
+  const demo = demoStart === null ? null : demoAt(samples, now - demoStart);
+  const ds = demo && samples[demo.stroke];
+  const pen = ds && ds[Math.max(0, demo!.index)];
   return (
     <div className="screen trace">
       <header>
         <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại">⬅</button>
         <button onClick={hear} aria-label="Nghe">🔊</button>
         <button onClick={() => setTracker(createTracker(samples))} aria-label="Tô lại">↺</button>
+        <button onClick={showDemo} aria-label="Xem cách tô">👀</button>
+        <span className="ink-picker">
+          <button onClick={() => setPalette((v) => !v)} aria-label="Chọn màu" aria-expanded={palette}>
+            <span className="ink-dot" style={{ background: INKS[ink].color }} />
+          </button>
+          {palette && (
+            <span className="ink-list">
+              {INKS.map((c, k) => (
+                <button key={c.color} onClick={() => pickInk(k)} aria-label={c.label} className={k === ink ? 'on' : ''}>
+                  <span className="ink-dot" style={{ background: c.color }} />
+                </button>
+              ))}
+            </span>
+          )}
+        </span>
         {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). Bài dấu: tiếng + tên dấu. */}
         {letter.kind === 'tone'
           ? <span className="letter-pair" aria-hidden="true">{letter.char} <small>{letter.upper}</small></span>
           : <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>}
       </header>
-      <svg ref={svg} className="board" viewBox={`0 0 ${BOARD} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <svg ref={svg} className={demo ? 'board demo' : 'board'} style={{ '--ink': INKS[ink].color } as React.CSSProperties} viewBox={`0 0 ${BOARD} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-            <path d="M0 0L10 5L0 10z" fill="#4a90d9" />
+            <path d="M0 0L10 5L0 10z" style={{ fill: "var(--ink, #4a90d9)" }} />
           </marker>
         </defs>
         <Grid x0={offsetX(letter.strokes.map((st) => st.points))} />
-        {strokes.map((st, k) => <path key={k} d={d(st)} className={k < cur ? 'stroke done' : 'stroke guide'} />)}
-        {s && last && (
+        {demo ? (
+          <>
+            {strokes.map((st, k) => <path key={k} d={d(st)} className={k < demo.stroke ? 'stroke done' : 'stroke guide'} />)}
+            {ds && pen && (
+              <>
+                <path d={d(ds.slice(0, demo.index + 1))} className="stroke done" />
+                <g className="start">
+                  <circle cx={ds[0][0]} cy={ds[0][1]} r="13" />
+                  <text x={ds[0][0]} y={ds[0][1] + 5}>{demo.stroke + 1}</text>
+                </g>
+                <circle cx={pen[0]} cy={pen[1]} r="11" className="pen" />
+              </>
+            )}
+          </>
+        ) : strokes.map((st, k) => <path key={k} d={d(st)} className={k < cur ? 'stroke done' : 'stroke guide'} />)}
+        {!demo && s && last && (
           <>
             <path d={d(s.slice(0, tracker.index + 1))} className="stroke done" />
             <path d={d(tracker.trail)} className="finger" />

@@ -6,10 +6,10 @@
     "cachDoc": "Kéo hình vào đúng từ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-04, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
   },
   {
     "id": "play-again",
@@ -18,9 +18,9 @@
     "cachDoc": "Chơi lại",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-04, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
   }
 ]

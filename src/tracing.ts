@@ -89,3 +89,23 @@ export function createTracker(strokes: Pt[][]) {
 }
 
 export const starsFor = (d: number) => (d < CFG.STAR3 ? 3 : d < CFG.STAR2 ? 2 : 1);
+
+/**
+ * Tracing demo ("tô mẫu"): the pen runs along each stroke in the content's stroke order, at a steady speed,
+ * with a short pause between strokes. SPEED in board units per ms (1 li = 40 → about 3,5 li/s).
+ */
+export const DEMO = { SPEED: 0.14, PAUSE: 500, MIN_STROKE: 400 };
+
+/** Where the demo pen is `ms` after it started: stroke number and how many samples of it are drawn. */
+export function demoAt(strokes: Pt[][], ms: number): { stroke: number; index: number; done: boolean } {
+  let t = Math.max(0, ms);
+  for (let k = 0; k < strokes.length; k++) {
+    const s = strokes[k];
+    const draw = Math.max(length(s) / DEMO.SPEED, DEMO.MIN_STROKE);
+    if (t < draw) return { stroke: k, index: Math.round((t / draw) * (s.length - 1)), done: false };
+    t -= draw;
+    if (t < DEMO.PAUSE) return { stroke: k, index: s.length - 1, done: false };
+    t -= DEMO.PAUSE;
+  }
+  return { stroke: strokes.length, index: -1, done: true };
+}

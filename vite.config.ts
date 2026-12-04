@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { duyetAudio } from './tools/duyet-plugin.mjs';
 
 // CSP only in the production build: the dev server needs inline scripts for HMR.
 const csp = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:";
@@ -8,6 +9,7 @@ const csp = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self
 export default defineConfig({
   plugins: [
     react(),
+    duyetAudio(), // chỉ khi `pnpm dev`: API cho trang duyệt ghi âm (#duyet)
     VitePWA({
       registerType: 'autoUpdate',
       // Ghi âm chưa duyệt không được cài vào máy bé: chỉ precache mp3 khi đã duyệt (audio.ts kiểm tra khi phát).

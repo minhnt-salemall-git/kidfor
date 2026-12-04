@@ -21,9 +21,9 @@ export const db = new DB();
 /** Open the DB; if it is corrupt, start over rather than crash. */
 export const openDb = () => db.open().catch(() => db.delete().then(() => db.open()));
 
-export const DEFAULTS = { sessionMinutes: 15, volume: 1, lastReviewAt: 0, starsTotal: 0 };
+export const DEFAULTS = { sessionMinutes: 15, volume: 1, inkColor: 0, lastReviewAt: 0, starsTotal: 0 };
 type Key = keyof typeof DEFAULTS;
-const table = (k: Key) => (k === 'sessionMinutes' || k === 'volume' ? db.settings : db.meta);
+const table = (k: Key) => (k === 'sessionMinutes' || k === 'volume' || k === 'inkColor' ? db.settings : db.meta);
 
 export const getValue = async (k: Key) => (await table(k).get(k))?.value ?? DEFAULTS[k];
 export const setValue = (k: Key, value: number) => table(k).put({ key: k, value });
