@@ -2,8 +2,8 @@
   "ghiChu": "Từ cho trò Sơ đồ từ sau mỗi bài. Tên ảnh src/assets/mindmap/<telex>.svg và ghi âm public/audio/words/<telex>.mp3 tự sinh từ chữ theo cách gõ Telex (src/mindmap.ts: telex). 'chu': theo id chữ; 'dau': theo dấu thanh, gắn vào bài trong lessons.json.",
   "chu": {
     "a": {
-      "nguon": "Minh (chủ dự án) đưa danh sách, 2026-12-03",
-      "daXacMinh": false,
+      "nguon": "Minh (chủ dự án) đưa danh sách, 2026-12-03 | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu với SHS bài 1 (A, a). Minh đã chốt giữ cả từ mang dấu thanh (2026-12-03).",
       "tu": [
         "ca",
@@ -17,8 +17,8 @@
       ]
     },
     "b": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "bà",
@@ -32,8 +32,8 @@
       ]
     },
     "c": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "cá",
@@ -47,8 +47,8 @@
       ]
     },
     "e": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "xe",
@@ -62,8 +62,8 @@
       ]
     },
     "e-circ": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "dê",
@@ -77,8 +77,8 @@
       ]
     },
     "o": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "chó",
@@ -92,8 +92,8 @@
       ]
     },
     "o-circ": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "ô",
@@ -107,8 +107,8 @@
       ]
     },
     "o-horn": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "cờ",
@@ -122,8 +122,8 @@
       ]
     },
     "a-breve": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "khăn",
@@ -135,8 +135,8 @@
       ]
     },
     "a-circ": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "nấm",
@@ -148,8 +148,8 @@
       ]
     },
     "d": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "dê",
@@ -161,8 +161,8 @@
       ]
     },
     "dd": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "đèn",
@@ -174,8 +174,8 @@
       ]
     },
     "g": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "gà",
@@ -187,8 +187,8 @@
       ]
     },
     "h": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "hổ",
@@ -199,8 +199,8 @@
       ]
     },
     "i": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "bi",
@@ -212,8 +212,8 @@
       ]
     },
     "k": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "kem",
@@ -224,8 +224,8 @@
       ]
     },
     "l": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "lá",
@@ -237,8 +237,8 @@
       ]
     },
     "m": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "mèo",
@@ -250,8 +250,8 @@
       ]
     },
     "n": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "na",
@@ -263,8 +263,8 @@
       ]
     },
     "p": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "pin",
@@ -275,8 +275,8 @@
       ]
     },
     "q": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "quà",
@@ -287,8 +287,8 @@
       ]
     },
     "r": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "rùa",
@@ -299,8 +299,8 @@
       ]
     },
     "s": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "sóc",
@@ -311,8 +311,8 @@
       ]
     },
     "t": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "tôm",
@@ -324,8 +324,8 @@
       ]
     },
     "u": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "cua",
@@ -336,8 +336,8 @@
       ]
     },
     "u-horn": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "sữa",
@@ -349,8 +349,8 @@
       ]
     },
     "v": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "voi",
@@ -362,8 +362,8 @@
       ]
     },
     "x": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "xe",
@@ -373,8 +373,8 @@
       ]
     },
     "y": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "cây",
@@ -385,8 +385,8 @@
       ]
     },
     "ch": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "chó",
@@ -398,8 +398,8 @@
       ]
     },
     "gh": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "ghế",
@@ -408,8 +408,8 @@
       ]
     },
     "gi": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "giỏ",
@@ -419,8 +419,8 @@
       ]
     },
     "kh": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "khế",
@@ -430,8 +430,8 @@
       ]
     },
     "ng": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "ngựa",
@@ -443,8 +443,8 @@
       ]
     },
     "ngh": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "nghé",
@@ -452,8 +452,8 @@
       ]
     },
     "nh": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "nho",
@@ -465,8 +465,8 @@
       ]
     },
     "ph": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "phở",
@@ -476,8 +476,8 @@
       ]
     },
     "qu": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "quà",
@@ -488,8 +488,8 @@
       ]
     },
     "th": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "thỏ",
@@ -499,8 +499,8 @@
       ]
     },
     "tr": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
       "tu": [
         "trống",
@@ -513,8 +513,8 @@
   },
   "dau": {
     "huyen": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "gà",
@@ -528,8 +528,8 @@
       ]
     },
     "sac": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "cá",
@@ -543,8 +543,8 @@
       ]
     },
     "hoi": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "thỏ",
@@ -558,8 +558,8 @@
       ]
     },
     "nga": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "mũ",
@@ -573,8 +573,8 @@
       ]
     },
     "nang": {
-      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
-      "daXacMinh": false,
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
       "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài; bỏ từ mang chữ/dấu bé chưa học nếu giáo viên yêu cầu.",
       "tu": [
         "mẹ",
