@@ -6,8 +6,17 @@ export type Pt = [number, number];
 export const CFG = { N: 64, R_START: 26, R_TRACK: 22, R_END: 28, WINDOW: 4, WINDOW_PX: 12, MIN_STEP: 2, DONE_RATIO: 0.9, STAR3: 8, STAR2: 14 };
 
 const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-/** A closed stroke (nét cong kín) ends where it starts; its direction is enforced by forward-only progress. */
-const isClosed = (s: Pt[]) => dist(s[0], s[s.length - 1]) < CFG.R_END / 2;
+const length = (s: Pt[]) => s.slice(1).reduce((acc, p, k) => acc + dist(s[k], p), 0);
+/**
+ * A stroke whose ends meet: a closed loop (nét cong kín, long) — direction enforced by forward-only progress — or
+ * a dot (chấm i, dấu nặng, very short) — a tap, no direction. A short hook whose two ends both touch the letter
+ * (râu ư, ~1 li long, ends ~0,2 li apart) is neither: its direction is checked like any open stroke.
+ */
+const isClosed = (s: Pt[]) => {
+  if (dist(s[0], s[s.length - 1]) >= CFG.R_END / 2) return false;
+  const len = length(s);
+  return len < CFG.R_END || len > 4 * CFG.R_END;
+};
 
 /** Resample a polyline into n points spaced evenly along its length. */
 export function resample(poly: Pt[], n = CFG.N): Pt[] {

@@ -40,9 +40,10 @@ export function marks(word: string, target: string, kind: 'letter' | 'tone' = 'l
     for (const text of units.filter(Boolean)) {
       const single = Array.from(text).length === 1;
       const hit = kind === 'tone' ? toneOf(text) === target : single && baseLetter(text) === target.normalize('NFC');
-      // q chỉ đứng trong "qu" (SHS dạy q cùng qu): bài q tô cả khối.
-      const quHit = kind === 'letter' && target === 'q' && text.toLowerCase() === 'qu';
-      out.push({ text, hit: single ? hit : quHit });
+      // Khối chữ ghép: bài phụ âm ghép (ch, ngh…) tô khi đúng bằng khối; bài q tô "qu" (q chỉ đứng trong "qu").
+      const unit = text.toLowerCase(), t = target.normalize('NFC').toLowerCase();
+      const blockHit = kind === 'letter' && (unit === t || (t === 'q' && unit === 'qu'));
+      out.push({ text, hit: single ? hit : blockHit });
     }
   }
   return out;

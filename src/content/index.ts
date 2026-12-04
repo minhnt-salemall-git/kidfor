@@ -13,8 +13,8 @@ export { PRAISE, ENCOURAGE, S, type Line } from './strings';
 export type Word = { id: string; text: string; image: string };
 export type Letter = {
   id: string;
-  /** 'letter' = bài chữ cái; 'tone' = bài dấu thanh (tô cả tiếng, dấu thanh sau cùng). */
-  kind: 'letter' | 'tone';
+  /** 'letter' = bài chữ cái; 'tone' = bài dấu thanh (tô cả tiếng, dấu thanh sau cùng); 'digraph' = phụ âm ghép. */
+  kind: 'letter' | 'tone' | 'digraph';
   tone?: ToneKey;
   /** Chữ viết thường — chữ bé tô (mục 2). */
   char: string;
@@ -92,15 +92,41 @@ export const TONE_LESSONS: Letter[] = lessons.baiHoc.flatMap((b) => {
   const char = nfc(v.char.normalize('NFD') + TONE_MARK[dau]);
   const name = nfc(b.noiDung).match(/dấu \S+/)![0]; // tên dấu đúng như tên bài
   return [{ id: `dau-${dau}`, kind: 'tone' as const, tone: dau, char, upper: name, sound: name, soundVerified: false, // file tones/*.mp3 chưa duyệt
-    strokes: [...v.strokes, toneOn(v.strokes, dau)], word: { id: `dau-${dau}`, text: char, image: '' } }];
+    strokes: [...v.strokes, toneOn(v.id, dau)], word: { id: `dau-${dau}`, text: char, image: '' } }];
 });
 
-/** Mọi bài theo thứ tự học: chữ cái, và bài dấu ngay sau chữ của bài có dấu đó. */
-export const LESSONS: Letter[] = LETTERS.flatMap((l) => {
+// Bài phụ âm ghép (Minh yêu cầu 2026-12-03). Nét lấy từ trang chữ ghép của Vở luyện viết 1 (strokes.ts): chữ ghép
+// viết LIỀN, có nét nối, số nét theo chữ mẫu (vd. ch: nét 1 là c nối lên khuyết h rồi sổ xuống, nét 2 móc của h).
+// Thứ tự bài theo vở: 14 ch kh · 17 gi · 18 gh nh · 19 ng ngh · 22 tr · 23 th · 26 ph qu.
+// TODO(chuan): vở xếp mỗi chữ ghép ngay sau chữ đơn cùng bài (vd. ch kh sau u ư); app tạm để cả khối sau 29 chữ.
+// Cách đọc 11 chữ ghép: Minh nghe duyệt 2026-12-04.
+// TODO(chuan): cách gọi gh/ngh ("gờ"/"ngờ" hay "gờ kép"/"ngờ kép"), gi ("di"), qu ("quờ") — Minh duyệt theo bản ghi, chưa đối chiếu SHS.
+// id, các chữ con, cách đọc âm (Minh duyệt 2026-12-04), từ khoá, ảnh tạm
+const digraphRows: [string, string[], string, string, string][] = [
+  ['ch', ['c', 'h'], 'chờ', 'chó', '🐕'],
+  ['kh', ['k', 'h'], 'khờ', 'khỉ', '🐒'],
+  ['gi', ['g', 'i'], 'di', 'giày', '👟'],
+  ['gh', ['g', 'h'], 'gờ', 'ghế', '🪑'],
+  ['nh', ['n', 'h'], 'nhờ', 'nhà', '🏠'],
+  ['ng', ['n', 'g'], 'ngờ', 'ngựa', '🐴'],
+  ['ngh', ['n', 'g', 'h'], 'ngờ', 'nghé', ''], // chưa có emoji con nghé: màn Thưởng hiện chữ
+  ['tr', ['t', 'r'], 'trờ', 'trống', '🥁'],
+  ['th', ['t', 'h'], 'thờ', 'thỏ', '🐇'],
+  ['ph', ['p', 'h'], 'phờ', 'phở', '🍜'],
+  ['qu', ['q', 'u'], 'quờ', 'quà', '🎁'],
+];
+export const DIGRAPHS: Letter[] = digraphRows.map(([id, parts, sound, text, image]) => {
+  const char = nfc(parts.map((p) => all.find((l) => l.id === p)!.char).join(''));
+  return { id, kind: 'digraph' as const, char, upper: nfc(char[0].toUpperCase() + char.slice(1)), sound: nfc(sound),
+    soundVerified: true, strokes: STROKES[id], word: { id: telex(text), text: nfc(text), image } };
+});
+
+/** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép. */
+export const LESSONS: Letter[] = [...LETTERS.flatMap((l) => {
   const bai = lessons.baiHoc.find((b) => b.chu[b.chu.length - 1] === l.id) as { dau?: string } | undefined;
   const t = bai?.dau && TONE_LESSONS.find((x) => x.tone === bai.dau);
   return t ? [l, t] : [l];
-});
+}), ...DIGRAPHS];
 
 /** Nét đã quy đổi ra toạ độ bảng tô và lấy mẫu đều — tính một lần khi tải. */
 export const BOARD_STROKES = new Map(LESSONS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));

@@ -383,6 +383,132 @@
         "tay",
         "máy bay"
       ]
+    },
+    "ch": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "chó",
+        "chổi",
+        "chuột",
+        "ếch",
+        "chuối",
+        "chim"
+      ]
+    },
+    "gh": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "ghế",
+        "ghẹ",
+        "ghim"
+      ]
+    },
+    "gi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "giỏ",
+        "giày",
+        "giường",
+        "giun"
+      ]
+    },
+    "kh": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "khế",
+        "khăn",
+        "khỉ",
+        "khoai"
+      ]
+    },
+    "ng": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "ngựa",
+        "ngỗng",
+        "ngô",
+        "ong",
+        "trống",
+        "răng"
+      ]
+    },
+    "ngh": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "nghé",
+        "nghệ"
+      ]
+    },
+    "nh": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "nho",
+        "nhà",
+        "nhện",
+        "nhãn",
+        "kính",
+        "hành"
+      ]
+    },
+    "ph": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "phở",
+        "phao",
+        "phích",
+        "cà phê"
+      ]
+    },
+    "qu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "quà",
+        "quạt",
+        "quần",
+        "quạ",
+        "quýt"
+      ]
+    },
+    "th": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "thỏ",
+        "thuyền",
+        "thìa",
+        "thước"
+      ]
+    },
+    "tr": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-03 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu từ với bài chữ ghép trong SHS; giáo viên duyệt ảnh và cách đọc.",
+      "tu": [
+        "trống",
+        "trăng",
+        "trứng",
+        "trâu",
+        "tre"
+      ]
     }
   },
   "dau": {

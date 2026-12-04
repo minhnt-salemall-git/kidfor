@@ -38,6 +38,22 @@ describe('mindmap', () => {
     expect(hit('thỏ', 'o')).toEqual(['ỏ']);
   });
 
+  it('bài phụ âm ghép: tô cả khối, đầu hoặc cuối tiếng; không tô khi là phần của chữ ghép dài hơn', () => {
+    const hit = (w: string, l: string) => marks(w, l).filter((m) => m.hit).map((m) => m.text);
+    expect(hit('chó', 'ch')).toEqual(['ch']);
+    expect(hit('ếch', 'ch')).toEqual(['ch']);
+    expect(hit('ngựa', 'ng')).toEqual(['ng']);
+    expect(hit('trống', 'ng')).toEqual(['ng']);
+    expect(hit('nghé', 'ng')).toEqual([]);
+    expect(hit('nghé', 'ngh')).toEqual(['ngh']);
+    expect(hit('giỏ', 'gi')).toEqual(['gi']);
+    expect(hit('gìn', 'gi')).toEqual([]);
+    expect(hit('quạt', 'qu')).toEqual(['qu']);
+    expect(hit('hành', 'nh')).toEqual(['nh']);
+    expect(hit('thỏ', 'h')).toEqual([]);
+    expect(hit('Chó', 'ch')).toEqual(['Ch']);
+  });
+
   it('bài q: q luôn đi với u, tô cả khối "qu"; bài y, p tô cả chữ ở cuối tiếng', () => {
     const hit = (w: string, l: string) => marks(w, l).filter((m) => m.hit).map((m) => m.text);
     expect(hit('quạt', 'q')).toEqual(['qu']);

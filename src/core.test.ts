@@ -4,8 +4,8 @@ import { derange, distractors, inLessonOrder, pendingReview } from './review';
 import { lessonIndex, SAMPLES } from './content';
 
 const C = SAMPLES.get('c')!;
-const P = SAMPLES.get('p')!; // 2 base strokes
-const UH = SAMPLES.get('u-horn')!; // ư: base u, then the horn (mark)
+const P = SAMPLES.get('p')!; // 3 base strokes (Vở luyện viết 1: hất, sổ, móc hai đầu)
+const UH = SAMPLES.get('u-horn')!; // ư: 3 base strokes of u, then the horn (mark) last
 const OH = SAMPLES.get('o-horn')!;
 
 /** Feed a recorded stroke: down at the first point, move through the rest, up at the last. */
@@ -51,24 +51,39 @@ describe('tracing', () => {
     const t = createTracker(P);
     expect(['missed', 'retry']).toContain(trace(t, fine(P[1]))); // second stroke first
     expect(t.stroke).toBe(0);
-    expect(trace(t, fine(P[0]))).toBe('next');
-    expect(trace(t, fine(P[1]))).toBe('done');
+    P.slice(0, -1).forEach((s) => expect(trace(t, fine(s))).toBe('next'));
+    expect(trace(t, fine(P[P.length - 1]))).toBe('done');
   });
 
   it('the horn of ư only opens after the base letter u', () => {
     const t = createTracker(UH);
-    expect(trace(t, fine(UH[1]))).toBe('missed');
-    expect(trace(t, fine(UH[0]))).toBe('next');
-    expect(trace(t, fine(UH[1]))).toBe('done');
+    const horn = UH[UH.length - 1];
+    expect(trace(t, fine(horn))).toBe('missed');
+    UH.slice(0, -1).forEach((s) => expect(trace(t, fine(s))).toBe('next'));
+    expect(trace(t, fine(horn))).toBe('done');
   });
 
+  it('a closed loop (nét cong kín) may start and end at the same point', () => {
+    const O = SAMPLES.get('o')!;
+    const t = createTracker(O);
+    expect(trace(t, fine(O[0]))).toBe('done');
+  });
+
+  it('a dot (chấm i, dấu nặng) is a tap: no direction to check', () => {
+    const I = SAMPLES.get('i')!;
+    const dot = I[I.length - 1];
+    const t = createTracker([dot]);
+    expect(trace(t, fine([...dot].reverse()))).toBe('done');
+  });
+
+  // Râu ư (Vở luyện viết 1 tr. 19): hai đầu râu đều sát thân chữ (cách nhau ~0,2 li) — vẫn phải giữ hướng.
   // Regression (chuẩn mục 7): nét râu ư/ơ viết từ trên xuống — tô ngược (từ dưới lên) không được tính.
   for (const [name, S] of [['ư', UH], ['ơ', OH]] as const) {
     it(`the horn of ${name} traced bottom-up is rejected`, () => {
       const t = createTracker(S);
-      expect(trace(t, fine(S[0]))).toBe('next');
-      expect(trace(t, fine([...S[1]].reverse()))).not.toBe('done');
-      expect(t.stroke).toBe(1);
+      S.slice(0, -1).forEach((s) => expect(trace(t, fine(s))).toBe('next'));
+      expect(trace(t, fine([...S[S.length - 1]].reverse()))).not.toBe('done');
+      expect(t.stroke).toBe(S.length - 1);
     });
   }
 });

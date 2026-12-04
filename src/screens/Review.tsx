@@ -26,7 +26,7 @@ export default function Review({ words, lastCompletedAt, go }: { words: Word[]; 
   const onDone = (mistakes: number) => { setResults({ ...results, [GAMES[step]]: mistakes }); setStep(step + 1); };
 
   if (step === -1) return (
-    <div className="screen center">
+    <div className="screen center review">
       <h1>{S.reviewTitle}</h1>
       <div className="row">{words.map((w) => <button key={w.id} className="card" onClick={() => sayWord(w)}><span className="big">{w.image}</span>{w.text}</button>)}</div>
       <div className="row">
@@ -39,7 +39,7 @@ export default function Review({ words, lastCompletedAt, go }: { words: Word[]; 
   if (step === 1) return <Find words={words} onDone={onDone} />;
   if (step === 2) return <Spell words={words} onDone={onDone} />;
   return (
-    <div className="screen center">
+    <div className="screen center review">
       <div className="huge pop">🏆</div>
       <div className="row">{words.map((w) => <span key={w.id} className="sticker">{w.image}</span>)}</div>
       <h1>+{BONUS_STARS} ⭐ {S.seeYou}</h1>
@@ -67,7 +67,7 @@ function Match({ words, onDone }: Game) {
   };
 
   return (
-    <div className="screen">
+    <div className="screen review">
       <h1>{S.matchTitle}</h1>
       <div className="columns">
         <div>{words.map((w) => <button key={w.id} className={`card ${matched.includes(w.id) ? 'ok' : picked === w.id ? 'picked' : ''}`} onClick={() => { setPicked(w.id); sayWord(w); }}><span className="big">{w.image}</span></button>)}</div>
@@ -94,9 +94,9 @@ function Find({ words, onDone }: Game) {
   };
 
   return (
-    <div className="screen center">
+    <div className="screen center review">
       <h1><button onClick={() => sayWord(word)}>🔊</button> {word.text}</h1>
-      <div className="row">{choices.map((w) => <button key={w.id} className="card" onClick={() => tap(w)}><span className="big">{w.image}</span></button>)}</div>
+      <div className="row choices">{choices.map((w) => <button key={w.id} className="card" onClick={() => tap(w)}><span className="big">{w.image}</span></button>)}</div>
       {fb}
     </div>
   );
@@ -127,7 +127,7 @@ function Spell({ words, onDone }: Game) {
   };
 
   return (
-    <div className="screen center">
+    <div className="screen center review">
       <button className="huge" onClick={() => sayWord(word)}>{word.image}</button>
       <div className="row">{target.map((_, k) => <span key={k} className="slot">{typed[k] ?? ''}</span>)}</div>
       <div className="row">

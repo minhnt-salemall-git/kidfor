@@ -43,6 +43,7 @@ header h1 { flex: 1; text-align: center; }
 .tile .upper { font-size: 1rem; color: #8a7a5c; }
 .tile.current { outline: 4px solid #4a90d9; }
 .tile.tone { background: #fff4d6; }
+.tile.digraph { background: #e6f1fc; }
 .tile.tone .upper { font-size: 0.85rem; }
 .letter-pair small { font-size: 1rem; }
 .stars { color: #e8a200; font-size: 1.1rem; letter-spacing: 2px; }
@@ -186,3 +187,24 @@ header h1 { flex: 1; text-align: center; }
   .mm-tray { width: auto; height: 26vh; overflow: hidden; grid-auto-rows: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
   .mm-card { height: 100%; touch-action: none; }
 }
+
+/* Ôn tập (screens/Review.tsx): mọi màn vừa một màn hình, không cuộn; ô, chữ, hình co giãn theo chiều cao/rộng màn.
+   --u = đơn vị theo cạnh ngắn hơn của màn, để màn to thì ô to, điện thoại xoay ngang thì ô nhỏ lại. */
+.review { --u: min(1vh, 1.6vw); gap: calc(2 * var(--u)); padding: calc(2 * var(--u)) 1rem; overflow: hidden; }
+.review h1 { font-size: clamp(1.2rem, calc(5 * var(--u)), 2.6rem); margin: 0; }
+.review .row { gap: calc(2 * var(--u)); }
+.review .card { min-width: 0; min-height: 0; padding: calc(1 * var(--u)) calc(2 * var(--u)); justify-content: center; }
+.review .card .big { font-size: clamp(2rem, calc(10 * var(--u)), 6rem); line-height: 1.1; }
+.review .card.word { font-size: clamp(1.3rem, calc(6 * var(--u)), 3.4rem); }
+.review .huge { font-size: clamp(3rem, calc(24 * var(--u)), 11rem); min-height: 0; }
+.review .sticker { font-size: clamp(2rem, calc(10 * var(--u)), 5rem); }
+.review .slot { width: calc(11 * var(--u)); height: calc(12 * var(--u)); min-width: 44px; min-height: 48px;
+  font-size: clamp(1.6rem, calc(7 * var(--u)), 3.6rem); display: flex; align-items: flex-end; justify-content: center; }
+.review button { min-width: max(56px, calc(9 * var(--u))); min-height: max(56px, calc(9 * var(--u))); }
+.review .choices .card { width: clamp(80px, calc(22 * var(--u)), 220px); aspect-ratio: 1; }
+
+/* Nối từ: hai cột hình | từ, 5 hàng bằng nhau lấp đầy chiều cao, hàng hai cột thẳng nhau. */
+.review .columns { flex: 1; min-height: 0; gap: clamp(1.5rem, 8vw, 8rem); }
+.review .columns > div { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: calc(1.5 * var(--u));
+  width: clamp(110px, 24vw, 300px); }
+.review .columns .card { height: 100%; width: 100%; }

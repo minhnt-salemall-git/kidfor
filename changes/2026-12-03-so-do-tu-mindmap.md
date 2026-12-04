@@ -206,3 +206,29 @@ Minh chọn: vẽ SVG theo đợt; Claude soạn nháp danh sách từ (`daXacMi
 - Câu hỏi giáo viên: "bắp" (từ miền Nam, phổ thông là "ngô"); "mẹ", "quả", "gỗ", "lọ", "len", "ve", "hành" khó vẽ rõ;
   dừa/dứa cùng bảng; bài q tô cả "qu" và cách đọc; bài p có dạy cùng "ph" không; bài y toàn y cuối vần (thêm "y tá"?);
   bài i nhiều i cuối vần; từ có vần bé chưa học tới (trăng, khăn, gấu); nghe duyệt 45 file TTS mới.
+
+## Lượt 9 — phụ âm ghép ch, gh, gi, kh, ng, ngh, nh, ph, qu, th, tr (Minh: "làm tiếp với phụ âm ghép")
+
+- Bài tô (`DIGRAPHS`, `src/content/index.ts`; `kind: 'digraph'`): bé tô từng chữ con, chữ trước xong mới sang chữ sau,
+  giữ nguyên nét và thứ tự nét của bài chữ cái, đặt cách nhau 0,5 li. Đứng sau 29 chữ, theo thứ tự Minh đưa.
+  TODO(chuan): thứ tự bài trong SHS; nét nối và khoảng cách chữ theo mẫu chữ 2002 (nháp viết rời); cách đọc
+  (chờ, gờ, di, khờ, ngờ, ngờ, nhờ, phờ, quờ, thờ, trờ — gh/ngh có gọi "gờ kép/ngờ kép"? gi đọc "di"?), `soundVerified: false`.
+- Ghi âm cách đọc: `public/audio/letters/{ch,gh,…}.mp3` (TTS Universal, chua-duyet), meta thêm 11 mục.
+- Trò kéo hình (`mindmap.json`, nháp): ch: chó, chổi, chuột, ếch, chuối, chim · gh: ghế, ghẹ, ghim · gi: giỏ, giày, giường, giun ·
+  kh: khế, khăn, khỉ, khoai · ng: ngựa, ngỗng, ngô, ong, trống, răng · ngh: nghé, nghệ · nh: nho, nhà, nhện, nhãn, kính, hành ·
+  ph: phở, phao, phích, cà phê · qu: quà, quạt, quần, quạ, quýt · th: thỏ, thuyền, thìa, thước · tr: trống, trăng, trứng, trâu, tre.
+  Bỏ "quả" khỏi bảng qu (trùng hình quả màu cam với "quýt"); không dùng "ngan" ở bảng ng (giống hình "ngỗng").
+- `marks()`: khối chữ ghép được tô khi đúng bằng chữ ghép của bài (ng không tô trong "ngh", gi không tô trong "gì").
+- 25 ảnh SVG mới (+ ngô dùng hình bắp), 26 ghi âm từ. Trang chủ: ô chữ ghép nền xanh nhạt; phụ huynh đếm riêng chữ ghép.
+- Test mới: `mindmap.test.ts` (chữ ghép), `content.test.ts` "bài phụ âm ghép" (11 bài, nét ghép đúng thứ tự, trái → phải,
+  trong bảng, tô xong bài, có ghi âm + meta, mỗi từ tô được chữ ghép). 235/235, `tsc` OK.
+- Chạy thử: ngh (1024×768), ch (667×375), qu (390×844): tô xong → sơ đồ (khối chữ ghép tô đỏ) → kéo đủ → Thưởng.
+
+### Review lượt 9 (vi-chuan-reviewer): lần 1 CHƯA ĐẠT → đã sửa → ĐẠT ở mức bản nháp
+
+- Đã sửa: chốt phát hành quét mọi bài (`LESSONS`), không chỉ 29 chữ; mọi nét chữ ghép mang `DRAFT` (phần ghép chưa đối chiếu,
+  kể cả khi chữ con đã duyệt), có test; từ khoá kh → khỉ 🐒 (⭐ dễ hiểu là "khế"/điểm); ngh bỏ emoji 🐃 (trâu, không phải nghé).
+  246/246; `--mode release` liệt kê đủ ch…tr.
+- Câu hỏi giáo viên: cách đọc gh/ngh ("gờ kép"?), gi ("di"?), qu; thứ tự bài chữ ghép trong SHS; nét nối và khoảng cách chữ
+  con; nét ngang của t trong th/tr viết lúc nào; có giữ từ có chữ ghép ở cuối (ong, trống, răng, kính, hành, ếch) không;
+  "cà phê", "nghệ", "ghẹ", "ghim", "phích", "thìa" có hợp với trẻ không.
