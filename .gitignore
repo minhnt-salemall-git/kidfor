@@ -4,3 +4,6 @@ dev-dist
 docs/references/
 audio-src/
 .playwright-mcp/
+# Sách scan / PDF có bản quyền và ảnh chụp tạm: chỉ đối chiếu nội bộ (chuan-tieng-viet.md mục 1)
+img/
+be-to-chu-agents.zip

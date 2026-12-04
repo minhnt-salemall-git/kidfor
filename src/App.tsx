@@ -23,7 +23,7 @@ export type Screen =
 /** Set by "Để sau": don't ask again until the app is next opened. */
 export const later = { review: false };
 
-/** Review waiting? Go there first, else where asked. */
+/** Review waiting? Go there first, else where asked. Not used at app start: the app always opens on the letter list. */
 export async function home(go: Go, otherwise: Screen = { name: 'picker' }) {
   // Ôn tập 5 từ chỉ tính bài chữ cái; bài dấu thanh không có từ khoá riêng.
   const letters = (await db.progress.toArray()).filter((p) => byId(p.letterId)?.kind === 'letter');
@@ -37,7 +37,8 @@ export default function App() {
   const [screen, go] = useState<Screen | null>(null);
   const [session, setSession] = useState(0); // bumped by the parent to restart the session timer
 
-  useEffect(() => { home(go); getValue('volume').then(setVolume); }, []);
+  // Mở app luôn vào trang danh sách chữ (Minh yêu cầu 2026-12-04). Ôn tập chỉ mời khi bé về trang chủ sau một bài.
+  useEffect(() => { go({ name: 'picker' }); getValue('volume').then(setVolume); }, []);
 
   // Session limit: when time is up the character "goes to sleep".
   useEffect(() => {

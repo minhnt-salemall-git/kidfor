@@ -2,7 +2,7 @@
 // public/audio/ (chưa có file thì im lặng; không gọi TTS lúc chạy — docs/chuan-tieng-viet.md mục 5).
 import { resample, type Pt } from '../tracing';
 import { telex } from '../mindmap';
-import { DRAFT, STROKES, toneOn, type Stroke, type ToneKey } from './strokes';
+import { STROKES, toneOn, type Stroke, type ToneKey } from './strokes';
 import { toBoard } from './board';
 import lessons from './lessons.json';
 import mindmap from './mindmap.json';
@@ -92,43 +92,33 @@ export const TONE_LESSONS: Letter[] = lessons.baiHoc.flatMap((b) => {
   const char = nfc(v.char.normalize('NFD') + TONE_MARK[dau]);
   const name = nfc(b.noiDung).match(/dấu \S+/)![0]; // tên dấu đúng như tên bài
   return [{ id: `dau-${dau}`, kind: 'tone' as const, tone: dau, char, upper: name, sound: name, soundVerified: false, // file tones/*.mp3 chưa duyệt
-    strokes: [...v.strokes, toneOn(v.strokes, dau)], word: { id: `dau-${dau}`, text: char, image: '' } }];
+    strokes: [...v.strokes, toneOn(v.id, dau)], word: { id: `dau-${dau}`, text: char, image: '' } }];
 });
 
-// Bài phụ âm ghép (Minh yêu cầu 2026-12-03): bé tô từng chữ con của chữ ghép, chữ trước xong mới sang chữ sau, mỗi chữ
-// giữ nguyên nét và thứ tự nét như bài chữ cái, đặt cách nhau DIGRAPH_GAP li.
-// TODO(chuan): (1) thứ tự bài và vị trí các bài chữ ghép trong SHS; (2) nét nối giữa các chữ con và khoảng cách chữ theo
-// mẫu chữ 2002 (bản nháp viết rời từng chữ); (3) cách đọc từng chữ ghép (đặc biệt gh, ngh — "gờ kép", "ngờ kép"? — gi, qu).
-const DIGRAPH_GAP = 0.5;
-// id, các chữ con, cách đọc âm (chưa xác minh), từ khoá, ảnh tạm
+// Bài phụ âm ghép (Minh yêu cầu 2026-12-03). Nét lấy từ trang chữ ghép của Vở luyện viết 1 (strokes.ts): chữ ghép
+// viết LIỀN, có nét nối, số nét theo chữ mẫu (vd. ch: nét 1 là c nối lên khuyết h rồi sổ xuống, nét 2 móc của h).
+// Thứ tự bài theo vở: 14 ch kh · 17 gi · 18 gh nh · 19 ng ngh · 22 tr · 23 th · 26 ph qu.
+// TODO(chuan): vở xếp mỗi chữ ghép ngay sau chữ đơn cùng bài (vd. ch kh sau u ư); app tạm để cả khối sau 29 chữ.
+// Cách đọc 11 chữ ghép: Minh nghe duyệt 2026-12-04.
+// TODO(chuan): cách gọi gh/ngh ("gờ"/"ngờ" hay "gờ kép"/"ngờ kép"), gi ("di"), qu ("quờ") — Minh duyệt theo bản ghi, chưa đối chiếu SHS.
+// id, các chữ con, cách đọc âm (Minh duyệt 2026-12-04), từ khoá, ảnh tạm
 const digraphRows: [string, string[], string, string, string][] = [
   ['ch', ['c', 'h'], 'chờ', 'chó', '🐕'],
-  ['gh', ['g', 'h'], 'gờ', 'ghế', '🪑'],
-  ['gi', ['g', 'i'], 'di', 'giày', '👟'],
   ['kh', ['k', 'h'], 'khờ', 'khỉ', '🐒'],
+  ['gi', ['g', 'i'], 'di', 'giày', '👟'],
+  ['gh', ['g', 'h'], 'gờ', 'ghế', '🪑'],
+  ['nh', ['n', 'h'], 'nhờ', 'nhà', '🏠'],
   ['ng', ['n', 'g'], 'ngờ', 'ngựa', '🐴'],
   ['ngh', ['n', 'g', 'h'], 'ngờ', 'nghé', ''], // chưa có emoji con nghé: màn Thưởng hiện chữ
-  ['nh', ['n', 'h'], 'nhờ', 'nhà', '🏠'],
+  ['tr', ['t', 'r'], 'trờ', 'trống', '🥁'],
+  ['th', ['t', 'h'], 'thờ', 'thỏ', '🐇'],
   ['ph', ['p', 'h'], 'phờ', 'phở', '🍜'],
   ['qu', ['q', 'u'], 'quờ', 'quà', '🎁'],
-  ['th', ['t', 'h'], 'thờ', 'thỏ', '🐇'],
-  ['tr', ['t', 'r'], 'trờ', 'trống', '🥁'],
 ];
-// Nguồn của nét ghép luôn là DRAFT: dù chữ con đã duyệt, phần ghép (khoảng cách, nét nối) vẫn chưa ai đối chiếu.
-const shift = (s: Stroke, dx: number): Stroke => ({ ...s, source: DRAFT, points: s.points.map(([x, y]): Pt => [x + dx, y]) });
 export const DIGRAPHS: Letter[] = digraphRows.map(([id, parts, sound, text, image]) => {
-  const ls = parts.map((p) => all.find((l) => l.id === p)!);
-  const strokes: Stroke[] = [];
-  let right = -Infinity;
-  for (const l of ls) {
-    const xs = l.strokes.flatMap((s) => s.points.map((p) => p[0]));
-    const dx = right === -Infinity ? 0 : right + DIGRAPH_GAP - Math.min(...xs);
-    strokes.push(...l.strokes.map((s) => shift(s, dx)));
-    right = Math.max(...xs) + dx;
-  }
-  const char = nfc(ls.map((l) => l.char).join(''));
+  const char = nfc(parts.map((p) => all.find((l) => l.id === p)!.char).join(''));
   return { id, kind: 'digraph' as const, char, upper: nfc(char[0].toUpperCase() + char.slice(1)), sound: nfc(sound),
-    soundVerified: false, strokes, word: { id: telex(text), text: nfc(text), image } };
+    soundVerified: true, strokes: STROKES[id], word: { id: telex(text), text: nfc(text), image } };
 });
 
 /** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép. */

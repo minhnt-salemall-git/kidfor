@@ -354,10 +354,10 @@
     "cachDoc": "chờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "gh",
@@ -366,10 +366,10 @@
     "cachDoc": "gờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "gi",
@@ -378,10 +378,10 @@
     "cachDoc": "di",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "kh",
@@ -390,10 +390,10 @@
     "cachDoc": "khờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "ng",
@@ -402,10 +402,10 @@
     "cachDoc": "ngờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "ngh",
@@ -414,10 +414,10 @@
     "cachDoc": "ngờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "nh",
@@ -426,10 +426,10 @@
     "cachDoc": "nhờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "ph",
@@ -438,10 +438,10 @@
     "cachDoc": "phờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "qu",
@@ -450,10 +450,10 @@
     "cachDoc": "quờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "th",
@@ -462,10 +462,10 @@
     "cachDoc": "thờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   },
   {
     "id": "tr",
@@ -474,9 +474,9 @@
     "cachDoc": "trờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-03 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): cách đọc chữ ghép theo SHS chưa xác minh (gh, ngh: 'gờ/ngờ' hay 'gờ kép/ngờ kép'? gi: 'di'?). TODO(chuan): người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "Minh",
+    "ngayDuyet": "2026-12-04",
+    "trangThai": "da-duyet",
+    "ghiChu": "Minh nghe duyệt 2026-12-04."
   }
 ]

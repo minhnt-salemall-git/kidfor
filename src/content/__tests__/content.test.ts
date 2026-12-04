@@ -61,16 +61,35 @@ describe('chữ và nét (mục 2–4)', () => {
   }
 
   // Lỗi đã biết (mục 7): nét râu (móc) ư/ơ viết từ trên xuống, sau khi xong chữ gốc.
+  // Chữ mẫu Vở luyện viết 1 (tr. 15 ơ, tr. 19 ư): đặt bút ở đầu râu, vòng qua đỉnh sang phải rồi xuống, dừng chạm chữ gốc.
   for (const id of ['u-horn', 'o-horn']) {
-    it(`hồi quy: râu ${id} là nét mark cuối, đi từ trên xuống`, () => {
+    it(`hồi quy: râu ${id} là nét mark cuối, đi từ trên xuống, dừng chạm chữ gốc`, () => {
       const l = LETTERS.find((x) => x.id === id)!;
       const horn = l.strokes[l.strokes.length - 1];
       expect(horn.kind).toBe('mark');
       const [first, last] = [horn.points[0], horn.points[horn.points.length - 1]];
       expect(first[1]).toBeGreaterThan(last[1]); // y hướng lên: điểm đặt bút cao hơn điểm dừng
-      for (let k = 1; k < horn.points.length; k++) expect(horn.points[k][1]).toBeLessThanOrEqual(horn.points[k - 1][1]);
+      const top = horn.points.reduce((m, p) => (p[1] > m[1] ? p : m));
+      expect(top[0]).toBeLessThan(Math.max(...horn.points.map((p) => p[0]))); // qua đỉnh rồi mới sang phải, xuống
+      const base = l.strokes.filter((s) => s.kind === 'base').flatMap((s) => s.points);
+      expect(Math.min(...base.map((p) => Math.hypot(p[0] - last[0], p[1] - last[1])))).toBeLessThanOrEqual(0.3);
     });
   }
+
+  it('nét chữ cái lấy từ Vở luyện viết 1 (ghi số trang); chỉ dấu trăng của ă còn nháp (sách không có mũi tên)', () => {
+    for (const l of LETTERS) {
+      l.strokes.forEach((s, k) => {
+        if (l.id === 'a-breve' && k === l.strokes.length - 1) expect(s.source).toBe(DRAFT);
+        else expect(s.source, `${l.char} nét ${k + 1}`).toMatch(/^Vở luyện viết 1 \(KNTT\) tập 1, tr\. \d+/);
+      });
+    }
+  });
+
+  it('số nét theo chữ mẫu Vở luyện viết 1', () => {
+    const N: Record<string, number> = { a: 2, b: 1, c: 1, d: 2, đ: 3, e: 1, ê: 3, g: 2, h: 2, i: 3, k: 2, l: 1, m: 3, n: 2,
+      o: 1, ô: 3, ơ: 2, p: 3, q: 2, r: 1, s: 1, t: 3, u: 3, ư: 4, v: 1, x: 2, y: 3, ă: 3, â: 4 };
+    for (const l of LETTERS) expect(l.strokes.length, l.char).toBe(N[l.char]);
+  });
 
   it('dấu phụ nằm trên/cạnh chữ gốc, không lạc ra xa', () => {
     for (const l of LETTERS) {
@@ -232,6 +251,16 @@ describe('trò Sơ đồ từ (mindmap.json)', () => {
     expect(mindmapBoards('dau-nang')[0].label).toBe('dấu chấm'); // SHS bài 7: "Ô, ô, dấu chấm"
   });
 
+  it('cả 5 bài dấu thanh (huyền, sắc, hỏi, ngã, nặng) đều có trò kéo hình, đủ 8 từ mang đúng dấu', () => {
+    expect(TONE_LESSONS.map((t) => t.tone).sort()).toEqual(['hoi', 'huyen', 'nang', 'nga', 'sac']);
+    for (const t of TONE_LESSONS) {
+      const [b] = mindmapBoards(t.id);
+      expect(b?.kind, t.id).toBe('tone');
+      expect(b.words, t.id).toHaveLength(8);
+      for (const w of b.words) expect(toneOf(w.text), `${t.id}: ${w.text}`).toBe(t.tone);
+    }
+  });
+
   it('mọi từ có ảnh', () => {
     for (const id of [...Object.keys(MAP.chu), ...TONE_LESSONS.map((t) => t.id)]) {
       for (const board of mindmapBoards(id)) for (const w of board.words) expect(w.image, `thiếu src/assets/mindmap/${w.id}.svg`).toBeTruthy();
@@ -338,10 +367,15 @@ describe('bài phụ âm ghép', () => {
     nh: ['n', 'h'], ph: ['p', 'h'], qu: ['q', 'u'], th: ['t', 'h'], tr: ['t', 'r'],
   };
 
-  it('đủ 11 chữ ghép, đứng sau các chữ cái, đúng thứ tự Minh đưa', () => {
-    expect(DIGRAPHS.map((d) => d.id)).toEqual(Object.keys(PARTS));
+  // Thứ tự bài trong Vở luyện viết 1: 14 ch kh · 17 gi · 18 gh nh · 19 ng ngh · 22 tr · 23 th · 26 ph qu.
+  const ORDER = ['ch', 'kh', 'gi', 'gh', 'nh', 'ng', 'ngh', 'tr', 'th', 'ph', 'qu'];
+  // Số nét theo chữ mẫu (số đánh trên chữ mẫu từng trang).
+  const NET: Record<string, number> = { ch: 2, kh: 3, gi: 4, gh: 3, nh: 3, ng: 4, ngh: 5, tr: 3, th: 4, ph: 4, qu: 5 };
+
+  it('đủ 11 chữ ghép, đứng sau các chữ cái, theo thứ tự bài trong Vở luyện viết 1', () => {
+    expect(DIGRAPHS.map((d) => d.id)).toEqual(ORDER);
     const ids = LESSONS.map((l) => l.id);
-    expect(ids.slice(-DIGRAPHS.length)).toEqual(Object.keys(PARTS));
+    expect(ids.slice(-DIGRAPHS.length)).toEqual(ORDER);
     expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
   });
 
@@ -364,25 +398,10 @@ describe('bài phụ âm ghép', () => {
         expect(m.cachDoc).toBe(d.sound);
       });
 
-      it('nét: từng chữ con viết xong rồi mới sang chữ sau, giữ đúng thứ tự nét của chữ con, đặt trái → phải không chồng nhau', () => {
-        expect(d.strokes.map((s) => s.kind)).toEqual(parts.flatMap((p) => p.strokes.map((s) => s.kind)));
-        let k = 0, prevRight = -Infinity;
-        for (const p of parts) {
-          const mine = d.strokes.slice(k, k + p.strokes.length); k += p.strokes.length;
-          const dx = mine[0].points[0][0] - p.strokes[0].points[0][0];
-          mine.forEach((s, j) => s.points.forEach(([x, y], i) => {
-            expect(x).toBeCloseTo(p.strokes[j].points[i][0] + dx);
-            expect(y).toBeCloseTo(p.strokes[j].points[i][1]);
-          }));
-          const xs = mine.flatMap((s) => s.points.map((q) => q[0]));
-          expect(Math.min(...xs)).toBeGreaterThan(prevRight);
-          prevRight = Math.max(...xs);
-        }
-      });
-
-      it('cách ghép chữ (khoảng cách, nét nối) chưa đối chiếu mẫu chữ → mọi nét mang nguồn nháp, chốt phát hành chặn', () => {
-        d.strokes.forEach((s) => expect(s.source).toBe(DRAFT));
-        expect(d.soundVerified).toBe(false);
+      it('nét lấy từ trang chữ ghép của Vở luyện viết 1 (viết liền, có nét nối), đúng số nét chữ mẫu', () => {
+        expect(d.strokes).toHaveLength(NET[d.id]);
+        d.strokes.forEach((s) => expect(s.source).toMatch(/^Vở luyện viết 1 \(KNTT\) tập 1, tr\. \d+/));
+        expect(d.soundVerified).toBe(true); // cách đọc: Minh duyệt 2026-12-04
       });
 
       it('nằm trong bảng tô và tô theo đúng nét thì xong bài', () => {
