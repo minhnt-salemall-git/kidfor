@@ -43,6 +43,7 @@ header h1 { flex: 1; text-align: center; }
 .tile .upper { font-size: 1rem; color: #8a7a5c; }
 .tile.current { outline: 4px solid #4a90d9; }
 .tile.tone { background: #fff4d6; }
+.tile.digraph { background: #e6f1fc; }
 .tile.tone .upper { font-size: 0.85rem; }
 .letter-pair small { font-size: 1rem; }
 .stars { color: #e8a200; font-size: 1.1rem; letter-spacing: 2px; }

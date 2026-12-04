@@ -1,6 +1,6 @@
 // content:check — kiểm tra gói nội dung theo docs/chuan-tieng-viet.md.
 import { describe, expect, it } from 'vitest';
-import { BOARD_STROKES, byId, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS } from '..';
+import { BOARD_STROKES, byId, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS } from '..';
 import { createTracker } from '../../tracing';
 import { marks, telex, toneOf } from '../../mindmap';
 import mindmap from '../mindmap.json';
@@ -98,8 +98,9 @@ describe('chữ và nét (mục 2–4)', () => {
 
   // Chốt phát hành: `npm run release:check` (vitest --mode release) THẤT BẠI khi còn dữ liệu chưa xác minh.
   it('chốt phát hành: không còn nét nháp hay cách đọc chưa xác minh', () => {
-    const drafts = LETTERS.filter((l) => l.strokes.some((s) => s.source === DRAFT)).map((l) => l.char);
-    const sounds = LETTERS.filter((l) => !l.soundVerified).map((l) => l.char);
+    // Quét mọi bài (chữ cái, dấu thanh, chữ ghép), không chỉ 29 chữ.
+    const drafts = LESSONS.filter((l) => l.strokes.some((s) => s.source === DRAFT)).map((l) => l.char);
+    const sounds = LESSONS.filter((l) => !l.soundVerified).map((l) => l.char);
     const msg = `[XÁC MINH] nét nháp: ${drafts.join(' ') || '—'}; cách đọc chưa xác minh: ${sounds.join(' ') || '—'}`;
     if (import.meta.env.MODE === 'release') expect([...drafts, ...sounds], msg).toEqual([]);
     else if (drafts.length || sounds.length) console.warn(msg);
@@ -145,11 +146,12 @@ describe('file ghi âm chữ cái (mục 5)', () => {
     }
   });
 
-  it('meta.json đủ 29 mục, không trùng, chữ khớp NFC, có nguồn', () => {
-    expect(meta).toHaveLength(29);
-    expect(new Set(meta.map((m) => m.id)).size).toBe(29);
+  it('meta.json đủ 29 chữ cái + các chữ ghép, không trùng, chữ khớp NFC, có nguồn', () => {
+    const all = [...LETTERS, ...DIGRAPHS];
+    expect(meta).toHaveLength(all.length);
+    expect(new Set(meta.map((m) => m.id)).size).toBe(all.length);
     for (const m of meta as unknown as { id: string; chu: string; nguon: string }[]) {
-      expect(m.chu).toBe(LETTERS.find((l) => l.id === m.id)!.char);
+      expect(m.chu).toBe(all.find((l) => l.id === m.id)!.char);
       expect(m.chu).toBe(m.chu.normalize('NFC'));
       expect(m.nguon.trim()).not.toBe('');
     }
@@ -205,7 +207,7 @@ describe('trò Sơ đồ từ (mindmap.json)', () => {
   });
 
   it('khoá "chu" là chữ có thật; khoá "dau" là dấu thanh của một bài trong lessons.json', () => {
-    for (const id of Object.keys(MAP.chu)) expect(LETTERS.map((l) => l.id)).toContain(id);
+    for (const id of Object.keys(MAP.chu)) expect(LESSONS.filter((l) => l.kind !== 'tone').map((l) => l.id)).toContain(id);
     const dau = lessons.baiHoc.map((b) => (b as { dau?: string }).dau).filter(Boolean);
     expect(Object.keys(MAP.dau).sort()).toEqual([...dau].sort());
   });
@@ -325,6 +327,76 @@ describe('bài tô dấu thanh (mục 4)', () => {
         t.strokes.forEach((s) => expect(s.source.trim()).not.toBe(''));
         const drafts = t.strokes.filter((s) => s.source === DRAFT).length;
         if (import.meta.env.MODE === 'release') expect(drafts, `[XÁC MINH] nét nháp: ${t.upper}`).toBe(0);
+      });
+    });
+  }
+});
+
+describe('bài phụ âm ghép', () => {
+  const PARTS: Record<string, string[]> = {
+    ch: ['c', 'h'], gh: ['g', 'h'], gi: ['g', 'i'], kh: ['k', 'h'], ng: ['n', 'g'], ngh: ['n', 'g', 'h'],
+    nh: ['n', 'h'], ph: ['p', 'h'], qu: ['q', 'u'], th: ['t', 'h'], tr: ['t', 'r'],
+  };
+
+  it('đủ 11 chữ ghép, đứng sau các chữ cái, đúng thứ tự Minh đưa', () => {
+    expect(DIGRAPHS.map((d) => d.id)).toEqual(Object.keys(PARTS));
+    const ids = LESSONS.map((l) => l.id);
+    expect(ids.slice(-DIGRAPHS.length)).toEqual(Object.keys(PARTS));
+    expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
+  });
+
+  for (const d of DIGRAPHS) {
+    describe(d.char, () => {
+      const parts = PARTS[d.id].map((id) => LETTERS.find((l) => l.id === id)!);
+
+      it('chữ là ghép các chữ con, NFC; có cách đọc và ghi âm có metadata', () => {
+        expect(d.kind).toBe('digraph');
+        expect(d.char).toBe(parts.map((p) => p.char).join(''));
+        expect(isNfc(d.char) && isNfc(d.sound)).toBe(true);
+        expect(d.sound).not.toBe('');
+        const files = Object.keys(import.meta.glob('/public/audio/letters/*.mp3', { query: '?url', eager: true }));
+        expect(files, `thiếu letters/${d.id}.mp3`).toContain(`/public/audio/letters/${d.id}.mp3`);
+        const meta = import.meta.glob('/public/audio/letters/meta.json', { import: 'default', eager: true })['/public/audio/letters/meta.json'] as
+          { id: string; chu: string; cachDoc: string }[];
+        const m = meta.find((x) => x.id === d.id)!;
+        expect(m, `thiếu metadata ${d.id}`).toBeTruthy();
+        expect(m.chu).toBe(d.char);
+        expect(m.cachDoc).toBe(d.sound);
+      });
+
+      it('nét: từng chữ con viết xong rồi mới sang chữ sau, giữ đúng thứ tự nét của chữ con, đặt trái → phải không chồng nhau', () => {
+        expect(d.strokes.map((s) => s.kind)).toEqual(parts.flatMap((p) => p.strokes.map((s) => s.kind)));
+        let k = 0, prevRight = -Infinity;
+        for (const p of parts) {
+          const mine = d.strokes.slice(k, k + p.strokes.length); k += p.strokes.length;
+          const dx = mine[0].points[0][0] - p.strokes[0].points[0][0];
+          mine.forEach((s, j) => s.points.forEach(([x, y], i) => {
+            expect(x).toBeCloseTo(p.strokes[j].points[i][0] + dx);
+            expect(y).toBeCloseTo(p.strokes[j].points[i][1]);
+          }));
+          const xs = mine.flatMap((s) => s.points.map((q) => q[0]));
+          expect(Math.min(...xs)).toBeGreaterThan(prevRight);
+          prevRight = Math.max(...xs);
+        }
+      });
+
+      it('cách ghép chữ (khoảng cách, nét nối) chưa đối chiếu mẫu chữ → mọi nét mang nguồn nháp, chốt phát hành chặn', () => {
+        d.strokes.forEach((s) => expect(s.source).toBe(DRAFT));
+        expect(d.soundVerified).toBe(false);
+      });
+
+      it('nằm trong bảng tô và tô theo đúng nét thì xong bài', () => {
+        BOARD_STROKES.get(d.id)!.flat().forEach(([x, y]) => expect(x >= 0 && x <= BOARD && y >= 0 && y <= BOARD).toBe(true));
+        const ss = SAMPLES.get(d.id)!, tr = createTracker(ss);
+        let r = '';
+        for (const s of ss) { expect(tr.down(s[0])).toBe(true); s.forEach((p) => tr.move(p)); r = tr.up(s[s.length - 1]); }
+        expect(r).toBe('done');
+      });
+
+      it('có trò kéo hình, mỗi từ tô được chữ ghép', () => {
+        const [b] = mindmapBoards(d.id);
+        expect(b.target).toBe(d.char);
+        for (const w of b.words) expect(marks(w.text, d.char).some((m) => m.hit), w.text).toBe(true);
       });
     });
   }
