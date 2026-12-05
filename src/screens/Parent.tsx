@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { home, type Go } from '../App';
 import { db, getValue, setValue } from '../db';
 import { setVolume } from '../audio';
-import { byId, DIGRAPHS, LETTERS, TONE_LESSONS } from '../content';
+import { byId, DIGITS, DIGRAPHS, LETTERS, TONE_LESSONS, VAN_LESSONS } from '../content';
 
 const problem = () => [2 + Math.floor(Math.random() * 8), 2 + Math.floor(Math.random() * 8)];
 
@@ -37,13 +37,13 @@ export default function Parent({ go, onSaved }: { go: Go; onSaved: () => void })
 function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   const [minutes, setMinutes] = useState(15);
   const [volume, setVol] = useState(1);
-  const [stats, setStats] = useState({ done: 0, tones: 0, digraphs: 0, stars: 0, reviews: 0 });
+  const [stats, setStats] = useState({ done: 0, tones: 0, digraphs: 0, digits: 0, van: 0, stars: 0, reviews: 0 });
 
   useEffect(() => {
     getValue('sessionMinutes').then(setMinutes);
     getValue('volume').then(setVol);
     Promise.all([db.progress.toArray(), getValue('starsTotal'), db.reviewSessions.filter((s) => !!s.finishedAt).count()])
-      .then(([ps, bonus, reviews]) => setStats({ done: ps.filter((p) => byId(p.letterId)?.kind === 'letter').length, tones: ps.filter((p) => byId(p.letterId)?.kind === 'tone').length, digraphs: ps.filter((p) => byId(p.letterId)?.kind === 'digraph').length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
+      .then(([ps, bonus, reviews]) => setStats({ done: ps.filter((p) => byId(p.letterId)?.kind === 'letter').length, tones: ps.filter((p) => byId(p.letterId)?.kind === 'tone').length, digraphs: ps.filter((p) => byId(p.letterId)?.kind === 'digraph').length, digits: ps.filter((p) => byId(p.letterId)?.kind === 'digit').length, van: ps.filter((p) => byId(p.letterId)?.kind === 'van').length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
   }, []);
 
   const save = async () => {
@@ -57,7 +57,7 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   return (
     <div className="screen settings">
       <h1>Cài đặt</h1>
-      <p>Bé đã tô {stats.done}/{LETTERS.length} chữ, {stats.tones}/{TONE_LESSONS.length} dấu thanh, {stats.digraphs}/{DIGRAPHS.length} chữ ghép, {stats.reviews} lần ôn tập, tổng {stats.stars} ⭐.</p>
+      <p>Bé đã tô {stats.done}/{LETTERS.length} chữ, {stats.tones}/{TONE_LESSONS.length} dấu thanh, {stats.digraphs}/{DIGRAPHS.length} chữ ghép, {stats.digits}/{DIGITS.length} chữ số, {stats.van}/{VAN_LESSONS.length} vần, {stats.reviews} lần ôn tập, tổng {stats.stars} ⭐.</p>
       <label>Thời gian mỗi phiên: {minutes} phút
         <input type="range" min={5} max={30} step={5} value={minutes} onChange={(e) => setMinutes(+e.target.value)} />
       </label>

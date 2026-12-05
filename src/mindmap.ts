@@ -26,8 +26,9 @@ const INITIALS = ['ngh', 'ng', 'nh', 'gh', 'kh', 'ph', 'th', 'tr', 'ch', 'qu', '
 const FINALS = ['ng', 'nh', 'ch'];
 const VOWELS = 'aăâeêioôơuưy';
 
-/** Split a word into units — digraphs stay together — and mark the units that are the lesson's letter or carry its tone. */
-export function marks(word: string, target: string, kind: 'letter' | 'tone' = 'letter') {
+/** Split a word into units — digraphs stay together — and mark the units that are the lesson's letter or carry its tone.
+ *  Bài vần ('van'): mỗi tiếng tách âm đầu | vần; tô cả phần vần (kể cả dấu thanh) khi vần đúng là vần của bài. */
+export function marks(word: string, target: string, kind: 'letter' | 'tone' | 'van' = 'letter') {
   const out: { text: string; hit: boolean }[] = [];
   for (const [k, syl] of word.normalize('NFC').split(' ').entries()) {
     if (k) out.push({ text: ' ', hit: false });
@@ -35,6 +36,15 @@ export function marks(word: string, target: string, kind: 'letter' | 'tone' = 'l
     const base = chars.map(baseLetter).join('').toLowerCase();
     // "gi" is an initial only when a vowel follows ("giỏ"); in "gì", "gìn" the i is the vowel.
     const ini = INITIALS.find((d) => base.startsWith(d) && base.length > d.length && (d !== 'gi' || VOWELS.includes(base[2]))) ?? '';
+    if (kind === 'van') {
+      // Âm đầu: chữ ghép (kể cả qu), không thì một phụ âm đơn ("gìn" → g | ìn). Không có âm đầu: cả tiếng là vần ("ấm").
+      const n = ini ? ini.length : VOWELS.includes(base[0]) ? 0 : 1;
+      const rhyme = chars.slice(n).join('');
+      const hit = baseLetter(rhyme).toLowerCase() === target.normalize('NFC').toLowerCase();
+      if (!hit) out.push({ text: syl, hit: false });
+      else for (const text of [chars.slice(0, n).join(''), rhyme].filter(Boolean)) out.push({ text, hit: text === rhyme });
+      continue;
+    }
     const fin = FINALS.find((d) => base.endsWith(d) && base.length - d.length >= ini.length + 1) ?? '';
     const units = [chars.slice(0, ini.length).join(''), ...chars.slice(ini.length, chars.length - fin.length), chars.slice(chars.length - fin.length).join('')];
     for (const text of units.filter(Boolean)) {
@@ -64,6 +74,9 @@ export function telex(word: string) {
     return plain + tone;
   }).join('-');
 }
+
+/** Ghép đúng: chữ + ảnh hiện to trong 5 giây để bé nhớ lại. */
+export const REVEAL_MS = 5000;
 
 /** Result of dropping a picture on a slot (slot null = dropped outside every slot). */
 export function drop(placed: string[], imageId: string, slotId: string | null): 'ok' | 'wrong' | 'miss' {

@@ -7,6 +7,9 @@ const nfc = (s: string) => s.normalize('NFC');
 
 export const S = {
   pickTitle: nfc('Bé chọn chữ nào?'),
+  pickTitleVan: nfc('Bé chọn vần nào?'),
+  tabLetters: nfc('Chữ'),
+  tabRhymes: nfc('Vần'),
   pickHelp: line('Bé chọn một chữ để tô nhé!', 'help/pick'),
   startHere: line('Bé bắt đầu từ chấm xanh nhé!', 'help/start'),
   reviewTitle: nfc('Ôn tập 5 từ'),
