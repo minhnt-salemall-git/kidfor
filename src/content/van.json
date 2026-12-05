@@ -1,0 +1,91 @@
+{
+  "nguon": "Minh đưa danh sách 2026-12-05 theo SHS Tiếng Việt 1 — Kết nối tri thức (số bài, tuần). Số bài nhóm 1 khớp tiêu đề trang Vở luyện viết 1 tập 1 (tr. 37–44).",
+  "TODO(chuan)": "Đối chiếu số bài / tuần của nhóm 2–6 với SHS khi làm từng nhóm.",
+  "nhom": [
+    {
+      "am": "n, m",
+      "ten": "Vần kết thúc bằng n, m",
+      "tuan": "7–9",
+      "bai": [
+        { "bai": 31, "van": ["an", "ăn", "ân"] },
+        { "bai": 32, "van": ["on", "ôn", "ơn"] },
+        { "bai": 33, "van": ["en", "ên", "in", "un"] },
+        { "bai": 34, "van": ["am", "ăm", "âm"] },
+        { "bai": 36, "van": ["om", "ôm", "ơm"] },
+        { "bai": 37, "van": ["em", "êm", "im", "um"] }
+      ]
+    },
+    {
+      "am": "i, y, o, u",
+      "ten": "Vần kết thúc bằng i, y, o, u",
+      "tuan": "9–10",
+      "bai": [
+        { "bai": 38, "van": ["ai", "ay", "ây"] },
+        { "bai": 39, "van": ["oi", "ôi", "ơi"] },
+        { "bai": 41, "van": ["ui", "ưi"] },
+        { "bai": 42, "van": ["ao", "eo"] },
+        { "bai": 43, "van": ["au", "âu", "êu"] },
+        { "bai": 44, "van": ["iu", "ưu"] }
+      ]
+    },
+    {
+      "am": "c, t, p",
+      "ten": "Vần kết thúc bằng c, t, p",
+      "tuan": "11–12",
+      "bai": [
+        { "bai": 46, "van": ["ac", "ăc", "âc"] },
+        { "bai": 47, "van": ["oc", "ôc", "uc", "ưc"] },
+        { "bai": 48, "van": ["at", "ăt", "ât"] },
+        { "bai": 49, "van": ["ot", "ôt", "ơt"] },
+        { "bai": 51, "van": ["et", "êt", "it"] },
+        { "bai": 52, "van": ["ut", "ưt"] },
+        { "bai": 53, "van": ["ap", "ăp", "âp"] },
+        { "bai": 54, "van": ["op", "ôp", "ơp"] },
+        { "bai": 56, "van": ["ep", "êp", "ip", "up"] }
+      ]
+    },
+    {
+      "am": "nh, ch, ng",
+      "ten": "Vần kết thúc bằng nh, ch, ng",
+      "tuan": "12–13",
+      "bai": [
+        { "bai": 57, "van": ["anh", "ênh", "inh"] },
+        { "bai": 58, "van": ["ach", "êch", "ich"] },
+        { "bai": 59, "van": ["ang", "ăng", "âng"] },
+        { "bai": 61, "van": ["ong", "ông", "ung", "ưng"] }
+      ]
+    },
+    {
+      "am": "ia/iê, ua/uô, ưa/ươ",
+      "ten": "Vần có nguyên âm đôi ia/iê, ua/uô, ưa/ươ",
+      "tuan": "6, 14–16",
+      "bai": [
+        { "bai": 28, "van": ["ia", "ua", "ưa"] },
+        { "bai": 62, "van": ["iêc", "iên", "iêp"] },
+        { "bai": 63, "van": ["iêng", "iêm", "yên"] },
+        { "bai": 64, "van": ["iêt", "iêu", "yêu"] },
+        { "bai": 66, "van": ["uôc", "uôm"] },
+        { "bai": 67, "van": ["uôn", "uông"] },
+        { "bai": 68, "van": ["uôt", "uôi"] },
+        { "bai": 69, "van": ["ươc", "ươm", "ươp"] },
+        { "bai": 71, "van": ["ươn", "ương"] },
+        { "bai": 72, "van": ["ươt", "ươi", "ươu"] }
+      ]
+    },
+    {
+      "am": "o, u",
+      "ten": "Vần có âm đệm o, u",
+      "tuan": "16–17",
+      "bai": [
+        { "bai": 73, "van": ["oa", "oe"] },
+        { "bai": 74, "van": ["oai", "oay", "oao"] },
+        { "bai": 76, "van": ["oan", "oăn", "oat", "oăt"] },
+        { "bai": 77, "van": ["oang", "oăng", "oanh", "oach"] },
+        { "bai": 78, "van": ["uê", "uy"] },
+        { "bai": 79, "van": ["uân", "uât", "uyên", "uyêt"] },
+        { "bai": 81, "van": ["uynh", "uych"] },
+        { "bai": 82, "van": ["uya", "uyu"] }
+      ]
+    }
+  ]
+}

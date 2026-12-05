@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<rect width="160" height="120" rx="14" fill="#fff3f6"/>
+<circle cx="56" cy="62" r="30" fill="#ffd7b0" stroke="#8a5a2b" stroke-width="3"/><path d="M28 54q8-30 34-30q20 0 24 18q-30-8-58 12z" fill="#5d4037"/>
+<path d="M60 62q-2 6 0 10" stroke="#8a5a2b" stroke-width="3" fill="none"/><path d="M50 56q-4-2-8 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M64 56q4-2 8 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 80q8 4 14 0" stroke="#8a5a2b" stroke-width="3" fill="none"/>
+<path d="M118 100V70" stroke="#43a047" stroke-width="4"/><path d="M118 88q-12-4-14 4q10 2 14-4z" fill="#66bb6a"/>
+<g fill="#ec407a" stroke="#ad1457" stroke-width="2"><circle cx="118" cy="48" r="9"/><circle cx="130" cy="58" r="9"/><circle cx="118" cy="68" r="8"/><circle cx="106" cy="58" r="9"/></g><circle cx="118" cy="58" r="6" fill="#ffd54f"/>
+<path d="M84 56q6-4 10 0M86 64q6 0 10 4" stroke="#bdbdbd" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="3 3"/>
+</svg>

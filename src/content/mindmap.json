@@ -1,5 +1,5 @@
 {
-  "ghiChu": "Từ cho trò Sơ đồ từ sau mỗi bài. Tên ảnh src/assets/mindmap/<telex>.svg và ghi âm public/audio/words/<telex>.mp3 tự sinh từ chữ theo cách gõ Telex (src/mindmap.ts: telex). 'chu': theo id chữ; 'dau': theo dấu thanh, gắn vào bài trong lessons.json.",
+  "ghiChu": "Từ cho trò Sơ đồ từ sau mỗi bài. Tên ảnh src/assets/mindmap/<telex>.svg và ghi âm public/audio/words/<telex>.mp3 tự sinh từ chữ theo cách gõ Telex (src/mindmap.ts: telex). 'chu': theo id chữ; 'dau': theo dấu thanh, gắn vào bài trong lessons.json. 'van': theo id bài vần (van-<telex>), chữ đỏ là cả phần vần của tiếng.",
   "chu": {
     "a": {
       "nguon": "Minh (chủ dự án) đưa danh sách, 2026-12-03 | Minh duyệt cho hiện trên web 2026-12-04, chưa đối chiếu SHS (chủ dự án quyết định)",
@@ -585,6 +585,367 @@
         "vịt",
         "quạt",
         "chuột"
+      ]
+    }
+  },
+  "van": {
+    "van-an": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "bàn",
+        "đàn",
+        "nhãn",
+        "ngan"
+      ]
+    },
+    "van-awn": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "khăn",
+        "chăn",
+        "rắn",
+        "thằn lằn"
+      ]
+    },
+    "van-aan": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cân",
+        "chân",
+        "quần",
+        "mận"
+      ]
+    },
+    "van-on": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "nón",
+        "lon",
+        "ngón tay",
+        "hòn đá"
+      ]
+    },
+    "van-oon": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "bồn tắm",
+        "bốn",
+        "chồn"
+      ]
+    },
+    "van-own": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "lợn",
+        "sơn",
+        "cơn mưa"
+      ]
+    },
+    "van-en": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "đèn",
+        "len",
+        "kèn",
+        "sen"
+      ]
+    },
+    "van-een": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "nến",
+        "nhện",
+        "mũi tên",
+        "ốc sên"
+      ]
+    },
+    "van-in": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "pin",
+        "chín"
+      ]
+    },
+    "van-un": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "giun",
+        "bún",
+        "cún"
+      ]
+    },
+    "van-am": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cam",
+        "tám",
+        "hàm răng"
+      ]
+    },
+    "van-awm": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "tắm",
+        "nằm",
+        "tằm",
+        "trăng rằm"
+      ]
+    },
+    "van-aam": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "ấm",
+        "nấm",
+        "mầm",
+        "sấm"
+      ]
+    },
+    "van-om": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "đom đóm",
+        "khóm tre",
+        "chòm râu"
+      ]
+    },
+    "van-oom": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "tôm",
+        "chôm chôm",
+        "ôm"
+      ]
+    },
+    "van-owm": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cơm",
+        "rơm",
+        "bơm",
+        "bờm"
+      ]
+    },
+    "van-em": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "kem",
+        "tem",
+        "rèm",
+        "nem"
+      ]
+    },
+    "van-eem": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "đêm",
+        "đệm"
+      ]
+    },
+    "van-im": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "chim",
+        "kim",
+        "tim",
+        "nhím"
+      ]
+    },
+    "van-um": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "tôm hùm",
+        "chum",
+        "chùm nho"
+      ]
+    },
+    "van-ai": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "tai",
+        "chai",
+        "nai"
+      ]
+    },
+    "van-ay": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "tay",
+        "váy",
+        "máy bay"
+      ]
+    },
+    "van-aay": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cây",
+        "mây",
+        "dây"
+      ]
+    },
+    "van-oi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định) | Minh chọn từ SHS: \"thổi còi\", \"cái rìu\" (2026-12-05)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "voi",
+        "thổi còi",
+        "sỏi"
+      ]
+    },
+    "van-ooi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "chổi",
+        "gối",
+        "ổi",
+        "nồi"
+      ]
+    },
+    "van-owi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "dơi",
+        "bơi",
+        "đồ chơi"
+      ]
+    },
+    "van-ui": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "núi",
+        "túi",
+        "mũi"
+      ]
+    },
+    "van-uwi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "ngửi",
+        "gửi thư"
+      ]
+    },
+    "van-ao": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "táo",
+        "áo",
+        "cáo",
+        "sao"
+      ]
+    },
+    "van-eo": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "mèo",
+        "kẹo",
+        "kéo"
+      ]
+    },
+    "van-au": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "rau",
+        "cau",
+        "tàu"
+      ]
+    },
+    "van-aau": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "trâu",
+        "sâu",
+        "cầu",
+        "châu chấu"
+      ]
+    },
+    "van-eeu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "lều",
+        "sếu",
+        "phễu"
+      ]
+    },
+    "van-iu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định) | Minh chọn từ SHS: \"thổi còi\", \"cái rìu\" (2026-12-05)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cái rìu",
+        "địu"
+      ]
+    },
+    "van-uwu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-05 — chưa đối chiếu SHS | Minh duyệt cho hiện trên web 2026-12-05, chưa đối chiếu SHS (chủ dự án quyết định)",
+      "daXacMinh": true,
+      "TODO(chuan)": "Đối chiếu SHS: ưu tiên từ có trong bài vần; từ mang vần/chữ bé chưa học (vd. \"răng\", \"trăng\", \"mưa\", \"tay\") cần giáo viên xem.",
+      "tu": [
+        "cừu",
+        "lựu"
       ]
     }
   }

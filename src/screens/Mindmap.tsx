@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BOARD_STROKES, byId, S, type Board, type MapWord } from '../content';
 import { derange } from '../review';
-import { drop, hitSlot, marks, ring, type Tone } from '../mindmap';
+import { drop, hitSlot, marks, REVEAL_MS, ring, type Tone } from '../mindmap';
 import { play } from '../audio';
 import { useFeedback } from '../ui';
 
@@ -45,6 +45,11 @@ function Written({ id }: { id: string }) {
   );
 }
 
+/** Từ có chữ / dấu vừa học tô đỏ. */
+const Word = ({ w, board }: { w: MapWord; board: Board }) => (
+  <>{marks(w.text, board.target, board.kind).map((m, j) => <span key={j} className={m.hit ? 'hit' : ''}>{m.text}</span>)}</>
+);
+
 export default function Mindmap({ letterId, board, onDone, go }: { letterId: string; board: Board; onDone: () => void; go: Go }) {
   const letter = byId(letterId);
   const { words } = board;
@@ -57,10 +62,23 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
   const [shake, setShake] = useState<string | null>(null);
   const [fb, feedback] = useFeedback();
   const slots = useRef(new Map<string, HTMLElement>());
+  // Ghép đúng: hiện to chữ + ảnh trong REVEAL_MS để bé nhớ lại; chạm để đóng sớm.
+  const [reveal, setRevealState] = useState<{ word: MapWord; last: boolean } | null>(null);
+  const revealRef = useRef(reveal);
+  const setReveal = (r: typeof reveal) => { revealRef.current = r; setRevealState(r); };
+  const revealTimer = useRef(0), sayTimer = useRef(0), doneTimer = useRef(0);
 
   useEffect(() => { play(S.mindmapTitle.audio); }, []);
+  useEffect(() => () => [revealTimer, sayTimer, doneTimer].forEach((t) => clearTimeout(t.current)), []);
 
-  const restart = () => { setPlaced([]); setPicked(null); setRound(round + 1); };
+  const closeReveal = () => {
+    clearTimeout(revealTimer.current);
+    const last = revealRef.current?.last;
+    setReveal(null);
+    if (last) doneTimer.current = window.setTimeout(onDone, 300);
+  };
+
+  const restart = () => { [revealTimer, sayTimer, doneTimer].forEach((t) => clearTimeout(t.current)); setReveal(null); setPlaced([]); setPicked(null); setRound(round + 1); };
 
   const place = (imageId: string, slotId: string | null) => {
     const r = drop(placed, imageId, slotId);
@@ -72,10 +90,15 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
       return feedback(false);
     }
     feedback(true);
-    sayWord(words.find((w) => w.id === imageId)!);
+    const word = words.find((w) => w.id === imageId)!;
     const next = [...placed, imageId];
     setPlaced(next);
-    if (next.length === words.length) setTimeout(onDone, 1600);
+    // Lời khen phát trước, đọc từ ngay sau để không chồng tiếng.
+    clearTimeout(sayTimer.current);
+    sayTimer.current = window.setTimeout(() => sayWord(word), 700);
+    setReveal({ word, last: next.length === words.length });
+    clearTimeout(revealTimer.current);
+    revealTimer.current = window.setTimeout(closeReveal, REVEAL_MS);
   };
 
   const onDown = (e: React.PointerEvent, id: string) => {
@@ -120,7 +143,7 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
         </svg>
 
         <button className={`mm-center ${board.kind}`} style={pct(W / 2, H / 2)} onClick={() => play(board.audio)} aria-label={board.label}>
-          {board.kind === 'letter' ? (
+          {board.kind !== 'tone' ? (
             <>
               {/* Hai kiểu chữ: chữ in (như trong sách) và chữ viết tay (như bé vừa tô). */}
               <span className="mm-print">{letter.char}</span>
@@ -140,7 +163,11 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
           return (
             <div key={w.id} data-id={w.id} className={`mm-node ${done ? 'done' : ''}`} style={{ ...pct(nodes[k].x, nodes[k].y), '--c': COLORS[k % COLORS.length] } as React.CSSProperties}
               onClick={() => tapSlot(w)}>
-              <span className="mm-word">{marks(w.text, board.target, board.kind).map((m, j) => <span key={j} className={m.hit ? 'hit' : ''}>{m.text}</span>)}</span>
+              <span className="mm-label">
+                {/* Ảnh gợi ý nhỏ: bé chưa đọc được từ nên ghép theo hình. */}
+                {!done && <img className="mm-hint" src={w.image} alt="" draggable={false} />}
+                <span className="mm-word"><Word w={w} board={board} /></span>
+              </span>
               <span className={`mm-slot ${picked && !done ? 'ready' : ''}`} ref={(el) => { if (el && !done) slots.current.set(w.id, el); else slots.current.delete(w.id); }}>
                 {done && <img src={w.image} alt={w.text} className="pop" />}
               </span>
@@ -160,6 +187,15 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
       </div>
       </div>
 
+      {reveal && (
+        <div className="mm-reveal" onClick={closeReveal} role="dialog" aria-label={reveal.word.text}>
+          <div className="mm-reveal-card pop">
+            <img src={reveal.word.image} alt="" />
+            <span className="mm-word"><Word w={reveal.word} board={board} /></span>
+            <span className="mm-reveal-bar" style={{ animationDuration: `${REVEAL_MS}ms` }} />
+          </div>
+        </div>
+      )}
       {dragged && drag && <img className="mm-drag" src={dragged.image} alt="" style={{ left: drag.x, top: drag.y }} />}
       {fb}
     </div>

@@ -1,6 +1,6 @@
 // content:check — kiểm tra gói nội dung theo docs/chuan-tieng-viet.md.
 import { describe, expect, it } from 'vitest';
-import { BOARD_STROKES, byId, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS } from '..';
+import { ALL_VAN, BOARD_STROKES, byId, DIGITS, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS, VAN_LESSONS } from '..';
 import { createTracker } from '../../tracing';
 import { marks, telex, toneOf } from '../../mindmap';
 import mindmap from '../mindmap.json';
@@ -117,9 +117,10 @@ describe('chữ và nét (mục 2–4)', () => {
 
   // Chốt phát hành: `npm run release:check` (vitest --mode release) THẤT BẠI khi còn dữ liệu chưa xác minh.
   it('chốt phát hành: không còn nét nháp hay cách đọc chưa xác minh', () => {
-    // Quét mọi bài (chữ cái, dấu thanh, chữ ghép), không chỉ 29 chữ.
-    const drafts = LESSONS.filter((l) => l.strokes.some((s) => s.source === DRAFT)).map((l) => l.char);
-    const sounds = LESSONS.filter((l) => !l.soundVerified).map((l) => l.char);
+    // Quét mọi bài (chữ cái, dấu thanh, chữ ghép, chữ số, vần), không chỉ 29 chữ.
+    const all = [...LESSONS, ...VAN_LESSONS];
+    const drafts = all.filter((l) => l.strokes.some((s) => s.source === DRAFT)).map((l) => l.char);
+    const sounds = all.filter((l) => !l.soundVerified).map((l) => l.char);
     const msg = `[XÁC MINH] nét nháp: ${drafts.join(' ') || '—'}; cách đọc chưa xác minh: ${sounds.join(' ') || '—'}`;
     if (import.meta.env.MODE === 'release') expect([...drafts, ...sounds], msg).toEqual([]);
     else if (drafts.length || sounds.length) console.warn(msg);
@@ -165,8 +166,8 @@ describe('file ghi âm chữ cái (mục 5)', () => {
     }
   });
 
-  it('meta.json đủ 29 chữ cái + các chữ ghép, không trùng, chữ khớp NFC, có nguồn', () => {
-    const all = [...LETTERS, ...DIGRAPHS];
+  it('meta.json đủ 29 chữ cái + các chữ ghép + 125 vần, không trùng, chữ khớp NFC, có nguồn', () => {
+    const all = [...LETTERS, ...DIGRAPHS, ...ALL_VAN.map((v) => ({ id: `van-${telex(v)}`, char: v }))];
     expect(meta).toHaveLength(all.length);
     expect(new Set(meta.map((m) => m.id)).size).toBe(all.length);
     for (const m of meta as unknown as { id: string; chu: string; nguon: string }[]) {
@@ -206,8 +207,8 @@ describe('bài học (mục 6)', () => {
 
 describe('trò Sơ đồ từ (mindmap.json)', () => {
   type Entry = { nguon: string; daXacMinh: boolean; tu: string[] };
-  const MAP = mindmap as unknown as { chu: Record<string, Entry>; dau: Record<string, Entry> };
-  const entries = [...Object.entries(MAP.chu), ...Object.entries(MAP.dau)];
+  const MAP = mindmap as unknown as { chu: Record<string, Entry>; dau: Record<string, Entry>; van: Record<string, Entry> };
+  const entries = [...Object.entries(MAP.chu), ...Object.entries(MAP.dau), ...Object.entries(MAP.van)];
   const allWords = [...new Set(entries.flatMap(([, e]) => e.tu))];
 
   it('mỗi bài có nguồn, 2–8 từ, không trùng, NFC, chữ thường', () => {
@@ -372,9 +373,9 @@ describe('bài phụ âm ghép', () => {
   // Số nét theo chữ mẫu (số đánh trên chữ mẫu từng trang).
   const NET: Record<string, number> = { ch: 2, kh: 3, gi: 4, gh: 3, nh: 3, ng: 4, ngh: 5, tr: 3, th: 4, ph: 4, qu: 5 };
 
-  it('đủ 11 chữ ghép, đứng sau các chữ cái, theo thứ tự bài trong Vở luyện viết 1', () => {
+  it('đủ 11 chữ ghép, đứng sau các chữ cái (trước chữ số), theo thứ tự bài trong Vở luyện viết 1', () => {
     expect(DIGRAPHS.map((d) => d.id)).toEqual(ORDER);
-    const ids = LESSONS.map((l) => l.id);
+    const ids = LESSONS.map((l) => l.id).filter((id) => byId(id).kind !== 'digit');
     expect(ids.slice(-DIGRAPHS.length)).toEqual(ORDER);
     expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
   });
@@ -419,4 +420,90 @@ describe('bài phụ âm ghép', () => {
       });
     });
   }
+});
+
+describe('bài chữ số 0–9', () => {
+  // Chữ mẫu trong Vở luyện viết 1: tr. 6 (Bài mở đầu 5) có 1–5, tr. 11 (Bài 5 Ôn tập) có 6–9 và 0.
+  const PAGE: Record<string, number> = { 1: 6, 2: 6, 3: 6, 4: 6, 5: 6, 6: 11, 7: 11, 8: 11, 9: 11, 0: 11 };
+  // Số nét theo số đánh trên chữ mẫu.
+  const NET: Record<string, number> = { 0: 1, 1: 2, 2: 2, 3: 3, 4: 3, 5: 3, 6: 1, 7: 3, 8: 1, 9: 2 };
+
+  it('đủ 10 chữ số 0 → 9, đứng cuối danh sách bài', () => {
+    expect(DIGITS.map((d) => d.char)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+    expect(DIGITS.map((d) => d.id)).toEqual(DIGITS.map((d) => `so-${d.char}`));
+    expect(LESSONS.slice(-10)).toEqual(DIGITS);
+    expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
+  });
+
+  for (const d of DIGITS) {
+    describe(d.char, () => {
+      it('tên số NFC, chữ thường; nhãn dưới ô chữ là tên số', () => {
+        expect(d.kind).toBe('digit');
+        expect(isNfc(d.sound) && d.sound === d.sound.toLowerCase() && d.sound !== '').toBe(true);
+        expect(d.upper).toBe(d.sound);
+      });
+
+      it('nét lấy từ chữ mẫu Vở luyện viết 1, đúng trang và đúng số nét; cao 2 li (±0,15)', () => {
+        expect(d.strokes).toHaveLength(NET[d.char]);
+        d.strokes.forEach((s) => {
+          expect(s.kind).toBe('base');
+          expect(s.source).toBe(`Vở luyện viết 1 (KNTT) tập 1, tr. ${PAGE[d.char]} (chữ số ${d.char})`);
+        });
+        const ys = d.strokes.flatMap((s) => s.points.map((p) => p[1]));
+        expect(Math.abs(Math.min(...ys))).toBeLessThanOrEqual(0.15);
+        expect(Math.abs(Math.max(...ys) - 2)).toBeLessThanOrEqual(0.15);
+      });
+
+      it('nằm trong bảng tô và tô theo đúng nét thì xong bài; không có trò kéo hình', () => {
+        BOARD_STROKES.get(d.id)!.flat().forEach(([x, y]) => expect(x >= 0 && x <= BOARD && y >= 0 && y <= BOARD).toBe(true));
+        const ss = SAMPLES.get(d.id)!, tr = createTracker(ss);
+        let r = '';
+        for (const s of ss) { expect(tr.down(s[0])).toBe(true); s.forEach((p) => tr.move(p)); r = tr.up(s[s.length - 1]); }
+        expect(r).toBe('done');
+        expect(mindmapBoards(d.id)).toEqual([]);
+      });
+    });
+  }
+
+  // Chữ mẫu 8, 9, 0: đặt bút phía trên bên phải (đường chấm chéo), đi sang trái qua đỉnh — ngược chiều kim đồng hồ.
+  it('hồi quy: 8, 9, 0 đặt bút trên-phải và đi sang trái; 6 đặt bút trên-phải', () => {
+    for (const c of ['8', '9', '0', '6']) {
+      const s = DIGITS.find((d) => d.char === c)!.strokes[0].points;
+      const xs = s.map((p) => p[0]);
+      expect(s[0][0], c).toBeGreaterThan((Math.min(...xs) + Math.max(...xs)) / 2);
+      expect(s[0][1], c).toBeGreaterThan(1.4);
+      expect(s[3][0], c).toBeLessThan(s[0][0]);
+    }
+  });
+
+  // Lỗi reviewer bắt 2026-12-05: vòng số 6 đi theo chiều PDF (thuận kim đồng hồ, quay lên giữa chừng). Viết liền như
+  // mũi tên mẫu: cong trái xuống tận đáy rồi vòng ngược kim đồng hồ. Vòng 0, 9 cũng ngược kim đồng hồ (y hướng lên).
+  it('hồi quy: chiều vòng của 6, 9, 0 ngược kim đồng hồ; 6 đi xuống tới đáy mới vòng lên', () => {
+    const area = (pts: number[][]) => pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+    const st = (c: string, k = 0) => DIGITS.find((d) => d.char === c)!.strokes[k].points;
+    for (const c of ['6', '9', '0']) expect(area(st(c)), c).toBeGreaterThan(0);
+    const six = st('6'), low = six.reduce((m, p, i) => (p[1] < six[m][1] ? i : m), 0);
+    const top = six.reduce((m, p, i) => (p[1] > six[m][1] ? i : m), 0); // đặt bút trên-phải, lên qua đỉnh rồi mới xuống
+    for (let i = top + 1; i <= low; i++) expect(six[i][1], `6 điểm ${i}`).toBeLessThanOrEqual(six[i - 1][1] + 0.02);
+    expect(six[low][1]).toBeLessThan(0.1);
+    expect(six[Math.min(low + 5, six.length - 1)][0]).toBeGreaterThan(six[low][0]);
+  });
+
+  it('hồi quy: thứ tự nét theo số trên chữ mẫu', () => {
+    const first = (c: string) => DIGITS.find((d) => d.char === c)!.strokes.map((s) => s.points[0]);
+    // 1: nét 1 xiên đi lên tới đỉnh, nét 2 sổ thẳng từ đỉnh xuống
+    const one = DIGITS.find((d) => d.char === '1')!.strokes;
+    expect(one[0].points.at(-1)![1]).toBeCloseTo(2, 1);
+    expect(one[1].points.at(-1)![1]).toBeCloseTo(0, 1);
+    // 5 và 7: nét 1 là nét ngang trên cùng, đi từ trái sang phải
+    for (const c of ['5', '7']) {
+      const s = DIGITS.find((d) => d.char === c)!.strokes[0].points;
+      expect(s[0][1], c).toBeCloseTo(2, 1);
+      expect(s.at(-1)![0], c).toBeGreaterThan(s[0][0]);
+    }
+    // 7: nét 3 là nét ngang ngắn ở giữa; 4: nét 3 là nét sổ thẳng
+    expect(first('7')[2][1]).toBeCloseTo(1, 1);
+    const four = DIGITS.find((d) => d.char === '4')!.strokes[2].points;
+    expect(four[0][0]).toBeCloseTo(four.at(-1)![0], 1);
+  });
 });

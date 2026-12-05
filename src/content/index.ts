@@ -6,6 +6,7 @@ import { STROKES, toneOn, type Stroke, type ToneKey } from './strokes';
 import { toBoard } from './board';
 import lessons from './lessons.json';
 import mindmap from './mindmap.json';
+import van from './van.json';
 
 export type { Stroke, StrokeKind } from './strokes';
 export { PRAISE, ENCOURAGE, S, type Line } from './strings';
@@ -13,12 +14,13 @@ export { PRAISE, ENCOURAGE, S, type Line } from './strings';
 export type Word = { id: string; text: string; image: string };
 export type Letter = {
   id: string;
-  /** 'letter' = bài chữ cái; 'tone' = bài dấu thanh (tô cả tiếng, dấu thanh sau cùng); 'digraph' = phụ âm ghép. */
-  kind: 'letter' | 'tone' | 'digraph';
+  /** 'letter' = bài chữ cái; 'tone' = bài dấu thanh (tô cả tiếng, dấu thanh sau cùng); 'digraph' = phụ âm ghép;
+   *  'digit' = chữ số 0–9; 'van' = vần (tab Vần). */
+  kind: 'letter' | 'tone' | 'digraph' | 'digit' | 'van';
   tone?: ToneKey;
   /** Chữ viết thường — chữ bé tô (mục 2). */
   char: string;
-  /** Chữ in hoa — chỉ để nhận mặt chữ, không bắt tô. Bài dấu: tên dấu ("dấu huyền"). */
+  /** Chữ in hoa — chỉ để nhận mặt chữ, không bắt tô. Bài dấu: tên dấu ("dấu huyền"). Bài vần: số bài ("Bài 31"). */
   upper: string;
   /** Cách đọc âm như sách, ghi bằng chữ ("bờ", không phải "bê") — mục 5. */
   sound: string;
@@ -121,18 +123,54 @@ export const DIGRAPHS: Letter[] = digraphRows.map(([id, parts, sound, text, imag
     soundVerified: true, strokes: STROKES[id], word: { id: telex(text), text: nfc(text), image } };
 });
 
-/** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép. */
+// Bài chữ số 0–9 (Minh yêu cầu 2026-12-05). Nét từ chữ mẫu Vở luyện viết 1: tr. 6 (Bài mở đầu 5) có 1–5,
+// tr. 11 (Bài 5 Ôn tập) có 6–9 và 0 — sinh bằng scripts/vlv/so.py. Chữ số cao 2 li.
+// TODO(chuan): vở dạy 1–5 ở bài mở đầu (trước chữ a) và 6–9, 0 ở bài 5; app tạm xếp 0 → 9 sau phụ âm ghép theo yêu cầu.
+// TODO(chuan): cách đọc tên số theo SHS Toán 1 (vd. "bảy" hay "bẩy") — chưa có file ghi âm letters/so-*.mp3.
+const DIGIT_NAMES = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+export const DIGITS: Letter[] = DIGIT_NAMES.map((name, n) => {
+  const id = `so-${n}`, sound = nfc(name);
+  return { id, kind: 'digit' as const, char: String(n), upper: sound, sound, soundVerified: false,
+    strokes: STROKES[id], word: { id, text: sound, image: '' } };
+});
+
+/** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép, rồi chữ số. */
 export const LESSONS: Letter[] = [...LETTERS.flatMap((l) => {
   const bai = lessons.baiHoc.find((b) => b.chu[b.chu.length - 1] === l.id) as { dau?: string } | undefined;
   const t = bai?.dau && TONE_LESSONS.find((x) => x.tone === bai.dau);
   return t ? [l, t] : [l];
-}), ...DIGRAPHS];
+}), ...DIGRAPHS, ...DIGITS];
+
+// Tab Vần (Minh yêu cầu 2026-12-05): 125 vần theo danh sách Minh đưa (van.json, theo SHS). Mỗi vần một bài tô, đọc là
+// chính vần (ghi âm letters/van-<telex>.mp3), rồi trò nối hình. Chỉ vần đã có nét (scripts/vlv/van.py) mới thành bài:
+// đợt 1 là nhóm vần kết thúc bằng n, m (Bài 31–37). Nét vần theo trang vần của Vở luyện viết 1 nhưng chữ mẫu vần
+// không đánh số nét → cả bài còn nháp (DRAFT) cho tới khi Minh / giáo viên duyệt cách ngắt nét.
+// TODO(chuan): SHS đọc vần là chính vần ("an") — có đánh vần ("a – nờ – an") không? Ghi âm vần chưa duyệt.
+export type VanBai = { bai: number; van: string[] };
+export const VAN_NHOM = (van.nhom as { am: string; ten: string; tuan: string; bai: VanBai[] }[]).map((n) => ({
+  ...n, bai: n.bai.map((b) => ({ bai: b.bai, van: b.van.map(nfc) })),
+}));
+/** 125 vần theo thứ tự nhóm → bài. */
+export const ALL_VAN: string[] = VAN_NHOM.flatMap((n) => n.bai.flatMap((b) => b.van));
+export const VAN_LESSONS: Letter[] = VAN_NHOM.flatMap((n) => n.bai.flatMap((b) => b.van.map((v) => ({ v, bai: b.bai }))))
+  .filter(({ v }) => STROKES[`van-${telex(v)}`])
+  .map(({ v, bai }) => {
+    const id = `van-${telex(v)}`;
+    return { id, kind: 'van' as const, char: v, upper: `Bài ${bai}`, sound: v, soundVerified: false,
+      strokes: STROKES[id], word: { id, text: v, image: '' } };
+  });
+
+/** Mọi bài, cả tab Chữ (LESSONS) và tab Vần. */
+const ALL_LESSONS = [...LESSONS, ...VAN_LESSONS];
 
 /** Nét đã quy đổi ra toạ độ bảng tô và lấy mẫu đều — tính một lần khi tải. */
-export const BOARD_STROKES = new Map(LESSONS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));
+export const BOARD_STROKES = new Map(ALL_LESSONS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));
 export const SAMPLES = new Map([...BOARD_STROKES].map(([id, ss]) => [id, ss.map((s) => resample(s))]));
 
-export const byId = (id: string) => LESSONS.find((l) => l.id === id)!;
+export const byId = (id: string) => ALL_LESSONS.find((l) => l.id === id)!;
+
+/** Danh sách bài cùng tab với bài này (để đi "bài tiếp"). */
+export const tabOf = (id: string) => (byId(id).kind === 'van' ? VAN_LESSONS : LESSONS);
 
 /** Xếp các chữ/từ theo thứ tự bài học (nhóm ôn tập không tự sắp lại — mục 6). */
 export const lessonIndex = (id: string) => LESSON_ORDER.indexOf(id);
@@ -142,11 +180,11 @@ export type { Pt };
 // Trò Sơ đồ từ sau bài chữ (mindmap.json). Bài chưa có danh sách từ thì bỏ qua trò này.
 export type MapWord = { id: string; text: string; image: string };
 /** Một sơ đồ: chữ vừa học hoặc dấu thanh của bài ở giữa, các từ xung quanh. */
-export type Board = { kind: 'letter' | 'tone'; target: string; label: string; audio: string; words: MapWord[] };
+export type Board = { kind: 'letter' | 'tone' | 'van'; target: string; label: string; audio: string; words: MapWord[] };
 
 const mapImages = import.meta.glob<string>('/src/assets/mindmap/*.svg', { query: '?url', import: 'default', eager: true });
 type MapEntry = { daXacMinh: boolean; tu: string[] };
-const MAP = mindmap as unknown as { chu: Record<string, MapEntry>; dau: Record<string, MapEntry> };
+const MAP = mindmap as unknown as { chu: Record<string, MapEntry>; dau: Record<string, MapEntry>; van: Record<string, MapEntry> };
 
 /** Như audio.ts: bản dev hiện cả danh sách chưa đối chiếu SHS để người lớn duyệt; bản build chỉ hiện danh sách đã duyệt. */
 const shown = (e?: MapEntry): MapWord[] =>
@@ -155,11 +193,13 @@ const shown = (e?: MapEntry): MapWord[] =>
     return { id, text: nfc(t), image: mapImages[`/src/assets/mindmap/${id}.svg`] };
   });
 
-/** Sơ đồ sau khi tô xong một bài: bài chữ → sơ đồ chữ; bài dấu → sơ đồ dấu thanh. */
+/** Sơ đồ sau khi tô xong một bài: bài chữ → sơ đồ chữ; bài dấu → sơ đồ dấu thanh; bài vần → sơ đồ vần. */
 export function mindmapBoards(lessonId: string): Board[] {
   const l = byId(lessonId);
   const board: Board = l.kind === 'tone'
     ? { kind: 'tone', target: l.tone!, label: l.upper, audio: `tones/${l.tone}`, words: shown(MAP.dau[l.tone!]) }
-    : { kind: 'letter', target: l.char, label: l.char, audio: `letters/${l.id}`, words: shown(MAP.chu[lessonId]) };
+    : l.kind === 'van'
+      ? { kind: 'van', target: l.char, label: l.char, audio: `letters/${l.id}`, words: shown(MAP.van[lessonId]) }
+      : { kind: 'letter', target: l.char, label: l.char, audio: `letters/${l.id}`, words: shown(MAP.chu[lessonId]) };
   return board.words.length ? [board] : [];
 }

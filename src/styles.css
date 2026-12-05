@@ -44,6 +44,7 @@ header h1 { flex: 1; text-align: center; }
 .tile.current { outline: 4px solid #4a90d9; }
 .tile.tone { background: #fff4d6; }
 .tile.digraph { background: #e6f1fc; }
+.tile.digit { background: #e9f7e4; }
 .tile.tone .upper { font-size: 0.85rem; }
 .letter-pair small { font-size: 1rem; }
 .stars { color: #e8a200; font-size: 1.1rem; letter-spacing: 2px; }
@@ -152,6 +153,19 @@ header h1 { flex: 1; text-align: center; }
 }
 .mm-word { font-size: 3.4cqw; font-weight: 800; color: #1d3557; line-height: 1; }
 .mm-word .hit { color: #e63946; }
+.mm-label { display: flex; align-items: center; gap: 0.6cqw; }
+/* Ảnh gợi ý nhỏ cạnh chữ: bé chưa biết đọc vẫn ghép được theo hình. */
+.mm-hint { width: 5.2cqw; height: 5.2cqw; object-fit: cover; border-radius: 0.8cqw; background: #fff; box-shadow: 0 0 0 max(1px, 0.15cqw) var(--c); pointer-events: none; }
+/* Ghép đúng: chữ + ảnh hiện to giữa màn trong 5 giây. */
+.mm-reveal { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgb(29 53 87 / 0.35); }
+.mm-reveal-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2vmin;
+  background: #fff; border-radius: 24px; padding: 3vmin 4vmin 4vmin; border: 5px solid #3a7d44; box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+.mm-reveal-card img { width: min(52vmin, 360px); height: min(40vmin, 280px); object-fit: contain; }
+.mm-reveal-card .mm-word { font-size: min(11vmin, 5rem); }
+.mm-reveal-bar { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: #3a7d44; transform-origin: left; animation: mm-countdown linear forwards; }
+@keyframes mm-countdown { to { transform: scaleX(0); } }
 .mm-slot {
   width: 58%; height: 48%; border: 2.5px dashed #b5b5b5; border-radius: 12px; background: rgb(255 255 255 / 0.6);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
@@ -217,3 +231,15 @@ header h1 { flex: 1; text-align: center; }
 .review .columns > div { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: calc(1.5 * var(--u));
   width: clamp(110px, 24vw, 300px); }
 .review .columns .card { height: 100%; width: 100%; }
+
+/* Tab Chữ / Vần ở màn chọn chữ */
+.tabs { display: flex; gap: 0.6rem; justify-content: center; }
+.tabs button { min-height: 56px; padding: 0 1.4rem; font-size: 1.3rem; border-radius: 16px; background: #fff; border: 3px solid #e3d6bd; }
+.tabs button.on { background: #ffe08a; border-color: #f2b705; font-weight: 700; }
+.tabs .tab-sample { font-size: 1.6rem; font-weight: 700; margin-right: 0.2rem; }
+.tile.van { background: #f6e8fb; }
+.tile.van .char { font-size: 2.2rem; }
+@media (max-width: 600px), (max-height: 500px) {
+  .tabs button { min-height: 52px; font-size: 1.1rem; padding: 0 1rem; }
+  .tile.van .char { font-size: 1.8rem; }
+}

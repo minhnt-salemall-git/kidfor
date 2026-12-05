@@ -21,6 +21,25 @@ describe('mindmap', () => {
     expect(marks('ngan', 'a').map((m) => m.text)).toEqual(['ng', 'a', 'n']);
   });
 
+  it('bài vần: tô cả vần (kể cả dấu thanh), không tô phụ âm đầu; tiếng không có vần thì không tô', () => {
+    const parts = (w: string, v: string) => marks(w, v, 'van').map((m) => [m.text, m.hit]);
+    expect(parts('bàn', 'an')).toEqual([['b', false], ['àn', true]]);
+    expect(parts('khăn', 'ăn')).toEqual([['kh', false], ['ăn', true]]);
+    expect(parts('quần', 'ân')).toEqual([['qu', false], ['ần', true]]); // qu là âm đầu
+    expect(parts('nhím', 'im')).toEqual([['nh', false], ['ím', true]]);
+    expect(parts('ấm', 'âm')).toEqual([['ấm', true]]); // không có âm đầu
+    // tiếng đầu mang vần gần giống (ôi ≠ oi, ai ≠ iu) thì không tô
+    expect(parts('thổi còi', 'oi')).toEqual([['thổi', false], [' ', false], ['c', false], ['òi', true]]);
+    expect(parts('cái rìu', 'iu')).toEqual([['cái', false], [' ', false], ['r', false], ['ìu', true]]);
+    expect(parts('châu chấu', 'âu')).toEqual([['ch', false], ['âu', true], [' ', false], ['ch', false], ['ấu', true]]);
+    expect(parts('gìn', 'in')).toEqual([['g', false], ['ìn', true]]); // "gi" + phụ âm cuối: i thuộc vần
+    expect(parts('đom đóm', 'om')).toEqual([['đ', false], ['om', true], [' ', false], ['đ', false], ['óm', true]]);
+    expect(parts('ngón tay', 'on')).toEqual([['ng', false], ['ón', true], [' ', false], ['tay', false]]);
+    expect(parts('bàn', 'ăn').some(([, h]) => h)).toBe(false); // ă khác a
+    expect(parts('chăn', 'an').some(([, h]) => h)).toBe(false);
+    expect(parts('trăng', 'ăn').some(([, h]) => h)).toBe(false); // "ăng" không phải "ăn"
+  });
+
   it('chữ ghép là một khối: học n không tô n trong "ng", "nh"; học u không tô u trong "qu"', () => {
     const hit = (w: string, l: string) => marks(w, l).filter((m) => m.hit).map((m) => m.text);
     expect(hit('ngan', 'n')).toEqual(['n']); // chỉ n cuối

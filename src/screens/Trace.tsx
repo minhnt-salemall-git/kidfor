@@ -125,8 +125,8 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
             </span>
           )}
         </span>
-        {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). Bài dấu: tiếng + tên dấu. */}
-        {letter.kind === 'tone'
+        {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). Bài dấu: tiếng + tên dấu. Chữ số: số + tên số. Vần: vần + số bài. */}
+        {letter.kind === 'tone' || letter.kind === 'digit' || letter.kind === 'van'
           ? <span className="letter-pair" aria-hidden="true">{letter.char} <small>{letter.upper}</small></span>
           : <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>}
       </header>

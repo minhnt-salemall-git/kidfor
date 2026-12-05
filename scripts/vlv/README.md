@@ -14,6 +14,14 @@ Sinh `src/content/strokes-vlv.json` từ **Vở luyện viết 1 — Kết nối
 - `compose.py`: ă, â, dấu thanh lấy vị trí từ chữ chấm mờ trong từ (ăn, ân, bà, cá, cỏ, đỡ, nghệ). Sách **không có
   mũi tên** cho dấu trăng và dấu thanh → các nét đó mang `nhap` (app coi là `DRAFT`, chốt phát hành chặn).
 
+- `so.py`: chữ số 0–9 (tr. 6: 1–5, tr. 11: 6–9, 0). Vở vẽ chữ số bằng **đường nét đứt** (không phải chấm tròn) dọc tâm
+  nét: lấy đường đó ở chữ tô đầu hàng, quy về li; thứ tự và chiều nét theo số + mũi tên của chữ mẫu (khai báo trong `SPEC`).
+  8, 9, 0 là vòng khép: điểm đặt bút = chỗ đường chấm chéo của chữ mẫu cắt nét (khớp chấm đặt bút in của 8, 9).
+
+- `van.py`: vần (Bài 31–37). Vở viết vần liền; chữ mẫu vần không đánh số nét, chữ chấm mờ có chấm to ở điểm đặt bút
+  (đầu vần, điểm nối sang chữ sau, cuối vần). Ngắt nét tại chấm to, trong mỗi chữ theo chữ mẫu chữ cái; mốc khai báo bằng
+  toạ độ li, giữa hai mốc đi theo chuỗi chấm thật. Mọi nét vần mang `nhap` cho tới khi duyệt cách ngắt nét.
+
 ## Chạy lại
 
 Cần Python 3 và `pymupdf` (chỉ dùng lúc trích, app không phụ thuộc).
@@ -22,6 +30,8 @@ Cần Python 3 và `pymupdf` (chỉ dùng lúc trích, app không phụ thuộc)
 PDF=docs/references/vo-luyen-viet-lop-1.pdf
 python -I scripts/vlv/build.py   $PDF /tmp/strokes.json
 python -I scripts/vlv/compose.py $PDF /tmp/strokes.json
+python -I scripts/vlv/so.py      $PDF /tmp/strokes.json   # chữ số 0–9 (tr. 6, 11)
+python -I scripts/vlv/van.py     $PDF /tmp/strokes.json   # vần nhóm 1 n, m (tr. 37–44), nhóm 2 i, y, o, u (tr. 45–51)
 python -I scripts/vlv/export.py  /tmp/strokes.json src/content/strokes-vlv.json
 python -I scripts/vlv/view.py    /tmp/strokes.json /tmp/xem.png a b ch   # xem nét: số = thứ tự, mũi tên = hướng
 ```
