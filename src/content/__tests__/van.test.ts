@@ -48,17 +48,20 @@ describe('danh sách vần (van.json)', () => {
   });
 });
 
-describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u)', () => {
+describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 46–56 (ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up), nhóm 4 bài 57–61 (anh ênh inh ach êch ich ang ăng âng ong ông ung ưng)', () => {
   const NHOM1 = ('an ăn ân on ôn ơn en ên in un am ăm âm om ôm ơm em êm im um '
-    + 'ai ay ây oi ôi ơi ui ưi ao eo au âu êu iu ưu').split(' ');
+    + 'ai ay ây oi ôi ơi ui ưi ao eo au âu êu iu ưu ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up anh ênh inh ach êch ich ang ăng âng ong ông ung ưng').split(' ');
   // Trang Vở luyện viết 1 của từng bài.
-  const PAGE: Record<number, number> = { 31: 37, 32: 38, 33: 39, 34: 41, 36: 43, 37: 44, 38: 45, 39: 46, 41: 48, 42: 49, 43: 50, 44: 51 };
-  // Số nét = tổng số nét chữ mẫu của từng chữ (a 2, o 1, e 1, i 2 + chấm, u 3, ư 3 + râu, y 3, n 2, m 3) + dấu phụ (mũ 2, trăng 1, râu 1).
+  const PAGE: Record<number, number> = { 31: 37, 32: 38, 33: 39, 34: 41, 36: 43, 37: 44, 38: 45, 39: 46, 41: 48, 42: 49, 43: 50, 44: 51, 46: 53, 47: 54, 48: 55, 49: 56, 51: 58, 52: 59, 53: 60, 54: 61, 56: 63, 57: 65, 58: 66, 59: 67, 61: 69 };
+  // Số nét = tổng số nét chữ mẫu của từng chữ (a 2, o 1, e 1, i 2 + chấm, u 3, ư 3 + râu, y 3, n 2, m 3, c 1, t 3, p 3, h 2, g 2) + dấu phụ
+  // (mũ 2, trăng 1, râu 1). o → c (oc, ôc): thêm 1 nét nối — vở có chấm to ở điểm khép o, ở điểm nối trên thân c và ở
+  // điểm đặt bút riêng của c (trên-phải), nên nét nối dừng ở điểm nối rồi c đặt bút lại.
   const NET: Record<string, number> = {};
-  const LETTER: Record<string, number> = { a: 2, ă: 3, â: 4, o: 1, ô: 3, ơ: 2, e: 1, ê: 3, i: 3, u: 3, ư: 4, y: 3, n: 2, m: 3 };
-  for (const v of NHOM1) NET[v] = Array.from(v).reduce((n, c) => n + LETTER[c], 0);
+  // nh, ch (anh … ich): móc hai đầu n / c và khuyết trên của h là MỘT nét như chữ mẫu nh (tr. 24), ch (tr. 20) → bớt 1.
+  const LETTER: Record<string, number> = { a: 2, ă: 3, â: 4, o: 1, ô: 3, ơ: 2, e: 1, ê: 3, i: 3, u: 3, ư: 4, y: 3, n: 2, m: 3, c: 1, t: 3, p: 3, h: 2, g: 2 };
+  for (const v of NHOM1) NET[v] = Array.from(v).reduce((n, c) => n + LETTER[c], 0) + (/^[oô]c$/.test(v) ? 1 : 0) - (/[nc]h$/.test(v) ? 1 : 0);
 
-  it('tab Vần có đúng 35 vần nhóm 1–2, theo thứ tự bài; tab Chữ không lẫn vần', () => {
+  it('tab Vần có đúng 76 vần (nhóm 1–2, bài 46–61), theo thứ tự bài; tab Chữ không lẫn vần', () => {
     expect(VAN_LESSONS.map((l) => l.char)).toEqual(NHOM1);
     expect(VAN_LESSONS.map((l) => l.id)).toEqual(NHOM1.map((v) => `van-${telex(v)}`));
     expect(LESSONS.some((l) => l.kind === 'van')).toBe(false);
@@ -94,15 +97,15 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u)', () => {
         expect(marksN).toBe(Array.from(l.char).reduce((n, c) => n + (MARK[c] ?? 0), 0));
       });
 
-      it('chữ gốc cao 2 li, ngồi trên đường kẻ 1 (±0,15 li; y có khuyết dưới 3 li); dấu phụ ở trên', () => {
+      it('chữ gốc cao 2 li, ngồi trên đường kẻ 1 (±0,15 li; y, g có khuyết dưới 3 li; t cao 3 li; h cao 5 li; p sổ xuống 2 li dưới đường kẻ 1); dấu phụ ở trên', () => {
         const ys = l.strokes.filter((s) => s.kind === 'base').flatMap((s) => s.points.map((p) => p[1]));
-        expect(Math.abs(Math.min(...ys) - (l.char.endsWith('y') ? -3 : 0))).toBeLessThanOrEqual(0.15);
-        expect(Math.abs(Math.max(...ys) - 2)).toBeLessThanOrEqual(0.15);
+        expect(Math.abs(Math.min(...ys) - (/[yg]$/.test(l.char) ? -3 : l.char.endsWith('p') ? -2 : 0))).toBeLessThanOrEqual(0.15);
+        expect(Math.abs(Math.max(...ys) - (l.char.endsWith('t') ? 3 : l.char.endsWith('h') ? 5 : 2))).toBeLessThanOrEqual(0.15);
         for (const s of l.strokes.filter((s) => s.kind === 'mark')) for (const [, y] of s.points) expect(y).toBeGreaterThanOrEqual(1.5);
       });
 
-      it('vần viết liền: nét cuối dừng bút ở đuôi bên phải, cao ~1 li (o: khép vòng ở điểm đặt bút trên-phải)', () => {
-        const last = l.strokes.filter((s) => s.kind === 'base').at(-1)!.points;
+      it('vần viết liền: nét cuối dừng bút ở đuôi bên phải, cao ~1 li (o: khép vòng ở điểm đặt bút trên-phải; c: chấm dừng ~0,5 li; t: nét ngang viết sau cùng nên xét nét sổ móc)', () => {
+        const last = l.strokes.filter((s) => s.kind === 'base').at(l.char.endsWith('t') ? -2 : -1)!.points;
         const end = last[last.length - 1];
         const xs = l.strokes.flatMap((s) => s.points.map((p) => p[0]));
         if (l.char.endsWith('o')) {
@@ -112,7 +115,7 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u)', () => {
           return;
         }
         expect(end[0]).toBeCloseTo(Math.max(...xs), 1);
-        expect(Math.abs(end[1] - 1)).toBeLessThanOrEqual(0.1);
+        expect(Math.abs(end[1] - (l.char.endsWith('c') ? 0.52 : 1))).toBeLessThanOrEqual(0.1);
       });
 
       it('nằm trong bảng tô và tô theo đúng nét thì xong bài', () => {
@@ -141,7 +144,7 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u)', () => {
 
   // Râu ơ viết từ trên xuống (chuẩn mục 7) — cả trong vần ơn, ơm.
   it('hồi quy: râu ơ, ư trong vần là nét mark đầu, đi từ trên xuống, dừng chạm chữ gốc', () => {
-    for (const id of ['van-own', 'van-owm', 'van-owi', 'van-uwi', 'van-uwu']) {
+    for (const id of ['van-own', 'van-owm', 'van-owi', 'van-uwi', 'van-uwu', 'van-uwc', 'van-owt', 'van-uwt', 'van-owp']) {
       const l = byId(id);
       const horn = l.strokes.filter((s) => s.kind === 'mark')[0];
       expect(horn.kind).toBe('mark');
@@ -177,11 +180,307 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u)', () => {
     }
   });
 
-  it('mindmap.json: danh sách từ vần ghi nguồn; Minh duyệt cho hiện trên web (2026-12-05), vẫn ghi chưa đối chiếu SHS', () => {
+  // Bài 47 (tr. 54): chữ c như chữ mẫu c (tr. 9) — đặt bút ở chấm to trên-phải, cong trái qua đỉnh, dừng ở chấm dưới-phải.
+  it('c trong vần (ac ăc âc oc ôc uc ưc): một nét cong trái, đặt bút trên-phải, qua đỉnh sang trái rồi xuống, dừng dưới-phải', () => {
+    for (const id of ['van-ac', 'van-awc', 'van-aac', 'van-oc', 'van-ooc', 'van-uc', 'van-uwc']) {
+      const c = byId(id).strokes.filter((x) => x.kind === 'base').at(-1)!.points;
+      const xs = c.map((p) => p[0]);
+      const [s, e] = [c[0], c.at(-1)!];
+      expect(Math.abs(s[1] - 1.75), id).toBeLessThanOrEqual(0.1);
+      expect(s[0] - Math.min(...xs), id).toBeGreaterThan(1.1); // đặt bút bên phải thân c
+      const top = c.reduce((m, p) => (p[1] > m[1] ? p : m));
+      const left = c.reduce((m, p) => (p[0] < m[0] ? p : m));
+      expect(c.indexOf(top), id).toBeLessThan(c.indexOf(left)); // qua đỉnh trước rồi mới tới bên trái
+      expect(top[1], id).toBeGreaterThan(1.9);
+      expect(Math.abs(left[1] - 1), id).toBeLessThanOrEqual(0.25);
+      expect(e[0], id).toBeGreaterThan(left[0] + 1.2);
+    }
+  });
+
+  it('o → c (oc, ôc): nét nối đặt bút ở điểm khép vòng o, vòng nhỏ, dừng trên thân c (chấm to điểm nối)', () => {
+    for (const id of ['van-oc', 'van-ooc']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base).toHaveLength(3);
+      const [o, noi, c] = base.map((x) => x.points);
+      expect(Math.hypot(noi[0][0] - o[0][0], noi[0][1] - o[0][1]), id).toBeLessThanOrEqual(0.05);
+      const e = noi.at(-1)!;
+      expect(Math.min(...c.map((p) => Math.hypot(p[0] - e[0], p[1] - e[1]))), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(e[1] - 1.56), id).toBeLessThanOrEqual(0.1);
+      expect(Math.min(...noi.map((p) => p[1])), id).toBeLessThan(1.45); // vòng nhỏ đi xuống dưới điểm khép
+    }
+  });
+
+  it('ac ăc âc, uc ưc: nét móc cuối của a / u dừng ở chấm nối trên thân c (~1 li), c đặt bút lại ở trên-phải', () => {
+    for (const id of ['van-ac', 'van-awc', 'van-aac', 'van-uc', 'van-uwc']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      const [u3, c] = base.slice(-2).map((x) => x.points);
+      const e = u3.at(-1)!;
+      expect(Math.abs(e[1] - 1), id).toBeLessThanOrEqual(0.1);
+      expect(Math.min(...c.map((p) => Math.hypot(p[0] - e[0], p[1] - e[1]))), id).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  // Bài 48 (tr. 55): t như chữ mẫu t (tr. 28) — 1 hất lên tới 2 li, 2 nét sổ từ 3 li xuống rồi móc ngược, 3 nét ngang
+  // trái → phải ở 2 li. Chữ chấm mờ at có chấm to ở điểm nối (5; 1) = đầu nét hất t, và ở cuối nét móc t (1 li).
+  // Bài 51 (tr. 58): et, êt như en (e dừng ở đuôi, t đặt bút hất ở chấm nối 1 li); it như in (móc i dừng ở chấm nối).
+  // Bài 52 (tr. 59): ut, ưt như un (móc cuối của u dừng ở chấm nối).
+  it('t trong vần (at ăt ât et êt it ut ưt): hất từ chấm nối 1 li lên 2 li, sổ từ 3 li xuống rồi móc dừng ~1 li, ngang trái → phải ở 2 li', () => {
+    for (const id of ['van-at', 'van-awt', 'van-aat', 'van-et', 'van-eet', 'van-it', 'van-ut', 'van-uwt']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      const [moc, hat, so, ngang] = base.slice(-4).map((x) => x.points);
+      const [h0, h1] = [hat[0], hat.at(-1)!];
+      expect(Math.abs(h0[1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(h1[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(h1[0] - h0[0], id).toBeCloseTo(0.5, 1);
+      // a dừng ở cuối nét móc, hất của t đặt bút ở chấm nối ngay đó
+      expect(Math.hypot(moc.at(-1)![0] - h0[0], moc.at(-1)![1] - h0[1]), id).toBeLessThanOrEqual(0.25);
+      expect(Math.abs(so[0][1] - 3), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(so[0][0] - h1[0]), id).toBeLessThanOrEqual(0.05);
+      expect(Math.min(...so.map((p) => p[1])), id).toBeLessThan(0.15);
+      expect(Math.abs(so.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.1);
+      expect(so.at(-1)![0] - so[0][0], id).toBeCloseTo(1, 1);
+      for (const p of ngang) expect(Math.abs(p[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(ngang.at(-1)![0] - ngang[0][0], id).toBeCloseTo(1, 1);
+      expect(ngang[0][0], id).toBeLessThan(so[0][0]);
+      expect(ngang.at(-1)![0], id).toBeGreaterThan(so[0][0]);
+    }
+  });
+
+  // Bài 49 (tr. 56): như oi — nét hất của t đặt bút ở điểm khép vòng o (chấm to), vòng nhỏ xuống dưới rồi lên tới chấm to
+  // giao điểm 2 li của t; sau đó sổ móc, ngang như chữ mẫu t (tr. 28).
+  it('o → t (ot ôt ơt): hất t đặt bút ở điểm khép vòng o, vòng nhỏ, lên tới 2 li ở nét sổ; sổ từ 3 li, móc dừng ~1 li; ngang ở 2 li', () => {
+    for (const id of ['van-ot', 'van-oot', 'van-owt']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(4);
+      const [o, hat, so, ngang] = base.map((x) => x.points);
+      expect(Math.hypot(hat[0][0] - o[0][0], hat[0][1] - o[0][1]), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(hat[0][1] - 1.72), id).toBeLessThanOrEqual(0.05);
+      expect(Math.min(...hat.map((p) => p[1])), id).toBeLessThan(1.5); // vòng nhỏ đi xuống dưới điểm khép
+      const h1 = hat.at(-1)!;
+      expect(Math.abs(h1[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(so[0][0] - h1[0]), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(so[0][1] - 3), id).toBeLessThanOrEqual(0.05);
+      expect(Math.min(...so.map((p) => p[1])), id).toBeLessThan(0.15);
+      expect(Math.abs(so.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.1);
+      for (const p of ngang) expect(Math.abs(p[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(ngang[0][0], id).toBeLessThan(so[0][0]);
+      expect(ngang.at(-1)![0], id).toBeGreaterThan(so[0][0]);
+    }
+  });
+
+  // Bài 53 (tr. 60): p như chữ mẫu p (phần p của "ph", tr. 32) — 1 hất lên tới 2 li, 2 sổ thẳng từ 2 li xuống 2 li dưới
+  // đường kẻ 1, 3 móc hai đầu đặt bút trên nét sổ (1 li), lên đỉnh 2 li rồi xuống, móc dừng ~1 li. Chữ chấm mờ ap có
+  // chấm to ở điểm nối (5; 1) = đầu nét hất p (như at: a đủ móc ngược, chữ sau đặt bút ở chấm nối) và ở cuối móc p.
+  it('p trong vần (ap ăp âp): hất từ chấm nối 1 li lên 2 li, sổ thẳng 2 li → −2 li, móc hai đầu từ nét sổ (1 li) lên 2 li, dừng ~1 li bên phải', () => {
+    for (const id of ['van-ap', 'van-awp', 'van-aap']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(5);
+      const [, moc, hat, so, hai] = base.map((x) => x.points);
+      const [h0, h1] = [hat[0], hat.at(-1)!];
+      expect(Math.abs(h0[1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(h1[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(h1[0] - h0[0], id).toBeCloseTo(0.5, 1);
+      expect(Math.hypot(moc.at(-1)![0] - h0[0], moc.at(-1)![1] - h0[1]), id).toBeLessThanOrEqual(0.25);
+      expect(Math.hypot(so[0][0] - h1[0], so[0][1] - h1[1]), id).toBeLessThanOrEqual(0.05);
+      for (const p of so) expect(Math.abs(p[0] - so[0][0]), id).toBeLessThanOrEqual(0.02); // sổ thẳng
+      expect(Math.abs(so.at(-1)![1] + 2), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(hai[0][0] - so[0][0]), id).toBeLessThanOrEqual(0.1); // đặt bút trên nét sổ
+      expect(Math.abs(hai[0][1] - 1), id).toBeLessThanOrEqual(0.05);
+      const top = hai.reduce((m, p) => (p[1] > m[1] ? p : m));
+      expect(top[1], id).toBeGreaterThan(1.9);
+      expect(Math.min(...hai.map((p) => p[1])), id).toBeLessThan(0.15);
+      expect(Math.abs(hai.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(hai.at(-1)![0] - so[0][0], id).toBeCloseTo(2.5, 1);
+    }
+  });
+
+  // Bài 54 (tr. 61): như ot — chấm to ở điểm khép o, ở đầu nét sổ p (2 li), ở cuối móc p; không có hất p riêng: nét hất
+  // p đặt bút ở điểm khép vòng o, vòng nhỏ xuống rồi lên tới đầu nét sổ; sau đó sổ, móc hai đầu như p của ap (Bài 53).
+  it('o → p (op ôp ơp): hất p đặt bút ở điểm khép vòng o, vòng nhỏ, lên tới 2 li ở nét sổ; sổ thẳng tới −2 li; móc hai đầu từ nét sổ', () => {
+    for (const id of ['van-op', 'van-oop', 'van-owp']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(4);
+      const [o, hat, so, hai] = base.map((x) => x.points);
+      expect(Math.hypot(hat[0][0] - o[0][0], hat[0][1] - o[0][1]), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(hat[0][1] - 1.72), id).toBeLessThanOrEqual(0.05);
+      expect(Math.min(...hat.map((p) => p[1])), id).toBeLessThan(1.5); // vòng nhỏ đi xuống dưới điểm khép
+      const h1 = hat.at(-1)!;
+      expect(Math.abs(h1[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(Math.hypot(so[0][0] - h1[0], so[0][1] - h1[1]), id).toBeLessThanOrEqual(0.05);
+      for (const p of so) expect(Math.abs(p[0] - so[0][0]), id).toBeLessThanOrEqual(0.02);
+      expect(Math.abs(so.at(-1)![1] + 2), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(hai[0][0] - so[0][0]), id).toBeLessThanOrEqual(0.1);
+      expect(Math.abs(hai[0][1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(Math.max(...hai.map((p) => p[1])), id).toBeGreaterThan(1.9);
+      expect(Math.min(...hai.map((p) => p[1])), id).toBeLessThan(0.15);
+      expect(Math.abs(hai.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(hai.at(-1)![0] - so[0][0], id).toBeCloseTo(2.5, 1);
+    }
+  });
+
+  // Bài 56 (tr. 63): như et, êt, it, ut (Bài 51–52) — chữ trước dừng ở đuôi, p đặt bút hất ở chấm to điểm nối 1 li; sổ, móc
+  // hai đầu như p của ap (Bài 53). ep 4 nét, êp 6, ip 6 (gồm chấm i), up 6.
+  it('p sau e, ê, i, u (ep êp ip up): hất từ chấm nối 1 li lên 2 li, sổ thẳng 2 li → −2 li, móc hai đầu từ nét sổ (1 li), dừng ~1 li bên phải', () => {
+    for (const [id, n] of [['van-ep', 4], ['van-eep', 4], ['van-ip', 5], ['van-up', 6]] as const) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(n);
+      const [truoc, hat, so, hai] = base.slice(-4).map((x) => x.points);
+      const [h0, h1] = [hat[0], hat.at(-1)!];
+      expect(Math.abs(h0[1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(h1[1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(h1[0] - h0[0], id).toBeCloseTo(0.5, 1);
+      expect(Math.hypot(truoc.at(-1)![0] - h0[0], truoc.at(-1)![1] - h0[1]), id).toBeLessThanOrEqual(0.25);
+      expect(Math.hypot(so[0][0] - h1[0], so[0][1] - h1[1]), id).toBeLessThanOrEqual(0.05);
+      for (const p of so) expect(Math.abs(p[0] - so[0][0]), id).toBeLessThanOrEqual(0.02);
+      expect(Math.abs(so.at(-1)![1] + 2), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(hai[0][0] - so[0][0]), id).toBeLessThanOrEqual(0.1);
+      expect(Math.abs(hai[0][1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(Math.max(...hai.map((p) => p[1])), id).toBeGreaterThan(1.9);
+      expect(Math.min(...hai.map((p) => p[1])), id).toBeLessThan(0.15);
+      expect(Math.abs(hai.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(hai.at(-1)![0] - so[0][0], id).toBeCloseTo(2.5, 1);
+    }
+  });
+
+  // Bài 57 (tr. 65): an, ên, in + h; nh như chữ mẫu nh (tr. 24): móc hai đầu n đi liền lên khuyết h (chấm to cuối móc n
+  // (8,52; 1) chỉ là điểm đi qua). Khuyết h như chữ mẫu h (tr. 18): hất lên 5 li, vòng trái, sổ thẳng xuống đường kẻ 1;
+  // móc hai đầu đặt bút trên nét khuyết (1 li).
+  // Bài 58 (tr. 66): KHÔNG có chấm to. a, i dừng ở chỗ chạm thân c (~1 li) như ac (Bài 46); c + khuyết h một nét rồi móc hai
+  // đầu, như chữ mẫu ch (tr. 20); e dừng ở đuôi chạm thân c. anh 5 nét, ênh 6, inh 6, ach 4, êch 5, ich 5.
+  const khuyetH = (id: string, dat: number[]) => {
+    const base = byId(id).strokes.filter((x) => x.kind === 'base');
+    const [kh, hai] = base.slice(-2).map((x) => x.points);
+    const top = Math.max(...kh.map((p) => p[1]));
+    expect(Math.abs(top - 5), id).toBeLessThanOrEqual(0.1);
+    const so = kh.slice(kh.findIndex((p) => p[1] === top));
+    const stem = so.at(-1)!;
+    expect(Math.abs(stem[1]), id).toBeLessThanOrEqual(0.05);
+    for (const p of so.filter((p) => p[1] < 3.7)) expect(Math.abs(p[0] - stem[0]), id).toBeLessThanOrEqual(0.02); // sổ thẳng
+    expect(Math.hypot(kh[0][0] - dat[0], kh[0][1] - dat[1]), `${id} đặt bút`).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(hai[0][0] - stem[0]), id).toBeLessThanOrEqual(0.1);
+    expect(Math.abs(hai[0][1] - 1), id).toBeLessThanOrEqual(0.05);
+    expect(Math.max(...hai.map((p) => p[1])), id).toBeGreaterThan(1.9);
+    expect(Math.min(...hai.map((p) => p[1])), id).toBeLessThan(0.15);
+    expect(Math.abs(hai.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+    expect(hai.at(-1)![0] - stem[0], id).toBeCloseTo(2.5, 1);
+  };
+
+  it('anh ênh inh: móc hai đầu n đi liền lên khuyết h (một nét, như nh tr. 24), khuyết 5 li, móc hai đầu h dừng 1 li', () => {
+    for (const [id, n] of [['van-anh', 5], ['van-eenh', 4], ['van-inh', 5]] as const) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(n);
+      const xuoi = base.at(-3)!.points, kh = base.at(-2)!.points; // móc xuôi n; móc hai đầu n + khuyết h
+      khuyetH(id, kh[0]);
+      expect(Math.abs(kh[0][0] - xuoi.at(-1)![0]), `${id}: móc n đặt bút trên nét móc xuôi`).toBeLessThanOrEqual(0.2);
+      expect(Math.abs(kh[0][1] - 1.17), id).toBeLessThanOrEqual(0.05);
+      const top = kh.findIndex((p) => p[1] === Math.max(...kh.map((q) => q[1])));
+      const len = kh.slice(0, top);
+      expect(Math.max(...len.slice(0, len.findIndex((p) => p[1] < 0.15)).map((p) => p[1])), id).toBeGreaterThan(1.9); // vòng móc n
+      const stem = kh.at(-1)![0]; // đi qua chấm to cuối móc n (8,52; 1) = 0,48 li trái nét sổ h
+      expect(len.some((p) => Math.hypot(p[0] - (stem - 0.48), p[1] - 1) <= 0.05), `${id}: qua chấm to cuối móc n`).toBe(true);
+    }
+  });
+
+  it('ach êch ich: c đặt bút trên-phải (1,75 li), vòng trái qua chỗ chạm chữ trước rồi lên khuyết h một nét (như ch tr. 20)', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    for (const [id, n] of [['van-ach', 4], ['van-eech', 3], ['van-ich', 4]] as const) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(n);
+      const ch = base.at(-2)!.points, truoc = base.at(-3)!.points;
+      expect(Math.abs(ch[0][1] - 1.75), id).toBeLessThanOrEqual(0.05);
+      const trai = Math.min(...ch.filter((p) => p[1] < 2.1).map((p) => p[0])); // mép trái thân c
+      expect(ch[0][0] - trai, id).toBeCloseTo(1.23, 1);
+      expect(Math.abs(truoc.at(-1)![0] - trai), `${id}: chữ trước dừng chạm thân c`).toBeLessThanOrEqual(0.15);
+      expect(Math.abs(truoc.at(-1)![1] - 0.95), id).toBeLessThanOrEqual(0.15);
+      khuyetH(id, ch[0]);
+      expect(chu[id].net.every((x) => /tr\. 66 không có chấm to/.test(x.nhap!)), id).toBe(true);
+    }
+  });
+
+  // Bài 59 (tr. 67): an, ăn, ân + g, KHÔNG có chấm to. Như ng (tr. 25, đánh số): móc hai đầu n dừng ở chỗ chạm cong g (1 li,
+  // đầu chuỗi chấm của vở), g như chữ mẫu g (tr. 23): 1 cong kín đặt bút trên-phải, 2 khuyết dưới từ 2 li xuống −3 li rồi
+  // lên dừng 1 li. ang 6 nét, ăng 7, âng 8.
+  it('ang ăng âng: n dừng chạm cong g (1 li); g = cong kín (đặt bút ~1,85 li, khép vòng) + khuyết dưới 2 li → −3 li → 1 li', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    for (const id of ['van-ang', 'van-awng', 'van-aang']) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(6);
+      const [moc, cong, kh] = base.slice(-3).map((x) => x.points);
+      const trai = Math.min(...cong.map((p) => p[0]));
+      expect(Math.hypot(moc.at(-1)![0] - trai, moc.at(-1)![1] - 1), `${id}: n dừng chạm cong g`).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(cong[0][1] - 1.85), id).toBeLessThanOrEqual(0.05);
+      expect(Math.hypot(cong.at(-1)![0] - cong[0][0], cong.at(-1)![1] - cong[0][1]), `${id}: khép vòng`).toBeLessThanOrEqual(0.05);
+      expect(cong[1][0], `${id}: cong đi sang trái`).toBeLessThan(cong[0][0]);
+      expect(Math.max(...cong.map((p) => p[0])) - trai, id).toBeCloseTo(1.5, 1);
+      const stem = kh[0][0];
+      expect(Math.abs(kh[0][1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(stem - trai, id).toBeCloseTo(1.5, 1);
+      for (const p of kh.filter((p) => p[1] >= -1.5 && p[0] >= stem - 0.1 && kh.indexOf(p) < kh.findIndex((q) => q[1] < -2.9)))
+        expect(Math.abs(p[0] - stem), id).toBeLessThanOrEqual(0.03); // sổ thẳng
+      expect(Math.abs(Math.min(...kh.map((p) => p[1])) + 3), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(kh.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(kh.at(-1)![0] - stem, id).toBeCloseTo(0.5, 1);
+      expect(chu[id].net.filter((x) => !/dấu trăng/.test(x.nhap!)).every((x) => /tr\. 67 không có chấm to/.test(x.nhap!)), id).toBe(true); // trăng: nháp riêng
+    }
+  });
+
+  // Bài 61 (tr. 69): on, ôn, un, ưn + g, KHÔNG có chấm to. n như on, ôn (đặt bút ở điểm khép vòng o), un, ưn (Bài 32–33);
+  // móc hai đầu n dừng ở đầu chuỗi chấm sát cong g (như ng tr. 25); g như ang (Bài 59). ong 5 nét, ông 7, ung 7, ưng 8.
+  it('ong ông ung ưng: n như on, ôn, un, ưn; móc n dừng sát cong g (~1 li); g = cong kín + khuyết dưới như ang', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    for (const [id, n] of [['van-ong', 5], ['van-oong', 5], ['van-ung', 7], ['van-uwng', 7]] as const) {
+      const base = byId(id).strokes.filter((x) => x.kind === 'base');
+      expect(base, id).toHaveLength(n);
+      const [xuoi, moc, cong, kh] = base.slice(-4).map((x) => x.points);
+      if (id.startsWith('van-o')) {
+        const o = base[0].points;
+        expect(Math.hypot(xuoi[0][0] - o[0][0], xuoi[0][1] - o[0][1]), `${id}: n đặt bút ở điểm khép vòng o`).toBeLessThanOrEqual(0.05);
+      }
+      const trai = Math.min(...cong.map((p) => p[0]));
+      const e = moc.at(-1)!;
+      expect(Math.abs(e[1] - 1), `${id}: móc n dừng ~1 li`).toBeLessThanOrEqual(0.2);
+      expect(Math.hypot(e[0] - trai, e[1] - 1), `${id}: móc n dừng sát cong g`).toBeLessThanOrEqual(0.2);
+      expect(Math.abs(cong[0][1] - 1.85), id).toBeLessThanOrEqual(0.05);
+      expect(Math.hypot(cong.at(-1)![0] - cong[0][0], cong.at(-1)![1] - cong[0][1]), `${id}: khép vòng`).toBeLessThanOrEqual(0.05);
+      expect(cong[1][0], `${id}: cong đi sang trái`).toBeLessThan(cong[0][0]);
+      const stem = kh[0][0];
+      expect(Math.abs(kh[0][1] - 2), id).toBeLessThanOrEqual(0.05);
+      expect(stem - trai, id).toBeCloseTo(1.5, 1);
+      expect(Math.abs(Math.min(...kh.map((p) => p[1])) + 3), id).toBeLessThanOrEqual(0.05);
+      expect(Math.abs(kh.at(-1)![1] - 1), id).toBeLessThanOrEqual(0.05);
+      expect(kh.at(-1)![0] - stem, id).toBeCloseTo(0.5, 1);
+      expect(chu[id].net.filter((x) => !/dấu trăng/.test(x.nhap!)).every((x) => /tr\. 69 không có chấm to/.test(x.nhap!)), id).toBe(true);
+    }
+  });
+
+  it('ôc, ưc: hàng vần không có chữ chấm mờ — lấy trong "cốc", "mực" cùng trang, nét nháp ghi rõ', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    expect(chu['van-ooc'].net.every((n) => /cốc/.test(n.nhap!))).toBe(true);
+    expect(chu['van-uwc'].net.every((n) => /mực/.test(n.nhap!))).toBe(true);
+  });
+
+  // vi-chuan-reviewer 2026-12-07: nét o của ôc từng đi lố một chấm rồi quay về ở cuối (bắt điểm trên chữ "cốc").
+  it('hồi quy: không nét vần nào quay ngược hướng (góc giữa hai đoạn liền nhau < 150°)', () => {
+    for (const l of VAN_LESSONS) {
+      for (const [k, s] of l.strokes.entries()) {
+        const p = s.points;
+        for (let i = 1; i + 1 < p.length; i++) {
+          const [ux, uy, vx, vy] = [p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]];
+          const [lu, lv] = [Math.hypot(ux, uy), Math.hypot(vx, vy)];
+          if (lu < 1e-6 || lv < 1e-6) continue;
+          expect((ux * vx + uy * vy) / (lu * lv), `${l.char} nét ${k + 1}, điểm ${i}`).toBeGreaterThan(Math.cos((150 * Math.PI) / 180));
+        }
+      }
+    }
+  });
+
+  it('mindmap.json: danh sách từ vần ghi nguồn; Minh duyệt cho hiện trên web (2026-12-05, trừ bài 46–61 còn nháp), vẫn ghi chưa đối chiếu SHS', () => {
     const MAP = (mindmap as unknown as { van: Record<string, { nguon: string; daXacMinh: boolean; tu: string[] }> }).van;
     expect(Object.keys(MAP)).toEqual(VAN_LESSONS.map((l) => l.id));
-    for (const e of Object.values(MAP)) {
+    const CHO_DUYET = ['van-ac', 'van-awc', 'van-aac', 'van-oc', 'van-ooc', 'van-uc', 'van-uwc', 'van-at', 'van-awt', 'van-aat', 'van-ot', 'van-oot', 'van-owt', 'van-et', 'van-eet', 'van-it', 'van-ut', 'van-uwt', 'van-ap', 'van-awp', 'van-aap', 'van-op', 'van-oop', 'van-owp', 'van-ep', 'van-eep', 'van-ip', 'van-up', 'van-anh', 'van-eenh', 'van-inh', 'van-ach', 'van-eech', 'van-ich', 'van-ang', 'van-awng', 'van-aang', 'van-ong', 'van-oong', 'van-ung', 'van-uwng']; // Bài 46–61: nháp 2026-12-07/09, chỉ hiện bản dev
+    for (const [id, e] of Object.entries(MAP)) {
       expect(e.nguon).toMatch(/chưa đối chiếu SHS/);
+      if (CHO_DUYET.includes(id)) { expect(e.daXacMinh, id).toBe(false); continue; }
       expect(e.daXacMinh).toBe(true);
       expect(e.nguon).toMatch(/Minh duyệt cho hiện trên web/);
     }
