@@ -30,6 +30,24 @@ describe('chữ và nét (mục 2–4)', () => {
     }
   });
 
+  // vi-chuan-reviewer 2026-12-07: s nét 1 đi hết vòng nhỏ rồi quay ngược lại cả vòng; đ nét 2, gh nét 1 đi lố một chấm
+  // rồi lùi về. Hướng nét phải liền mạch (mục 4): không có hai đoạn liền nhau gấp ngược quá 120°.
+  it('hồi quy: không nét nào (chữ, chữ ghép, dấu, chữ số, vần) quay ngược hướng — góc gấp ≤ 120°', () => {
+    const bad: string[] = [];
+    for (const l of [...LESSONS, ...VAN_LESSONS]) {
+      for (const [k, s] of l.strokes.entries()) {
+        const p = s.points;
+        for (let i = 1; i + 1 < p.length; i++) {
+          const [ux, uy, vx, vy] = [p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]];
+          const [lu, lv] = [Math.hypot(ux, uy), Math.hypot(vx, vy)];
+          if (lu < 1e-6 || lv < 1e-6) continue;
+          if ((ux * vx + uy * vy) / (lu * lv) < Math.cos((120 * Math.PI) / 180)) bad.push(`${l.id} nét ${k + 1} điểm ${i}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   for (const l of LETTERS) {
     describe(l.char, () => {
       const baseStrokes = l.strokes.filter((s) => s.kind === 'base');

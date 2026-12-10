@@ -92,6 +92,7 @@ Nhóm 5 từ để ôn tập lấy theo thứ tự bài, không tự sắp lại
 | --- | --- | --- | --- |
 | ư / Ư | Nét râu vẽ sai hướng | Nét râu (móc) viết **từ trên xuống**, sau khi viết xong chữ gốc u | Minh chỉ ra, đối chiếu lại vị trí đặt bút với mẫu chữ |
 | (mọi chữ) | Nét lấy từ chữ in hoa (C) | Dùng chữ viết thường theo mẫu chữ 2002 | Mục 2 |
+| s, đ, gh, ôc, ơn, ơm | Nét đi ngược hướng: s đi hết vòng nhỏ rồi quay ngược lại cả vòng; đ, gh, ôc, ơn, ơm đi lố một chấm rồi lùi về | Hướng nét liền mạch theo chuỗi chấm của chữ chấm mờ, không gấp ngược quá 120° — test `content.test.ts` ("không nét nào … quay ngược hướng") | vi-chuan-reviewer 2026-12-07 (`changes/2026-12-07-*.md`) |
 
 Thêm dòng mới mỗi khi phát hiện lỗi. Mỗi lỗi phải có test hồi quy trong `src/content/__tests__/`.
 
