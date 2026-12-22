@@ -114,6 +114,7 @@ describe('tracing demo', () => {
   });
 
   it('demos every lesson in stroke order, never skipping a stroke or running backwards', () => {
+    const back: string[] = []; // gom lỗi, so một lần: gọi expect ở từng bước 20 ms làm test quá 5 s khi nhiều bài
     for (const [id, ss] of SAMPLES) {
       const seen: number[] = [];
       let prev = { stroke: 0, index: 0 };
@@ -121,11 +122,12 @@ describe('tracing demo', () => {
         const at = demoAt(ss, t);
         if (at.done) break;
         if (seen[seen.length - 1] !== at.stroke) seen.push(at.stroke);
-        else expect(at.index, `${id} stroke ${at.stroke}`).toBeGreaterThanOrEqual(prev.index);
+        else if (at.index < prev.index) back.push(`${id} stroke ${at.stroke}`);
         prev = at;
       }
       expect(seen, id).toEqual(ss.map((_, k) => k));
     }
+    expect(back).toEqual([]);
   });
 });
 

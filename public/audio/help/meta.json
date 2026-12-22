@@ -22,5 +22,53 @@
     "ngayDuyet": "2026-12-04",
     "trangThai": "da-duyet",
     "ghiChu": "minh nghe duyệt 2026-12-04, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+  },
+  {
+    "id": "pick-so",
+    "file": "help/pick-so.mp3",
+    "chu": "Bé chọn một số để tô nhé!",
+    "cachDoc": "Bé chọn một số để tô nhé!",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/help/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "pick",
+    "file": "help/pick.mp3",
+    "chu": "Bé chọn một chữ để tô nhé!",
+    "cachDoc": "Bé chọn một chữ để tô nhé!",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/help/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "pick-van",
+    "file": "help/pick-van.mp3",
+    "chu": "Bé chọn một vần để tô nhé!",
+    "cachDoc": "Bé chọn một vần để tô nhé!",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/help/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "pick-doc",
+    "file": "help/pick-doc.mp3",
+    "chu": "Bé chọn một bài để đọc nhé!",
+    "cachDoc": "Bé chọn một bài để đọc nhé!",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/help/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   }
 ]

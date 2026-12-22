@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<rect width="160" height="120" rx="14" fill="#fdeaf0"/>
+<path d="M132 34q-14-11-14-19q0-7 7-6q5 1 7 6q2-5 7-5q7 1 7 8q0 7-14 16zM26 42q-10-8-10-14q0-5 5-4q3 0 5 4q2-4 5-4q5 1 5 6q0 5-10 12z" fill="#e53935"/>
+<path d="M34 118q-4-48 40-50q46 2 44 50z" fill="#7e57c2" stroke="#452b80" stroke-width="3"/>
+<path d="M46 60q-10-46 24-46t26 40z" fill="#4e2c17"/>
+<circle cx="70" cy="42" r="21" fill="#ffd9b8" stroke="#a8693c" stroke-width="2.5"/>
+<path d="M49 40q20-4 26-18q6 10 17 14q-2-18-22-18t-21 22z" fill="#4e2c17"/>
+<path d="M58 44q4-4 7 0M74 44q4-4 7 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M64 53q6 5 12 0" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M72 118q-2-26 22-26t24 26z" fill="#ffca28" stroke="#b98500" stroke-width="3"/>
+<circle cx="94" cy="76" r="18" fill="#ffd9b8" stroke="#a8693c" stroke-width="2.5"/>
+<path d="M76 74q0-18 18-18t18 18q-10-8-18-8t-18 8z" fill="#3e2723"/>
+<path d="M84 78q3-4 6 0M98 78q3-4 6 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M88 85q6 5 12 0" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M40 82q10 28 62 24" stroke="#7e57c2" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M40 90q14 26 58 23" stroke="#452b80" stroke-width="2" fill="none"/><circle cx="106" cy="106" r="7" fill="#ffd9b8" stroke="#a8693c" stroke-width="2"/>
+</svg>

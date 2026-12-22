@@ -7,6 +7,7 @@ import { toBoard } from './board';
 import lessons from './lessons.json';
 import mindmap from './mindmap.json';
 import van from './van.json';
+import doc from './doc.json';
 
 export type { Stroke, StrokeKind } from './strokes';
 export { PRAISE, ENCOURAGE, S, type Line } from './strings';
@@ -125,8 +126,8 @@ export const DIGRAPHS: Letter[] = digraphRows.map(([id, parts, sound, text, imag
 
 // Bài chữ số 0–9 (Minh yêu cầu 2026-12-05). Nét từ chữ mẫu Vở luyện viết 1: tr. 6 (Bài mở đầu 5) có 1–5,
 // tr. 11 (Bài 5 Ôn tập) có 6–9 và 0 — sinh bằng scripts/vlv/so.py. Chữ số cao 2 li.
-// TODO(chuan): vở dạy 1–5 ở bài mở đầu (trước chữ a) và 6–9, 0 ở bài 5; app tạm xếp 0 → 9 sau phụ âm ghép theo yêu cầu.
-// TODO(chuan): cách đọc tên số theo SHS Toán 1 (vd. "bảy" hay "bẩy") — chưa có file ghi âm letters/so-*.mp3.
+// TODO(chuan): vở dạy 1–5 ở bài mở đầu (trước chữ a) và 6–9, 0 ở bài 5; app để riêng tab Số, xếp 0 → 9 (Minh yêu cầu 2026-12-22).
+// Số 7 đọc "bảy" (Minh chọn 2026-12-22). Ghi âm letters/so-*.mp3. TODO(chuan): đối chiếu cách đọc tên số với SHS Toán 1.
 const DIGIT_NAMES = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
 export const DIGITS: Letter[] = DIGIT_NAMES.map((name, n) => {
   const id = `so-${n}`, sound = nfc(name);
@@ -134,12 +135,12 @@ export const DIGITS: Letter[] = DIGIT_NAMES.map((name, n) => {
     strokes: STROKES[id], word: { id, text: sound, image: '' } };
 });
 
-/** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép, rồi chữ số. */
+/** Mọi bài theo thứ tự học: chữ cái, bài dấu ngay sau chữ của bài có dấu đó, rồi phụ âm ghép. Chữ số ở tab riêng (DIGITS). */
 export const LESSONS: Letter[] = [...LETTERS.flatMap((l) => {
   const bai = lessons.baiHoc.find((b) => b.chu[b.chu.length - 1] === l.id) as { dau?: string } | undefined;
   const t = bai?.dau && TONE_LESSONS.find((x) => x.tone === bai.dau);
   return t ? [l, t] : [l];
-}), ...DIGRAPHS, ...DIGITS];
+}), ...DIGRAPHS];
 
 // Tab Vần (Minh yêu cầu 2026-12-05): 125 vần theo danh sách Minh đưa (van.json, theo SHS). Mỗi vần một bài tô, đọc là
 // chính vần (ghi âm letters/van-<telex>.mp3), rồi trò nối hình. Chỉ vần đã có nét (scripts/vlv/van.py) mới thành bài:
@@ -149,7 +150,8 @@ export const LESSONS: Letter[] = [...LETTERS.flatMap((l) => {
 // (xong 2026-12-22), chưa đối chiếu SHS.
 // TODO(chuan): vần có âm cuối c/t/p (at ăt ât ăp ac iêt ưc et iêp) đang tạo ghi âm bằng chữ mang dấu sắc ("át", "ác"…)
 // theo quyết định của Minh (2026-12-08, 2026-12-22). SHS / giáo viên đọc vần "ac" có giống hệt tiếng "ác" không?
-export type VanBai = { bai: number; van: string[] };
+/** bai = null: vần Minh đưa nhưng vở tập 1 không có trang riêng (chưa có nét nên chưa thành bài). */
+export type VanBai = { bai: number | null; van: string[] };
 export const VAN_NHOM = (van.nhom as { am: string; ten: string; tuan: string; bai: VanBai[] }[]).map((n) => ({
   ...n, bai: n.bai.map((b) => ({ bai: b.bai, van: b.van.map(nfc) })),
 }));
@@ -159,12 +161,23 @@ export const VAN_LESSONS: Letter[] = VAN_NHOM.flatMap((n) => n.bai.flatMap((b) =
   .filter(({ v }) => STROKES[`van-${telex(v)}`])
   .map(({ v, bai }) => {
     const id = `van-${telex(v)}`;
-    return { id, kind: 'van' as const, char: v, upper: `Bài ${bai}`, sound: v, soundVerified: false,
+    return { id, kind: 'van' as const, char: v, upper: bai === null ? '' : `Bài ${bai}`, sound: v, soundVerified: false,
       strokes: STROKES[id], word: { id, text: v, image: '' } };
   });
 
-/** Mọi bài, cả tab Chữ (LESSONS) và tab Vần. */
-const ALL_LESSONS = [...LESSONS, ...VAN_LESSONS];
+// Tab Đọc (Minh yêu cầu 2026-12-22): đoạn văn ngắn ôn vần Bài 31–79 (doc.json). Bản build chỉ hiện đoạn Minh đã duyệt.
+type DocEntry = { bai: number; ten: string; cau: string[]; onTap?: number[]; daXacMinh: boolean };
+export type DocLesson = { id: string; bai: number; ten: string; cau: string[]; onTap?: [number, number]; van: string[] };
+export const DOCS: DocLesson[] = (doc.bai as DocEntry[]).filter((d) => import.meta.env.DEV || d.daXacMinh).map((d) => {
+  const onTap = d.onTap as [number, number] | undefined;
+  const [tu, den] = onTap ?? [d.bai, d.bai];
+  return { id: `doc-${d.bai}`, bai: d.bai, ten: nfc(d.ten), cau: d.cau.map(nfc), onTap,
+    van: VAN_NHOM.flatMap((n) => n.bai).filter((b) => b.bai !== null && b.bai >= tu && b.bai <= den).flatMap((b) => b.van) };
+});
+export const docById = (id: string) => DOCS.find((d) => d.id === id)!;
+
+/** Mọi bài tô: tab Chữ (LESSONS), tab Số, tab Vần. */
+const ALL_LESSONS = [...LESSONS, ...DIGITS, ...VAN_LESSONS];
 
 /** Nét đã quy đổi ra toạ độ bảng tô và lấy mẫu đều — tính một lần khi tải. */
 export const BOARD_STROKES = new Map(ALL_LESSONS.map((l) => [l.id, toBoard(l.strokes.map((s) => s.points))]));
@@ -173,7 +186,10 @@ export const SAMPLES = new Map([...BOARD_STROKES].map(([id, ss]) => [id, ss.map(
 export const byId = (id: string) => ALL_LESSONS.find((l) => l.id === id)!;
 
 /** Danh sách bài cùng tab với bài này (để đi "bài tiếp"). */
-export const tabOf = (id: string) => (byId(id).kind === 'van' ? VAN_LESSONS : LESSONS);
+export const tabOf = (id: string) => {
+  const { kind } = byId(id);
+  return kind === 'van' ? VAN_LESSONS : kind === 'digit' ? DIGITS : LESSONS;
+};
 
 /** Xếp các chữ/từ theo thứ tự bài học (nhóm ôn tập không tự sắp lại — mục 6). */
 export const lessonIndex = (id: string) => LESSON_ORDER.indexOf(id);

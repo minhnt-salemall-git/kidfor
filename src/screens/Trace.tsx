@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BOARD_STROKES, byId, mindmapBoards, S, SAMPLES } from '../content';
-import { BASELINE, BOARD, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
+import { BASELINE, BOARD, boardWidth, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
 import { createTracker, demoAt, starsFor, type Pt } from '../tracing';
 import { getValue, saveLetter, setValue } from '../db';
 import { play } from '../audio';
@@ -19,15 +19,15 @@ export const INKS = [
 const d = (pts: Pt[]) => (pts.length ? 'M' + pts.map((p) => p.join(' ')).join('L') : '');
 
 /** Khung ô li: kẻ ngang mỗi li, đường kẻ 1 (y = 0) đậm; kẻ dọc mỗi li, khớp với gốc toạ độ của chữ. */
-function Grid({ x0 }: { x0: number }) {
+function Grid({ x0, width }: { x0: number; width: number }) {
   const top = BASELINE - LI_MAX * LI, bottom = BASELINE - LI_MIN * LI;
   const rows = Array.from({ length: LI_MAX - LI_MIN + 1 }, (_, k) => LI_MIN + k);
   const first = x0 - Math.floor(x0 / LI) * LI;
-  const cols = Array.from({ length: Math.floor((BOARD - first) / LI) + 1 }, (_, k) => first + k * LI);
+  const cols = Array.from({ length: Math.floor((width - first) / LI) + 1 }, (_, k) => first + k * LI);
   return (
     <g className="grid-li">
       {cols.map((x) => <line key={`c${x}`} x1={x} x2={x} y1={top} y2={bottom} />)}
-      {rows.map((y) => <line key={`r${y}`} x1={0} x2={BOARD} y1={BASELINE - y * LI} y2={BASELINE - y * LI} className={y === 0 ? 'base' : ''} />)}
+      {rows.map((y) => <line key={`r${y}`} x1={0} x2={width} y1={BASELINE - y * LI} y2={BASELINE - y * LI} className={y === 0 ? 'base' : ''} />)}
     </g>
   );
 }
@@ -36,6 +36,7 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const letter = byId(letterId);
   const samples = SAMPLES.get(letterId)!;
   const strokes = BOARD_STROKES.get(letterId)!;
+  const li = letter.strokes.map((st) => st.points), width = boardWidth(li);
   const [tracker, setTracker] = useState(() => createTracker(samples));
   const [, render] = useReducer((n: number) => n + 1, 0);
   const [miss, setMiss] = useState(0);
@@ -64,7 +65,7 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
 
   const pickInk = (k: number) => { setInk(k); setPalette(false); setValue('inkColor', k); };
 
-  // Screen coordinates → the board's 400 × 400 box.
+  // Screen coordinates → the board's box (400 cao, rộng ≥ 400).
   const toBox = (e: { clientX: number; clientY: number }): Pt => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.current!.getScreenCTM()!.inverse());
     return [p.x, p.y];
@@ -130,13 +131,13 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
           ? <span className="letter-pair" aria-hidden="true">{letter.char} <small>{letter.upper}</small></span>
           : <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>}
       </header>
-      <svg ref={svg} className={demo ? 'board demo' : 'board'} style={{ '--ink': INKS[ink].color } as React.CSSProperties} viewBox={`0 0 ${BOARD} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+      <svg ref={svg} className={demo ? 'board demo' : 'board'} style={{ '--ink': INKS[ink].color } as React.CSSProperties} viewBox={`0 0 ${width} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
             <path d="M0 0L10 5L0 10z" style={{ fill: "var(--ink, #4a90d9)" }} />
           </marker>
         </defs>
-        <Grid x0={offsetX(letter.strokes.map((st) => st.points))} />
+        <Grid x0={offsetX(li)} width={width} />
         {demo ? (
           <>
             {strokes.map((st, k) => <path key={k} d={d(st)} className={k < demo.stroke ? 'stroke done' : 'stroke guide'} />)}

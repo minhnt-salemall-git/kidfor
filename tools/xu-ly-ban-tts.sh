@@ -15,7 +15,7 @@ awk -v t="$tempo" 'BEGIN { exit !(t ~ /^[0-9]+(\.[0-9]+)?$/ && t >= 0.5 && t <= 
 [[ $src =~ ^[a-z0-9-]+$ && $out =~ ^[a-z0-9-]+$ ]] || { echo "tên giọng chỉ gồm a-z, 0-9, -" >&2; exit 1; }
 root=$(cd "$(dirname "$0")/.." && pwd)
 for f in "$@"; do
-  [[ $f =~ ^(letters|tones|help|words)/[a-z0-9-]+\.mp3$ ]] || { echo "bỏ qua tên không hợp lệ: $f" >&2; continue; }
+  [[ $f =~ ^(letters|tones|help|words|doc)/[a-z0-9-]+\.mp3$ ]] || { echo "bỏ qua tên không hợp lệ: $f" >&2; continue; }
   in="$root/audio-src/tts/$src/$f"; dst="$root/audio-src/tts/$out/$f"
   [[ -f $in ]] || { echo "không có $in" >&2; continue; }
   mkdir -p "$(dirname "$dst")"

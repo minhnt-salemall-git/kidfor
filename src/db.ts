@@ -41,6 +41,10 @@ export const saveLetter = (letterId: string, stars: number, deviation: number) =
     });
   });
 
+/** Bài đọc đã đọc xong: lưu trong bảng meta, khoá là id bài đọc ("doc-62"). */
+export const markDoc = (id: string) => db.meta.put({ key: id, value: Date.now() });
+export const doneDocs = async () => new Set((await db.meta.where('key').startsWith('doc-').primaryKeys()) as string[]);
+
 export const BONUS_STARS = 5;
 
 /** Close a review session. Stars are added exactly once, however many times it is replayed. */

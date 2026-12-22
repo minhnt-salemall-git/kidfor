@@ -1334,6 +1334,343 @@
         "gừng",
         "bánh chưng"
       ]
+    },
+    "van-ieec": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 62: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. Vở chỉ có \"xanh biếc\" (tr. 71), \"công việc\" (tr. 72): không vẽ được rõ nghĩa nên chưa dùng. \"chiếc lá\" dùng lại hình lá.",
+      "tu": [
+        "rạp xiếc",
+        "chiếc lá"
+      ]
+    },
+    "van-ieen": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"biển\" (Vở luyện viết tr. 71), \"kiến lửa\" (Vở luyện viết tr. 72)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 62: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. \"lửa\" mang vần ưa (Bài 28).",
+      "tu": [
+        "biển",
+        "kiến lửa",
+        "cô tiên"
+      ]
+    },
+    "van-ieep": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"sò điệp\" (Vở luyện viết tr. 71)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 62: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. \"rau diếp\": trẻ miền Nam quen gọi \"xà lách\".",
+      "tu": [
+        "sò điệp",
+        "rau diếp",
+        "tấm thiệp"
+      ]
+    },
+    "van-ieeng": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"sầu riêng\" (Vở luyện viết tr. 73), \"củ riềng\" (Vở luyện viết tr. 74)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 63: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. \"củ riềng\" gần giống \"gừng\" (bài khác). \"cái chiêng\": trẻ có quen không?",
+      "tu": [
+        "sầu riêng",
+        "củ riềng",
+        "cái chiêng"
+      ]
+    },
+    "van-ieem": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"cá kiếm\" (Vở luyện viết tr. 73), \"cái liềm\" (Vở luyện viết tr. 74)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 63: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. \"cái liềm\" là vật sắc nhọn nhưng có trong vở.",
+      "tu": [
+        "cá kiếm",
+        "cái liềm"
+      ]
+    },
+    "van-yeen": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"yến\" (Vở luyện viết tr. 73)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 63: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. \"yên ngựa\": vần ưa (Bài 28).",
+      "tu": [
+        "yến",
+        "yên ngựa"
+      ]
+    },
+    "van-ieet": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"nhiệt kế\" (Vở luyện viết tr. 75)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 64: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. Vở còn \"thiết thực\" (tr. 76): không vẽ được.",
+      "tu": [
+        "nhiệt kế",
+        "viết",
+        "tạm biệt"
+      ]
+    },
+    "van-ieeu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"con diều\" (Vở luyện viết tr. 76)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 64: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. Miền Nam \"con diều\" = \"cánh diều\"; câu ôn tập tr. 77 dùng \"Cánh diều\".",
+      "tu": [
+        "con diều",
+        "cái chiếu"
+      ]
+    },
+    "van-yeeu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"yêu chiều\" (Vở luyện viết tr. 75)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 64: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem. Hai từ chỉ tình cảm, tính chất: hình mẹ ôm bé và mèo con — trẻ có nhận ra không? \"chiều\" mang vần iêu cùng bài.",
+      "tu": [
+        "yêu chiều",
+        "đáng yêu"
+      ]
+    },
+    "van-uooi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"con suối\" (Vở luyện viết tr. 78), \"buổi sáng\" (Vở luyện viết tr. 79)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 66: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "con suối",
+        "buổi sáng",
+        "chuối"
+      ]
+    },
+    "van-uoom": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"quả muỗm\" (Vở luyện viết tr. 78), \"cánh buồm\" (Vở luyện viết tr. 79)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 66: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "cánh buồm",
+        "quả muỗm"
+      ]
+    },
+    "van-uooc": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"ngọn đuốc\" (Vở luyện viết tr. 80), \"viên thuốc\" (Vở luyện viết tr. 81)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 67: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "ngọn đuốc",
+        "viên thuốc",
+        "cái cuốc"
+      ]
+    },
+    "van-uoot": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"tuốt lúa\" (Vở luyện viết tr. 81) | \"chuột\" rút gọn từ \"con chuột\" (Vở luyện viết tr. 80)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 67: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "chuột",
+        "tuốt lúa"
+      ]
+    },
+    "van-uoon": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"cuộn chỉ\" (Vở luyện viết tr. 82)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 68: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "cuộn chỉ",
+        "chuồn chuồn"
+      ]
+    },
+    "van-uoong": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"buồng chuối\" (Vở luyện viết tr. 82), \"quả chuông\" (Vở luyện viết tr. 83)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 68: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "quả chuông",
+        "buồng chuối",
+        "rau muống"
+      ]
+    },
+    "van-uwowi": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"tươi cười\" (Vở luyện viết tr. 84), \"quả bưởi\" (Vở luyện viết tr. 85)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 69: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "quả bưởi",
+        "tươi cười",
+        "lưỡi"
+      ]
+    },
+    "van-uwowu": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"ốc bươu\" (Vở luyện viết tr. 84), \"chim khướu\" (Vở luyện viết tr. 85)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 69: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "ốc bươu",
+        "chim khướu",
+        "con hươu"
+      ]
+    },
+    "van-uwowc": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | \"thước\" rút gọn từ \"thước kẻ\" (Vở luyện viết tr. 89)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 71: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "thước",
+        "cái lược"
+      ]
+    },
+    "van-uwowt": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"lướt ván\" (Vở luyện viết tr. 89)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 71: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "lướt ván",
+        "cầu trượt"
+      ]
+    },
+    "van-uwowm": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 72: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "bướm",
+        "hạt cườm"
+      ]
+    },
+    "van-uwowp": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"giàn mướp\" (Vở luyện viết tr. 91)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 72: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "giàn mướp",
+        "ướp cá"
+      ]
+    },
+    "van-uwown": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"khu vườn\" (Vở luyện viết tr. 93)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 73: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "khu vườn",
+        "con lươn",
+        "con vượn"
+      ]
+    },
+    "van-uwowng": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"con đường\" (Vở luyện viết tr. 93)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 73: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "con đường",
+        "gương",
+        "giường"
+      ]
+    },
+    "van-oa": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | \"hoa\" rút gọn từ \"đoá hoa\" (Vở luyện viết tr. 94)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 74: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "hoa",
+        "cái loa",
+        "chìa khoá"
+      ]
+    },
+    "van-oe": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"chích choè\" (Vở luyện viết tr. 94)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 74: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "chích choè",
+        "xoè tay"
+      ]
+    },
+    "van-oan": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 76: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "đoàn tàu",
+        "máy khoan"
+      ]
+    },
+    "van-oawn": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"tóc xoăn\" (Vở luyện viết tr. 97)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 76: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "tóc xoăn",
+        "dây xoắn"
+      ]
+    },
+    "van-oat": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 76: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "hoạt hình",
+        "đoạt cúp"
+      ]
+    },
+    "van-oawt": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"nhọn hoắt\" (Vở luyện viết tr. 97)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 76: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "nhọn hoắt",
+        "chỗ ngoặt"
+      ]
+    },
+    "van-oai": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"khoai\" (Vở luyện viết tr. 99)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 77: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "khoai",
+        "xoài",
+        "điện thoại"
+      ]
+    },
+    "van-uee": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"vạn tuế\" (Vở luyện viết tr. 99)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 77: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "vạn tuế",
+        "hoa huệ"
+      ]
+    },
+    "van-uy": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"tàu thuỷ\" (Vở luyện viết tr. 99)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 77: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "tàu thuỷ",
+        "huy hiệu"
+      ]
+    },
+    "van-uaan": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"tuần tra\" (Vở luyện viết tr. 101)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 78: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "tuần tra",
+        "mùa xuân"
+      ]
+    },
+    "van-uaat": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | Từ trong vở: \"võ thuật\" (Vở luyện viết tr. 101)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 78: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "võ thuật",
+        "ảo thuật"
+      ]
+    },
+    "van-uyeen": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS | \"thuyền\" rút gọn từ \"con thuyền\" (Vở luyện viết tr. 103)",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 79: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "thuyền",
+        "bóng chuyền"
+      ]
+    },
+    "van-uyeet": {
+      "nguon": "Claude soạn nháp theo yêu cầu của Minh, 2026-12-22 — chưa đối chiếu SHS",
+      "daXacMinh": false,
+      "TODO(chuan)": "Đối chiếu SHS bài 79: ưu tiên từ có trong bài; từ mang vần bé chưa học cần giáo viên xem.",
+      "tu": [
+        "trăng khuyết",
+        "tuyết rơi"
+      ]
     }
   }
 }
