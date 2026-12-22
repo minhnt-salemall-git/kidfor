@@ -46,6 +46,18 @@ describe('danh sách vần (van.json)', () => {
       expect(m!.nguon.trim()).not.toBe('');
     }
   });
+
+  it('hồi quy: vần âm cuối c/t/p Minh trả lại khi TTS đọc chữ không dấu → ghi âm tạo bằng chữ mang dấu sắc Minh chọn', () => {
+    // Minh trả lại bản gửi chữ không dấu ("không đúng" 2026-12-05; "phải là ác" 2026-12-22); tạo lại 2026-12-08 / 2026-12-22.
+    const meta = import.meta.glob('/public/audio/letters/meta.json', { import: 'default', eager: true })['/public/audio/letters/meta.json'] as
+      { id: string; nguon: string }[];
+    const SENT: [string, string][] = [['at', 'át'], ['ăt', 'ắt'], ['ât', 'ất'], ['ăp', 'ắp'],
+      ['ac', 'ác'], ['iêt', 'iết'], ['ưc', 'ức'], ['et', 'ét'], ['iêp', 'iếp']];
+    for (const [v, s] of SENT) {
+      const m = meta.find((x) => x.id === `van-${telex(v)}`);
+      expect(m?.nguon.normalize('NFC'), v).toContain(`văn bản gửi TTS: "${s}"`);
+    }
+  });
 });
 
 describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 46–56 (ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up), nhóm 4 bài 57–61 (anh ênh inh ach êch ich ang ăng âng ong ông ung ưng)', () => {
@@ -474,15 +486,22 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
     }
   });
 
-  it('mindmap.json: danh sách từ vần ghi nguồn; Minh duyệt cho hiện trên web (2026-12-05, trừ bài 46–61 còn nháp), vẫn ghi chưa đối chiếu SHS', () => {
+  it('mindmap.json: danh sách từ vần ghi nguồn; Minh duyệt cho hiện trên web (2026-12-05; bài 46–61 ngày 2026-12-14), vẫn ghi chưa đối chiếu SHS', () => {
     const MAP = (mindmap as unknown as { van: Record<string, { nguon: string; daXacMinh: boolean; tu: string[] }> }).van;
     expect(Object.keys(MAP)).toEqual(VAN_LESSONS.map((l) => l.id));
-    const CHO_DUYET = ['van-ac', 'van-awc', 'van-aac', 'van-oc', 'van-ooc', 'van-uc', 'van-uwc', 'van-at', 'van-awt', 'van-aat', 'van-ot', 'van-oot', 'van-owt', 'van-et', 'van-eet', 'van-it', 'van-ut', 'van-uwt', 'van-ap', 'van-awp', 'van-aap', 'van-op', 'van-oop', 'van-owp', 'van-ep', 'van-eep', 'van-ip', 'van-up', 'van-anh', 'van-eenh', 'van-inh', 'van-ach', 'van-eech', 'van-ich', 'van-ang', 'van-awng', 'van-aang', 'van-ong', 'van-oong', 'van-ung', 'van-uwng']; // Bài 46–61: nháp 2026-12-07/09, chỉ hiện bản dev
+    // Đối chiếu Vở luyện viết 2026-12-14: từ chữ chấm mờ của vở có trong bảng, nguồn ghi trang.
+    expect(MAP['van-ung'].tu).toContain('bông súng');
+    expect(MAP['van-ung'].nguon).toMatch(/"bông súng" \(Vở luyện viết tr\. 69\)/);
+    for (const [id, tu, trang] of [['van-aat', 'bật lửa', 55], ['van-oc', 'hạt thóc', 57], ['van-ap', 'ngọn tháp', 62]] as const) {
+      expect(MAP[id].tu, id).toContain(tu);
+      expect(MAP[id].nguon, id).toContain(`"${tu}" (Vở luyện viết tr. ${trang}`);
+    }
+    const CHO_DUYET = ['van-eech']; // "ếch" / "con ếch" cùng hình: chờ Minh đổi một từ (2026-12-14)
     for (const [id, e] of Object.entries(MAP)) {
-      expect(e.nguon).toMatch(/chưa đối chiếu SHS/);
+      expect(e.nguon, id).toMatch(/chưa đối chiếu SHS/);
       if (CHO_DUYET.includes(id)) { expect(e.daXacMinh, id).toBe(false); continue; }
-      expect(e.daXacMinh).toBe(true);
-      expect(e.nguon).toMatch(/Minh duyệt cho hiện trên web/);
+      expect(e.daXacMinh, id).toBe(true);
+      expect(e.nguon, id).toMatch(/Minh duyệt cho hiện trên web/);
     }
   });
 });

@@ -846,10 +846,10 @@
     "cachDoc": "au",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
   },
   {
     "id": "van-aau",
@@ -894,22 +894,22 @@
     "cachDoc": "ưu",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
   },
   {
     "id": "van-ac",
     "file": "letters/van-ac.mp3",
     "chu": "ac",
     "cachDoc": "ac",
-    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22, văn bản gửi TTS: \"ác\" (Minh chọn để giọng đọc đúng vần ac, như at → \"át\") — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra đọc đúng vần ac (đọc là \"ác\", không đánh vần) trước khi duyệt. Tạo lại 2026-12-22 bằng chữ \"ác\" theo yêu cầu của Minh (bản 2026-12-05 gửi chữ \"ac\" bị Minh trả lại: đọc sai). Bản cũ cất ở audio-src/tts/universal-cu/letters/. | Ghi thêm sau duyệt (Claude, 2026-12-22): Lời Minh khi trả bản 2026-12-05: “không đúng” (Minh, 2026-12-05) và “phải là ác” (minh, 2026-12-22, gõ trên trang #duyet); chữ \"đọc sai\" ở trên là Claude tóm tắt. Bản gốc: audio-src/tts/universal/letters/. Bản giọng Lan cũ (gửi chữ không dấu) chuyển sang audio-src/tts/lan-cu/letters/ để trang #duyet không gợi ý lại."
   },
   {
     "id": "van-awc",
@@ -918,10 +918,10 @@
     "cachDoc": "ăc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
   },
   {
     "id": "van-aac",
@@ -930,10 +930,10 @@
     "cachDoc": "âc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. ấc | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
   },
   {
     "id": "van-oc",
@@ -976,12 +976,12 @@
     "file": "letters/van-uwc.mp3",
     "chu": "ưc",
     "cachDoc": "ưc",
-    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22, văn bản gửi TTS: \"ức\" (Minh chọn để giọng đọc đúng vần ưc, như at → \"át\") — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra đọc đúng vần ưc (đọc là \"ức\", không đánh vần) trước khi duyệt. Tạo lại 2026-12-22 bằng chữ \"ức\" theo yêu cầu của Minh (bản 2026-12-05 gửi chữ \"ưc\" bị Minh trả lại: đọc sai). Bản cũ cất ở audio-src/tts/universal-cu/letters/. | Ghi thêm sau duyệt (Claude, 2026-12-22): Lời Minh khi trả bản 2026-12-05: “không đúng” (Minh, 2026-12-05, hai lần); chữ \"đọc sai\" ở trên là Claude tóm tắt. Bản gốc: audio-src/tts/universal/letters/."
   },
   {
     "id": "van-at",
@@ -990,10 +990,10 @@
     "cachDoc": "at",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08, văn bản gửi TTS: \"át\" (Minh chọn để giọng đọc đúng vần at) — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần at (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"át\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần at (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"át\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/."
   },
   {
     "id": "van-awt",
@@ -1002,10 +1002,10 @@
     "cachDoc": "ăt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08, văn bản gửi TTS: \"ắt\" (Minh chọn để giọng đọc đúng vần ăt) — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần ăt (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ắt\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần ăt (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ắt\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/."
   },
   {
     "id": "van-aat",
@@ -1014,10 +1014,10 @@
     "cachDoc": "ât",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08, văn bản gửi TTS: \"ất\" (Minh chọn để giọng đọc đúng vần ât) — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần ât (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ất\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/. Bản cũ từng được duyệt (Minh, 2026-12-05) nhưng ghi chú 'không đúng' — bản mới cần duyệt lại."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần ât (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ất\" theo yêu cầu của Minh; bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/. Bản cũ từng được duyệt (Minh, 2026-12-05) nhưng ghi chú 'không đúng' — bản mới cần duyệt lại."
   },
   {
     "id": "van-ot",
@@ -1038,10 +1038,10 @@
     "cachDoc": "ôt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/."
   },
   {
     "id": "van-owt",
@@ -1060,12 +1060,12 @@
     "file": "letters/van-et.mp3",
     "chu": "et",
     "cachDoc": "et",
-    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22, văn bản gửi TTS: \"ét\" (Minh chọn để giọng đọc đúng vần et, như at → \"át\") — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra đọc đúng vần et (đọc là \"ét\", không đánh vần) trước khi duyệt. Tạo lại 2026-12-22 bằng chữ \"ét\" theo yêu cầu của Minh (bản 2026-12-05 gửi chữ \"et\" bị Minh trả lại: đọc sai). Bản cũ cất ở audio-src/tts/universal-cu/letters/. | Ghi thêm sau duyệt (Claude, 2026-12-22): Lời Minh khi trả bản 2026-12-05: “không đúng” (Minh, 2026-12-05); chữ \"đọc sai\" ở trên là Claude tóm tắt. Bản gốc: audio-src/tts/universal/letters/."
   },
   {
     "id": "van-eet",
@@ -1110,10 +1110,10 @@
     "cachDoc": "ưt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
   },
   {
     "id": "van-ap",
@@ -1134,10 +1134,10 @@
     "cachDoc": "ăp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08, văn bản gửi TTS: \"ắp\" (như ăt → \"ắt\", để giọng đọc đúng vần ăp) — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần ăp (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ắp\" (theo cách Minh chọn cho ăt, ât); bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/. Bản cũ từng được duyệt (Minh, 2026-12-05) nhưng ghi chú 'không đúng' — bản mới cần duyệt lại."
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần ăp (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Tạo lại 2026-12-08 bằng chữ \"ắp\" (theo cách Minh chọn cho ăt, ât); bản cũ (2026-12-05) cất ở audio-src/tts/universal-cu/letters/. Bản cũ từng được duyệt (Minh, 2026-12-05) nhưng ghi chú 'không đúng' — bản mới cần duyệt lại."
   },
   {
     "id": "van-aap",
@@ -1398,10 +1398,10 @@
     "cachDoc": "ia",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
   },
   {
     "id": "van-ua",
@@ -1456,12 +1456,12 @@
     "file": "letters/van-ieep.mp3",
     "chu": "iêp",
     "cachDoc": "iêp",
-    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22, văn bản gửi TTS: \"iếp\" (Minh chọn để giọng đọc đúng vần iêp, như at → \"át\") — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra đọc đúng vần iêp (đọc là \"iếp\", không đánh vần) trước khi duyệt. Tạo lại 2026-12-22 bằng chữ \"iếp\" theo yêu cầu của Minh (bản 2026-12-05 gửi chữ \"iêp\" bị Minh trả lại: đọc sai). Bản cũ cất ở audio-src/tts/universal-cu/letters/. | Ghi thêm sau duyệt (Claude, 2026-12-22): Lời Minh khi trả bản 2026-12-05: “không đúng” (Minh, 2026-12-05); chữ \"đọc sai\" ở trên là Claude tóm tắt. Bản gốc: audio-src/tts/universal/letters/. Bản giọng Lan cũ (gửi chữ không dấu) chuyển sang audio-src/tts/lan-cu/letters/ để trang #duyet không gợi ý lại."
   },
   {
     "id": "van-ieeng",
@@ -1504,12 +1504,12 @@
     "file": "letters/van-ieet.mp3",
     "chu": "iêt",
     "cachDoc": "iêt",
-    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-05 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-22, văn bản gửi TTS: \"iết\" (Minh chọn để giọng đọc đúng vần iêt, như at → \"át\") — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "TODO(chuan): người lớn nghe kiểm tra đọc đúng vần (không đánh vần, không đọc thành tên chữ) trước khi duyệt. Bản so sánh giọng Lan: audio-src/tts/lan/. | Không đạt (Minh, 2026-12-05): không đúng"
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra đọc đúng vần iêt (đọc là \"iết\", không đánh vần) trước khi duyệt. Tạo lại 2026-12-22 bằng chữ \"iết\" theo yêu cầu của Minh (bản 2026-12-05 gửi chữ \"iêt\" bị Minh trả lại: đọc sai). Bản cũ cất ở audio-src/tts/universal-cu/letters/. | Ghi thêm sau duyệt (Claude, 2026-12-22): Lời Minh khi trả bản 2026-12-05: “không đúng” (Minh, 2026-12-05); chữ \"đọc sai\" ở trên là Claude tóm tắt. Bản gốc: audio-src/tts/universal/letters/. Bản giọng Lan cũ (gửi chữ không dấu) chuyển sang audio-src/tts/lan-cu/letters/ để trang #duyet không gợi ý lại."
   },
   {
     "id": "van-ieeu",
