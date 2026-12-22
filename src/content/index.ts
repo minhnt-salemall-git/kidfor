@@ -145,7 +145,10 @@ export const LESSONS: Letter[] = [...LETTERS.flatMap((l) => {
 // chính vần (ghi âm letters/van-<telex>.mp3), rồi trò nối hình. Chỉ vần đã có nét (scripts/vlv/van.py) mới thành bài:
 // đợt 1 là nhóm vần kết thúc bằng n, m (Bài 31–37). Nét vần theo trang vần của Vở luyện viết 1 nhưng chữ mẫu vần
 // không đánh số nét → cả bài còn nháp (DRAFT) cho tới khi Minh / giáo viên duyệt cách ngắt nét.
-// TODO(chuan): SHS đọc vần là chính vần ("an") — có đánh vần ("a – nờ – an") không? Ghi âm vần chưa duyệt.
+// TODO(chuan): SHS đọc vần là chính vần ("an") — có đánh vần ("a – nờ – an") không? Ghi âm vần Minh đã nghe duyệt
+// (xong 2026-12-22), chưa đối chiếu SHS.
+// TODO(chuan): vần có âm cuối c/t/p (at ăt ât ăp ac iêt ưc et iêp) đang tạo ghi âm bằng chữ mang dấu sắc ("át", "ác"…)
+// theo quyết định của Minh (2026-12-08, 2026-12-22). SHS / giáo viên đọc vần "ac" có giống hệt tiếng "ác" không?
 export type VanBai = { bai: number; van: string[] };
 export const VAN_NHOM = (van.nhom as { am: string; ten: string; tuan: string; bai: VanBai[] }[]).map((n) => ({
   ...n, bai: n.bai.map((b) => ({ bai: b.bai, van: b.van.map(nfc) })),

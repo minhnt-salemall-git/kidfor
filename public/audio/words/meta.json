@@ -2706,10 +2706,10 @@
     "cachDoc": "cóc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
     "id": "goocs-caay",
@@ -2718,10 +2718,10 @@
     "cachDoc": "gốc cây",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
     "id": "mays-xucs",
@@ -2730,10 +2730,10 @@
     "cachDoc": "máy xúc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
     "id": "cucs-aos",
@@ -2742,10 +2742,10 @@
     "cachDoc": "cúc áo",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
-    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
     "id": "lucj-lacj",
@@ -2754,9 +2754,9 @@
     "cachDoc": "lục lạc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2766,9 +2766,9 @@
     "cachDoc": "mực",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2778,9 +2778,9 @@
     "cachDoc": "lực sĩ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2790,9 +2790,9 @@
     "cachDoc": "bức thư",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2802,9 +2802,9 @@
     "cachDoc": "bác sĩ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh"  ,
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2814,9 +2814,9 @@
     "cachDoc": "lạc đà",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2826,9 +2826,9 @@
     "cachDoc": "củ lạc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2838,9 +2838,9 @@
     "cachDoc": "mắc áo",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2850,9 +2850,9 @@
     "cachDoc": "tắc kè",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2862,9 +2862,9 @@
     "cachDoc": "quả gấc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2874,9 +2874,9 @@
     "cachDoc": "bậc thang",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2886,9 +2886,9 @@
     "cachDoc": "móc câu",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-07 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal (không tạo bản Lan). Bản gốc: audio-src/tts/universal/words/."
   },
   {
@@ -2898,9 +2898,9 @@
     "cachDoc": "bát",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2910,9 +2910,9 @@
     "cachDoc": "hạt dẻ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2922,9 +2922,9 @@
     "cachDoc": "mặt trời",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2934,9 +2934,9 @@
     "cachDoc": "lật đật",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2946,9 +2946,9 @@
     "cachDoc": "mật ong",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2958,9 +2958,9 @@
     "cachDoc": "chim hót",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2970,9 +2970,9 @@
     "cachDoc": "quả nhót",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2982,9 +2982,9 @@
     "cachDoc": "cà rốt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -2994,9 +2994,9 @@
     "cachDoc": "lá lốt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -3006,9 +3006,9 @@
     "cachDoc": "cột cờ",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -3018,9 +3018,9 @@
     "cachDoc": "thớt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Tạo lại 2026-12-08: lần tạo đầu bị mất hết chữ có dấu khi gửi qua shell (vd. \"mặt trời\" thành \"mt tri\"), nay gửi UTF-8 đúng và đã đối chiếu."
   },
   {
@@ -3030,9 +3030,9 @@
     "cachDoc": "bánh tét",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3042,9 +3042,9 @@
     "cachDoc": "bồ kết",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3054,9 +3054,9 @@
     "cachDoc": "dệt vải",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3066,9 +3066,9 @@
     "cachDoc": "quả mít",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3078,9 +3078,9 @@
     "cachDoc": "bít tất",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3090,9 +3090,9 @@
     "cachDoc": "bút chì",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3102,9 +3102,9 @@
     "cachDoc": "nút áo",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3114,9 +3114,9 @@
     "cachDoc": "mứt dừa",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3126,9 +3126,9 @@
     "cachDoc": "trứng nứt",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3138,9 +3138,9 @@
     "cachDoc": "xe đạp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3150,9 +3150,9 @@
     "cachDoc": "múa sạp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3162,9 +3162,9 @@
     "cachDoc": "cặp da",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3174,9 +3174,9 @@
     "cachDoc": "nắp chai",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3186,9 +3186,9 @@
     "cachDoc": "cá mập",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3198,9 +3198,9 @@
     "cachDoc": "ấp trứng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh"  ,
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3210,9 +3210,9 @@
     "cachDoc": "con cọp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3222,9 +3222,9 @@
     "cachDoc": "cái bóp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3234,9 +3234,9 @@
     "cachDoc": "lốp xe",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3246,9 +3246,9 @@
     "cachDoc": "tia chớp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3258,9 +3258,9 @@
     "cachDoc": "lớp học",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3270,9 +3270,9 @@
     "cachDoc": "kẹp tóc",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3282,9 +3282,9 @@
     "cachDoc": "bếp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3294,9 +3294,9 @@
     "cachDoc": "đầu bếp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3306,9 +3306,9 @@
     "cachDoc": "bìm bịp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3318,9 +3318,9 @@
     "cachDoc": "cái nhíp",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3330,9 +3330,9 @@
     "cachDoc": "búp sen",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-08 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3342,9 +3342,9 @@
     "cachDoc": "chanh",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8; từ không có dấu nên trùng bản bỏ dấu là đúng."
   },
   {
@@ -3354,9 +3354,9 @@
     "cachDoc": "bập bênh",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3366,9 +3366,9 @@
     "cachDoc": "kênh",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3378,9 +3378,9 @@
     "cachDoc": "cái bình",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3390,9 +3390,9 @@
     "cachDoc": "gạch",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3402,9 +3402,9 @@
     "cachDoc": "con ếch",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3414,9 +3414,9 @@
     "cachDoc": "lịch",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3426,9 +3426,9 @@
     "cachDoc": "cá vàng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3438,9 +3438,9 @@
     "cachDoc": "măng tre",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3450,9 +3450,9 @@
     "cachDoc": "nhà tầng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3462,9 +3462,9 @@
     "cachDoc": "vầng trăng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3474,9 +3474,9 @@
     "cachDoc": "chong chóng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3486,9 +3486,9 @@
     "cachDoc": "trung thu",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8; từ không có dấu (chữ gửi giống bản bỏ dấu)."
   },
   {
@@ -3498,9 +3498,57 @@
     "cachDoc": "cái thúng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "baatj-luwar",
+    "file": "words/baatj-luwar.mp3",
+    "chu": "bật lửa",
+    "cachDoc": "bật lửa",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-14 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "hatj-thocs",
+    "file": "words/hatj-thocs.mp3",
+    "chu": "hạt thóc",
+    "cachDoc": "hạt thóc",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-14 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "ngonj-thaps",
+    "file": "words/ngonj-thaps.mp3",
+    "chu": "ngọn tháp",
+    "cachDoc": "ngọn tháp",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-14 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
+    "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "boong-sungs",
+    "file": "words/boong-sungs.mp3",
+    "chu": "bông súng",
+    "cachDoc": "bông súng",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-14 — cắt khoảng lặng, loudnorm −16 LUFS",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+     "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   },
   {
@@ -3510,9 +3558,9 @@
     "cachDoc": "bánh chưng",
     "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-09 — cắt khoảng lặng, loudnorm −16 LUFS",
     "nguoiDoc": "TTS speecher.org (Universal)",
-    "nguoiDuyet": null,
-    "ngayDuyet": null,
-    "trangThai": "chua-duyet",
+ "nguoiDuyet": "minh",
+    "ngayDuyet": "2026-12-22",
+    "trangThai": "da-duyet",
     "ghiChu": "Người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/words/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
   }
 ]
