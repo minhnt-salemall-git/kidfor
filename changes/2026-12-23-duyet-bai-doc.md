@@ -17,5 +17,13 @@ push." Minh trả lời: "tôi đã duyệt".
 ## Còn lại
 - 37 bảng từ của trò nối hình (`mindmap.json`) chưa duyệt, bản build chưa hiện.
 - Bài 31 "Đàn gà" có trùng đoạn đọc của SHS không; bé học dấu hai chấm, ngoặc kép từ bài nào.
-- 68 mục khác trong `words/meta.json` ghi `da-duyet` nhưng ghi chú vẫn là "Người lớn nghe kiểm tra… trước khi duyệt" (reviewer báo), chờ
-  Minh xác nhận.
+- 68 mục khác trong `words/meta.json` ghi `da-duyet` nhưng ghi chú vẫn là "Người lớn nghe kiểm tra… trước khi duyệt" (reviewer báo), xem
+  mục dưới.
+
+## Mở trang duyệt (Minh: "mở trang duyệt để tôi duyệt")
+- `public/audio/words/meta.json`: 68 mục nói trên chuyển về `chua-duyet` (bỏ người duyệt, ngày duyệt) để hiện ở `#duyet` cho Minh nghe.
+  File mp3 không đổi.
+- Trang xem tạm 37 bảng từ chưa duyệt (ngoài repo). Trang này không ghi gì vào dự án; Minh gửi kết quả thì mới sửa `mindmap.json`.
+- Kết quả: Minh nghe duyệt đủ 68 mục trên `#duyet` ngày 2026-12-23; cả 371 ghi âm từ đã duyệt, ghi chú khớp. `vitest` 1306/1306, tsc và
+  build không lỗi, `vi-chuan-reviewer` ĐẠT, `/code-review low` không có lỗi.
+- 37 bảng từ: chưa nhận được đoạn kết quả của trang xem, giữ `daXacMinh: false`.
