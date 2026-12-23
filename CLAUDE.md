@@ -16,7 +16,9 @@ Vietnamese language standards: **`docs/chuan-tieng-viet.md`** — this document 
 
    If a reliable source is missing, add a `TODO(chuan):` comment with a specific question and report it. Audio files may be generated with TTS (owner's decision, 2026-12-03), but only as pre-generated mp3 files in `public/audio/` with metadata, listened to and approved by a person before release. No live TTS (`speechSynthesis`) at runtime.
 
-3. **Children's data must never leave the device.** No analytics, no requests to external origins, and no camera or microphone permissions.
+3. **Children's data must never leave the device.** No analytics and no requests to external origins.
+
+   Camera and microphone may be used only for session recordings that a parent starts behind the parent gate (owner's decision, 2026-12-23). Recordings stay on the device and are deleted automatically. A parent may save a copy to the device's own storage.
 
 ## Working Methodology
 

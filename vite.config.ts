@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { duyetAudio } from './tools/duyet-plugin.mjs';
 
+// blob: chỉ để xem lại video ghi trong máy (screens/Recordings.tsx).
 // CSP only in the production build: the dev server needs inline scripts for HMR.
-const csp = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:";
+const csp = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:";
 
 export default defineConfig({
   plugins: [

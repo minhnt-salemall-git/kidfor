@@ -1,6 +1,7 @@
 # 2026-12-23 — Kế hoạch: ghi hình người đọc, thao tác và màn hình
 
-Trạng thái: **bản kế hoạch, chờ Minh duyệt. Chưa sửa code.**
+Trạng thái: **Minh đồng ý sửa nguyên tắc 3, làm video bé trước. Phần video bé đã xong (mục cuối), chờ thử trên máy thật.
+Phần dựng lại màn hình và vết chạm (`rrweb`) cũng đã xong, xem trong app.**
 
 ## Yêu cầu
 Minh: "Tôi cần 1 bản kế hoạch để có thể ghi hình người đọc và thao tác cũng như màn hình đang xem."
@@ -114,11 +115,11 @@ type Chunk = { recId: string; kind: 'video' | 'event'; seq: number; at: number; 
 | Người khác cầm máy mở được bản ghi | Nằm sau cổng phụ huynh, nhưng phép nhân chỉ chặn trẻ nhỏ, không phải mật khẩu; tự xoá sau 7 ngày |
 
 ## Câu hỏi cho Minh
-1. Đồng ý sửa nguyên tắc 3 theo câu đề xuất không?
+1. ~~Sửa nguyên tắc 3?~~ Đồng ý (2026-12-23).
 2. Bé dùng máy gì: iPad, máy tính bảng Android hay máy tính?
-3. File lưu ra chỉ cần video bé, hay cần cả màn hình và vết chạm? Đề xuất: video bé trước.
+3. ~~File lưu ra gồm gì?~~ Video bé trước.
 
-## Đã làm trong lượt này
+## Lượt lập kế hoạch
 - Thêm file này; không sửa code, không chạy test.
 - `docs/spec.md` mà `CLAUDE.md` nhắc tới không có trong repo; kế hoạch dựa trên code hiện tại.
 
@@ -127,3 +128,82 @@ type Chunk = { recId: string; kind: 'video' | 'event'; seq: number; at: number; 
 - Tiếng nhỏ khi bật micro trên iOS: https://bugs.webkit.org/show_bug.cgi?id=218012, https://developer.apple.com/forums/thread/730550
 - Webm thiếu độ dài: https://blog.addpipe.com/duration-in-webm-videos-produced-by-chrome/
 - rrweb: https://github.com/rrweb-io/rrweb/blob/main/guide.md
+
+## Phần video bé (Minh: "đồng ý sửa nguyên tắc 3, làm video bé trước")
+
+### Đã làm
+- `CLAUDE.md`: sửa nguyên tắc 3 theo câu đề xuất. `Doc.tsx`: sửa chú thích về micro.
+- `src/rec/rec.ts`, `rec.test.ts`, `recDb.ts`, `recorder.ts`, `src/screens/Recordings.tsx` (mới): ghi, lưu theo đoạn 5 giây, xem lại, lưu
+  vào máy, xoá, tự xoá.
+- `Parent.tsx`: nút "Ghi hình buổi này", "Bản ghi". `App.tsx`: 🎥 lúc ghi, dừng ghi ở màn ngủ. `audio.ts`: `mixWith` trộn tiếng app với
+  micro. `main.tsx`: không tự tải lại trang khi đang ghi. `vite.config.ts`: `media-src 'self' blob:`. `styles.css`.
+
+### Khác kế hoạch
+- `Rec` bỏ `videoStartedAt`, `endedAt`: độ dài và dung lượng lưu cùng từng đoạn, nên bản bị ngắt vẫn đúng số liệu, không cần bước chốt.
+- Nút "Lưu vào máy" nằm ở màn xem lại, không ở danh sách: iPad chỉ cho mở bảng chia sẻ ngay lúc bấm, nên video phải nạp sẵn.
+- Đang mở Cài đặt thì đồng hồ phiên tạm dừng (trước đây vẫn chạy), để phụ huynh xem lại không bị màn ngủ cắt ngang. Bấm "Lưu và quay lại"
+  thì đếm lại từ đầu như cũ.
+- Bước "thử trên máy thật" chuyển ra sau khi có bản chạy được. Chưa thêm `rrweb`.
+
+### Kiểm tra
+- `vitest`, `tsc --noEmit`, `vite build`: 1314/1314 đạt (8 test mới), không lỗi.
+- Bản build trong Chrome ẩn, camera giả, micro im lặng (script tạm, ngoài repo), chạy với mp4 và với webm: ghi, xem lại, tiếng app có trong
+  video, lưu file, xoá sạch, bấm đúp, ẩn app, tải lại trang giữa chừng, hết giờ, từ chối quyền, không có request ra ngoài. 14/14 mục đạt ở cả hai định dạng.
+- `/code-review low`: không có lỗi quan trọng.
+- Không gọi `vi-chuan-reviewer`: màn của bé chỉ thêm biểu tượng 🎥, chữ mới đều nằm sau cổng phụ huynh.
+
+### Chưa kiểm tra
+- iPad, Android thật: âm lượng khi bật micro, bảng chia sẻ "Lưu vào Tệp", dung lượng thật của buổi 15 phút.
+
+## Khung camera kiểu Zoom (Minh: "không thấy màn ghi hình video, không có nút tạm dừng hay tắt, cần dựng video giống trong zoom")
+
+### Đã làm
+- `src/screens/RecPanel.tsx` (mới), thay biểu tượng 🎥: khung camera nổi có hình trực tiếp (lật gương), đồng hồ, nút tạm dừng / ghi tiếp, nút
+  dừng. Kéo được, không ra ngoài màn hình. Bấm dừng thì hỏi lại, để bé khỏi tắt nhầm. Dừng xong báo "Đã lưu bản ghi".
+- `recorder.ts`, `rec.ts`: tạm dừng và ghi tiếp; đoạn tạm dừng không vào video, không tính vào độ dài và giới hạn 30 phút.
+- Kế hoạch ban đầu để bé không thấy hình mình; nay đổi theo yêu cầu của Minh.
+- File video vẫn chỉ có bé và tiếng; màn hình bài học chưa vào video (phần `rrweb`, chưa làm).
+
+### Kiểm tra
+- `vitest` 1317/1317 (11 test cho phần ghi hình), `tsc`, `vite build` không lỗi. Chrome ẩn, camera giả, mp4 và webm: 26/26 mục đạt mỗi bên.
+- Đo 167 bài tô ở 7 cỡ màn: khung 20vw che nét của tối đa 8 vần (tablet dọc), nên thu còn 15vw: không che nét nào.
+- `vi-chuan-reviewer`: ĐẠT, 5 góp ý không chặn, đã sửa cả 5. `/code-review low`: 3 lỗi, đã sửa cả: hẹn giờ 30 phút chạy cả khi tạm dừng;
+  bản cũ bị xoá trước khi biết có ghi được không; "Ghi tiếp" trong hộp hỏi không ghi tiếp khi đang tạm dừng.
+- Chưa thử trên iPad, Android thật.
+
+## Xem lại kiểu Zoom (Minh: "muốn xem lại cũng giống Zoom, tức là màn hình bài học ở giữa và mặt bé ở góc")
+
+### Đã làm
+- `src/screens/Replay.tsx` (mới): màn hình bài học ở giữa, video bé ở góc dưới bên phải, vệt chạm màu cam; nút phát / tạm dừng, thanh tua. Video
+  là đồng hồ chính; lệch quá 300 ms thì chỉnh màn hình theo.
+- `recorder.ts`: ghi màn hình bằng `rrweb`, bỏ qua khung camera. Mốc giờ đổi sang giờ video, nên đoạn tạm dừng không để lại khoảng trống; ghi
+  tiếp thì chụp lại cả màn hình. `rrweb` không nạp được hoặc bị lỗi thì vẫn ghi video bé.
+- `recDb.ts`: bảng `screens` (phiên bản 2), nén gzip, lưu và xoá cùng video. Bản ghi cũ không có màn hình vẫn xem được như trước.
+- Thêm gói `rrweb` 2.4.1 (MIT); cập nhật `package.json`, `package-lock.json`, `pnpm-lock.yaml`. Gói nằm ở file riêng, 83 KB nén, nạp khi cần.
+- File "Lưu vào máy" vẫn chỉ có video bé và tiếng; màn xem lại ghi rõ điều này.
+
+### Kiểm tra
+- `vitest` 1319/1319 (13 test cho phần ghi hình), `tsc`, `vite build` không lỗi. `npm audit --omit=dev`: 0 lỗ hổng.
+- Chrome ẩn, camera giả: ghi hình 26/26 mục (mp4 và webm); xem lại 13/13 mục: lệch khoảng 50 ms, tua, tạm dừng, đổi màn lúc tạm dừng ghi,
+  ba cỡ màn, không có request ra ngoài. Màn hình thêm khoảng 0,12 MB/phút khi tô liên tục.
+- `/code-review low`: 1 cảnh báo (đoạn cuối không chạm thì màn hình có thể bị dựng lại liên tục). Chạy thử không tái hiện được; vẫn thêm điều kiện chặn.
+- Không gọi lại `vi-chuan-reviewer`: chữ mới đều nằm sau cổng phụ huynh.
+- Chưa thử trên iPad, Android thật.
+
+## Bỏ di chuyển chuột, chọn có ghi màn hình hay không (Minh: "bỏ lưu thông tin di chuyển chuột, và cho tôi cài đặt để có lựa chọn …")
+
+### Đã làm
+- `recorder.ts`: không lưu đường di chuột, di tay nữa (`sampling.mousemove: false`). Vẫn lưu chỗ chạm. Nét bé tô vẫn thấy khi xem lại, vì
+  nó là một phần của màn hình bài học.
+- `Replay.tsx`, `styles.css`: bỏ vệt màu cam và con trỏ, chỉ nháy ở chỗ chạm; áp dụng cả cho bản ghi cũ.
+- `Parent.tsx`, `db.ts`: Cài đặt có mục "Khi ghi hình": "Ghi bé và màn hình bài học" (mặc định) hoặc "Chỉ ghi bé, không ghi màn hình"; nhớ
+  cho lần sau (khoá `recScreen`). Chỉ ghi bé thì không nạp `rrweb` và không lưu gì về màn hình.
+- `main.tsx`: có bản app mới đúng lúc vừa dừng ghi thì chờ lưu xong đoạn cuối rồi mới tải lại trang.
+
+### Kiểm tra
+- `vitest` 1319/1319, `tsc`, `vite build` không lỗi. Không thêm test đơn vị: phần sửa là cấu hình và giao diện, đã thử trong trình duyệt.
+- Chrome ẩn, camera giả: lựa chọn mới 13/13; ghi hình 26/26 (mp4 và webm); xem lại 13/13; đoạn cuối không chạm 1/1.
+- `/code-review low`: 1 lỗi (tải lại trang khi đoạn cuối chưa lưu xong), đã sửa trong `main.tsx`; chưa thử riêng tình huống này.
+- Không gọi `vi-chuan-reviewer`: chữ mới đều nằm sau cổng phụ huynh.
+- Bản ghi cũ vẫn còn dữ liệu di chuột bên trong cho tới khi bị xoá (tối đa 7 ngày).
+- Chưa thử trên iPad, Android thật.

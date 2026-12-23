@@ -1,4 +1,4 @@
-// Bài đọc ôn vần: đọc vần → đọc từ → đọc đoạn văn ngắn. Chạm vào đâu nghe chỗ đó. Không chấm giọng đọc (app không dùng micro).
+// Bài đọc ôn vần: đọc vần → đọc từ → đọc đoạn văn ngắn. Chạm vào đâu nghe chỗ đó. Không chấm giọng đọc (micro chỉ dùng khi phụ huynh bật ghi hình).
 import { useEffect, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { docById, mindmapBoards, S } from '../content';

@@ -50,6 +50,15 @@ export async function play(file: string) {
   if (buf) source(buf).start();
 }
 
+/** Trộn micro với tiếng app thành một luồng để ghi hình. Luồng này không phát ra loa. */
+export function mixWith(mic: MediaStream) {
+  unlockAudio();
+  const out = ctx!.createMediaStreamDestination(), src = ctx!.createMediaStreamSource(mic);
+  src.connect(out);
+  gain.connect(out);
+  return { stream: out.stream, stop: () => { src.disconnect(); gain.disconnect(out); } };
+}
+
 function source(buf: AudioBuffer) {
   const src = ctx!.createBufferSource();
   src.buffer = buf;
