@@ -1,10 +1,11 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { Go } from '../App';
 import { BOARD_STROKES, byId, mindmapBoards, S, SAMPLES } from '../content';
-import { BASELINE, BOARD, boardWidth, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
+import { BASELINE, boardWidth, LI, LI_MAX, LI_MIN, offsetX } from '../content/board';
 import { createTracker, demoAt, starsFor, type Pt } from '../tracing';
 import { getValue, saveLetter, setValue } from '../db';
 import { play } from '../audio';
+import { Cat, Icon } from '../art';
 
 /** Màu mực bé chọn để tô (chỉ là màu nét, không đổi hình chữ). Lưu số thứ tự trong cài đặt `inkColor`. */
 export const INKS = [
@@ -15,6 +16,9 @@ export const INKS = [
   { color: '#f08c00', label: 'Cam' },
   { color: '#d6409f', label: 'Hồng' },
 ];
+
+// Phần bảng nhìn thấy: khung ô li (y 40–360) cộng nửa bề rộng nét và chấm đặt bút, cho chữ to nhất có thể.
+const VIEW_TOP = 20, VIEW_HEIGHT = 360;
 
 const d = (pts: Pt[]) => (pts.length ? 'M' + pts.map((p) => p.join(' ')).join('L') : '');
 
@@ -42,7 +46,6 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   const [miss, setMiss] = useState(0);
   const svg = useRef<SVGSVGElement>(null);
   const [ink, setInk] = useState(0);
-  const [palette, setPalette] = useState(false);
   // Tô mẫu: bút chạy theo đúng thứ tự nét trong dữ liệu chữ. demoStart = thời điểm bắt đầu (null = không chạy).
   const [demoStart, setDemoStart] = useState<number | null>(null);
   const [now, setNow] = useState(0);
@@ -63,7 +66,7 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
     return () => cancelAnimationFrame(raf);
   }, [demoStart, samples]);
 
-  const pickInk = (k: number) => { setInk(k); setPalette(false); setValue('inkColor', k); };
+  const pickInk = (k: number) => { setInk(k); setValue('inkColor', k); };
 
   // Screen coordinates → the board's box (400 cao, rộng ≥ 400).
   const toBox = (e: { clientX: number; clientY: number }): Pt => {
@@ -72,7 +75,6 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   };
 
   const onDown = (e: React.PointerEvent) => {
-    setPalette(false);
     setDemoStart(null); // bé chạm vào bảng thì dừng tô mẫu và tô luôn
     e.currentTarget.setPointerCapture(e.pointerId);
     if (!tracker.down(toBox(e))) {
@@ -108,30 +110,24 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
   return (
     <div className="screen trace">
       <header>
-        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại">⬅</button>
-        <button onClick={hear} aria-label="Nghe">🔊</button>
-        <button onClick={() => setTracker(createTracker(samples))} aria-label="Tô lại">↺</button>
-        <button onClick={showDemo} aria-label="Xem cách tô">👀</button>
-        <span className="ink-picker">
-          <button onClick={() => setPalette((v) => !v)} aria-label="Chọn màu" aria-expanded={palette}>
-            <span className="ink-dot" style={{ background: INKS[ink].color }} />
-          </button>
-          {palette && (
-            <span className="ink-list">
-              {INKS.map((c, k) => (
-                <button key={c.color} onClick={() => pickInk(k)} aria-label={c.label} className={k === ink ? 'on' : ''}>
-                  <span className="ink-dot" style={{ background: c.color }} />
-                </button>
-              ))}
-            </span>
-          )}
-        </span>
+        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại"><Icon name="back" /></button>
+        <button className="sun" onClick={hear} aria-label="Nghe"><Icon name="sound" /></button>
+        <button className="coral" onClick={() => setTracker(createTracker(samples))} aria-label="Tô lại"><Icon name="redo" /></button>
+        <button className="leaf" onClick={showDemo} aria-label="Xem cách tô"><Icon name="eye" /></button>
+      </header>
+      <aside>
         {/* Chữ in hoa chỉ để bé nhận mặt chữ; bé tô chữ viết thường (chuẩn mục 2). Bài dấu: tiếng + tên dấu. Chữ số: số + tên số. Vần: vần + số bài. */}
         {letter.kind === 'tone' || letter.kind === 'digit' || letter.kind === 'van'
           ? <span className="letter-pair" aria-hidden="true">{letter.char} <small>{letter.upper}</small></span>
-          : <span className="letter-pair" aria-hidden="true">{letter.upper} {letter.char}</span>}
-      </header>
-      <svg ref={svg} className={demo ? 'board demo' : 'board'} style={{ '--ink': INKS[ink].color } as React.CSSProperties} viewBox={`0 0 ${width} ${BOARD}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          : <span className={letter.char.length > 1 ? 'letter-pair many' : 'letter-pair'} aria-hidden="true"><span>{letter.upper}</span> <span>{letter.char}</span></span>}
+        <div className="ink-list" role="group" aria-label="Chọn màu">
+          {INKS.map((c, k) => (
+            <button key={c.color} onClick={() => pickInk(k)} aria-label={c.label} aria-pressed={k === ink} className={k === ink ? 'on' : ''} style={{ background: c.color }} />
+          ))}
+        </div>
+      </aside>
+      <div className="easel">
+      <svg ref={svg} className={demo ? 'board demo' : 'board'} style={{ '--ink': INKS[ink].color } as React.CSSProperties} viewBox={`0 ${VIEW_TOP} ${width} ${VIEW_HEIGHT}`} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
             <path d="M0 0L10 5L0 10z" style={{ fill: "var(--ink, #4a90d9)" }} />
@@ -166,6 +162,8 @@ export default function Trace({ letterId, go }: { letterId: string; go: Go }) {
           </>
         )}
       </svg>
+      </div>
+      <Cat />
     </div>
   );
 }

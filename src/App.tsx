@@ -3,6 +3,8 @@ import { db, getValue } from './db';
 import { inLessonOrder, pendingReview } from './review';
 import { byId, lessonIndex, mindmapBoards, S, type Word } from './content';
 import { setVolume, unlockAudio } from './audio';
+import { stopRec } from './rec/recorder';
+import { tidyRecs } from './rec/recDb';
 import Picker from './screens/Picker';
 import Trace from './screens/Trace';
 import Reward from './screens/Reward';
@@ -10,6 +12,9 @@ import Parent from './screens/Parent';
 import Review from './screens/Review';
 import Mindmap from './screens/Mindmap';
 import Doc from './screens/Doc';
+import RecPanel from './screens/RecPanel';
+import { Scene } from './art';
+import { ParentButton } from './ui';
 
 export type Go = (s: Screen) => void;
 export type Screen =
@@ -37,22 +42,26 @@ export async function home(go: Go, otherwise: Screen = { name: 'picker' }) {
 
 export default function App() {
   const [screen, go] = useState<Screen | null>(null);
-  const [session, setSession] = useState(0); // bumped by the parent to restart the session timer
+  const [session, setSession] = useState(1); // bumped by the parent to restart the session timer; 0 = paused (settings open)
 
   // Mở app luôn vào trang danh sách chữ (Minh yêu cầu 2026-12-04). Ôn tập chỉ mời khi bé về trang chủ sau một bài.
-  useEffect(() => { go({ name: 'picker' }); getValue('volume').then(setVolume); }, []);
+  useEffect(() => { go({ name: 'picker' }); getValue('volume').then(setVolume); tidyRecs().catch(() => {}); }, []);
 
   // Session limit: when time is up the character "goes to sleep".
   useEffect(() => {
+    if (!session) return;
     let t = 0;
     getValue('sessionMinutes').then((m) => { t = window.setTimeout(() => go({ name: 'sleep' }), m * 60_000); });
     return () => clearTimeout(t);
   }, [session]);
+  useEffect(() => { if (screen?.name === 'sleep') stopRec(); }, [screen]);
 
   if (!screen) return null;
   const s = screen;
   return (
     <div className="app" onPointerDown={unlockAudio}>
+      <Scene name={s.name === 'sleep' ? 'night' : s.name === 'reward' ? 'party' : 'day'} />
+      <RecPanel />
       {s.name === 'picker' && <Picker go={go} />}
       {s.name === 'trace' && <Trace key={s.letterId} letterId={s.letterId} go={go} />}
       {s.name === 'mindmap' && (
@@ -63,13 +72,12 @@ export default function App() {
       )}
       {s.name === 'reward' && <Reward letterId={s.letterId} stars={s.stars} go={go} />}
       {s.name === 'doc' && <Doc key={s.docId} docId={s.docId} go={go} />}
-      {s.name === 'parent' && <Parent go={go} onSaved={() => setSession((n) => n + 1)} />}
+      {s.name === 'parent' && <Parent go={go} onOpen={() => setSession(0)} onSaved={() => setSession((n) => n + 1)} />}
       {s.name === 'review' && <Review words={s.words} lastCompletedAt={s.lastCompletedAt} go={go} />}
       {s.name === 'sleep' && (
-        <div className="screen center">
-          <div className="huge">😴</div>
+        <div className="screen center asleep">
           <h1>{S.sleep}</h1>
-          <button className="corner" onClick={() => go({ name: 'parent' })} aria-label="Phụ huynh">🔒</button>
+          <ParentButton className="corner" onClick={() => go({ name: 'parent' })} />
         </div>
       )}
     </div>
