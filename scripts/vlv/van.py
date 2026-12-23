@@ -1,7 +1,11 @@
 """Nét vần từ Vở luyện viết 1 (KNTT, tập 1) — nhóm 1: vần kết thúc bằng n, m (Bài 31–37); nhóm 2: i, y, o, u (Bài 38–44);
 nhóm 3: Bài 46 ac ăc âc (tr. 53), Bài 47 oc ôc uc ưc (tr. 54), Bài 48 at ăt ât (tr. 55), Bài 49 ot ôt ơt (tr. 56), Bài 51 et êt it (tr. 58), Bài 52 ut ưt (tr. 59),
 Bài 53 ap ăp âp (tr. 60), Bài 54 op ôp ơp (tr. 61), Bài 56 ep êp ip up (tr. 63);
-nhóm 4: Bài 57 anh ênh inh (tr. 65), Bài 58 ach êch ich (tr. 66), Bài 59 ang ăng âng (tr. 67), Bài 61 ong ông ung ưng (tr. 69).
+nhóm 4: Bài 57 anh ênh inh (tr. 65), Bài 58 ach êch ich (tr. 66), Bài 59 ang ăng âng (tr. 67), Bài 61 ong ông ung ưng (tr. 69);
+nhóm 5: Bài 62 iêc iên iêp (tr. 71), Bài 63 iêng iêm yên (tr. 73), Bài 64 iêt iêu yêu (tr. 75), Bài 66 uôi uôm (tr. 78),
+Bài 67 uôc uôt (tr. 80), Bài 68 uôn uông (tr. 82), Bài 69 ươi ươu (tr. 84), Bài 71 ươc ươt (tr. 89), Bài 72 ươm ươp (tr. 90),
+Bài 73 ươn ương (tr. 92); nhóm 6: Bài 74 oa oe (tr. 94), Bài 76 oan oăn oat oăt (tr. 96), Bài 77 oai uê uy (tr. 98),
+Bài 78 uân uât (tr. 100), Bài 79 uyên uyêt (tr. 102). Từ Bài 66 số bài theo tiêu đề trang của vở (Minh quyết 2026-12-22).
 
 Vần trong vở viết LIỀN bằng chữ chấm mờ (như chữ ghép). Chữ mẫu vần KHÔNG đánh số nét, nhưng chữ chấm mờ đầu hàng có
 CHẤM TO (chấm tròn đặc ~1,4 pt) ở điểm đặt bút đầu vần, ở chỗ bắt đầu chữ sau (điểm nối) và ở điểm dừng bút cuối vần.
@@ -54,6 +58,20 @@ Cách dựng (Claude đề xuất 2026-12-05, chờ Minh / giáo viên xác nh�
     vòng o); ung, ưng như un, ưn (n đặt bút ở chỗ móc cuối u dừng, 1 li). Móc hai đầu n dừng ở ĐẦU CHUỖI CHẤM của vở, sát
     cong g: ong, ông (7,43; 0,84) — như chữ mẫu ng tr. 25 (dừng 0,82 li); ung, ưng (10,01; 1,01), (6,51; 1,01) — chạm cong g ở 1 li như ang. g như
     Bài 59. ong 5 nét, ông 7, ung 7, ưng 8.
+  - Bài 62–64 (tr. 71, 73, 75, Claude đề xuất 2026-12-22, chờ xác nhận): iê, yê viết liền. Chấm to tr. 71 ở đầu hất i,
+    ở ĐẦU VÒNG KHUYẾT e (5,02; 0,33), ở điểm nối sang chữ sau (7; 1), ở điểm dừng. Nên móc ngược i đi tới chấm to đầu e;
+    ê đặt bút ở đó (thân e như e lẻ, không có đoạn hất riêng). iêc: đuôi e dừng ở chấm nối trên thân c (1 li) như uc.
+    yên (tr. 73): khuyết dưới y đi lên, qua chấm to (5,48; −0,05) là chỗ cắt nét sổ, tới chấm to đầu e (6,02; 0,33).
+    iên, iêng, yên như en; iêp như ep; iêt như et; iêu, yêu như êu. Hàng iêng, iêm (tr. 73) và cả tr. 75 không in chấm to:
+    ngắt nét ở đúng các chỗ đó. Dấu phụ viết sau cả vần, trái → phải: chấm i rồi mũ ê (như ôi: mũ ô rồi chấm i).
+  - Bài 66–69 (tr. 78–84, Claude đề xuất 2026-12-22, chờ xác nhận): có chữ chấm mờ, không in chấm to. uô, ươ = u + ô/ơ,
+    móc cuối u dừng ở chỗ chạm thân o (6,5; 1) như uc. Chữ đứng sau ô, ơ đặt bút ở điểm khép vòng o: i như ôi, m n như
+    ôm ôn, c như ôc, t như ôt, u như i (hất liền có vòng nhỏ). Râu ư, râu ơ viết sau cả vần, trái → phải.
+  - Bài 71 trở đi (tr. 89–102, Claude đề xuất 2026-12-22, chờ xác nhận): vở KHÔNG in chữ chấm mờ, chỉ có CHỮ MẪU (đường
+    vector đi giữa nét) và hàng chấm đặt bút. Nét lấy từ đường tâm chữ mẫu (mau.py), thưa lại 0,18 li. Ngắt nét như trên.
+    oa: o, nét nối từ điểm khép o tới thân a (như oc), rồi a. oe: o, rồi nét nối đi LIỀN vào vòng khuyết e (chữ mẫu không
+    có chỗ gãy ở đó). uê: móc cuối u đi tới đầu vòng khuyết e như iê. uy: móc cuối u dừng ở 1 li, y đặt bút ở đó.
+    uyên, uyêt: khuyết dưới y đi tới đầu vòng khuyết e như yên. uân, uât: móc cuối u dừng ở chỗ chạm thân a.
 Mỗi nét khai báo bằng các ĐIỂM MỐC (toạ độ li trên chữ chấm mờ, lấy từ dump); giữa hai mốc đi theo chuỗi chấm thật
 (đường ngắn nhất trên đồ thị chấm, đi cùng cụm được ưu tiên). Toạ độ ra là chấm thật, không thêm điểm tự vẽ — trừ chấm i. Mốc ('~', x, y): bước thẳng từ mốc trước sang chấm kề
 (không tìm đường), như `~k.i` của build.py — dùng ở ơt, nơi đường ngắn nhất từ điểm khép o lại men theo vòng o.
@@ -71,6 +89,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dots import LI  # noqa: E402
 from inst import load  # noqa: E402
+import mau  # noqa: E402
 
 SRC = 'Vở luyện viết 1 (KNTT) tập 1'
 NHAP = ('thứ tự nét vần: chữ mẫu vần không đánh số nét — ngắt nét tại chấm đặt bút của chữ chấm mờ, '
@@ -93,6 +112,28 @@ def e_(E):  # đặt bút ở đầu nét (E, 0,32), lên vòng khuyết rồi c
 
 def i_(I, J=None):  # J: các mốc nét hất khi đặt bút ở điểm khép vòng o (oi); mặc định hất từ (I − 0,5; 1)
     return [('b', (J or [(I - 0.5, 1.0)]) + [(I, 2.0)]), ('b', [(I, 2.0), (I, 0.41), (I + 1.0, 1.0)])]
+
+
+def ie_(I):  # iê (tr. 71, 73, 75): I là x nét sổ i. Móc i đi tới chấm to đầu vòng khuyết e; ê đặt bút ở đó, thân như e lẻ
+    return [('b', [(I - 0.49, 1.01), (I - 0.01, 1.99)]), ('b', [(I - 0.01, 1.99), (I, 0.59), (I + 1.02, 0.33)])] + e_noi(I + 1.02)
+
+
+def ie_c(I):  # iê trước c: đuôi e đi tiếp tới chấm to điểm nối trên thân c (1 li), như uc
+    n = ie_(I)
+    return n[:-1] + [('b', n[-1][1] + [('*', I + 3.0, 1.01)])]
+
+
+def e_noi(E):  # e nối sau i, y: đặt bút ở chấm to (E; 0,33), lên vòng khuyết rồi cong xuống, dừng ở đuôi như e_
+    return [('b', [(E, 0.33), (E + 1.19, 1.74), (E - 0.02, 0.93), (E + 0.84, 0.05), (E + 1.9, 0.83)])]
+
+
+def ye_(Y):  # yê (tr. 73, 75): khuyết dưới y đi lên tới chấm to đầu vòng khuyết e
+    y = y_(Y)
+    return [('b', [(Y - 0.51, 0.99), (Y, 2.0)]), y[1], ('b', y[2][1][:-1] + [(Y + 2.02, 0.33)])] + e_noi(Y + 2.02)
+
+
+def mu_e(E):  # mũ ê, E: x chấm to đầu vòng khuyết e
+    return mu((E + 0.41, 2.35), (E + 0.81, 2.65), (E + 1.2, 2.35))
 
 
 def y_(Y):  # hất + móc ngược (lên tới đỉnh nét khuyết) + khuyết dưới (tr. 34)
@@ -185,6 +226,65 @@ def rau(tip, foot):  # râu ơ: từ trên xuống, dừng chạm chữ gốc (t
 
 CHAM = [('m', 'DOT')]
 
+
+# --- uô, ươ và các vần chỉ có chữ mẫu (Bài 66 trở đi) ---
+def uo_(U):  # u + o: O = U + 2,5
+    return u_(U) + o_(U + 2.5)
+
+
+def uo_2(U):  # như uo_, nhưng hàng đầu tr. 78, 80 và tr. 84: ở mép trái o bước thẳng xuống, không rẽ sang chấm đuôi u sát bên
+    O = U + 2.5
+    return u_(U) + [('b', [(O + 1.25, 1.72), (O + 0.75, 1.97), (O, 1.0), ('~', O + 0.01, 0.81), (O + 0.75, 0.03),
+                           (O + 1.5, 1.0), (O + 1.25, 1.72)])]
+
+
+def n1(O):  # nét đầu của n, m sau ô (tr. 78, 82): từ điểm khép qua vòng nhỏ của chuỗi chấm rồi lên, sổ xuống
+    return [('b', [(O + 1.25, 1.72), (O + 1.21, 1.55), (O + 2.13, 1.97), (O + 2.49, 1.41), (O + 2.49, 0.02)])]
+
+
+def khep(O):  # đặt bút ở điểm khép vòng o, vòng nhỏ xuống dưới rồi sang phải (như ôi, ôt)
+    return [(O + 1.25, 1.72), (O + 1.18, 1.57), (O + 1.27, 1.42)]
+
+
+def mu_o(O):  # mũ ô (tr. 80–82: 6,88–7,66; tr. 78, 80 hàng đầu: 6,93–7,72)
+    return mu((O + 0.38, 2.36), (O + 0.77, 2.65), (O + 1.16, 2.36))
+
+
+def mu_o2(O):
+    return mu((O + 0.43, 2.34), (O + 0.82, 2.64), (O + 1.22, 2.34))
+
+
+def rau_o(O):  # râu ơ của chữ chấm mờ tr. 84
+    return [('m', [(O + 1.18, 2.15), (O + 1.52, 1.96), (O + 1.25, 1.72)])]
+
+
+def rau_uo(U):  # râu ư rồi râu ơ của CHỮ MẪU (tr. 89–92); râu ư đặt bút ở đỉnh nét móc như chữ ư lẻ
+    return [('m', [(U + 1.5, 2.02), ('~', U + 1.47, 2.22), (U + 1.84, 2.14), (U + 1.5, 1.75)]),
+            ('m', [(U + 3.64, 2.18), (U + 4.01, 2.11), (U + 3.68, 1.72)])]
+
+
+def a_m(L, end):  # a của chữ mẫu: móc dừng ở điểm nối sang chữ sau
+    return o_(L) + [('b', [(L + 1.5, 2.02), (L + 1.5, 0.41), end])]
+
+
+def noi_oa(L):  # nét nối o → a (tr. 94–98): điểm khép o, vòng nhỏ, tới thân a
+    return [('b', [(L + 1.24, 1.72), (L + 1.13, 1.56), (L + 2.16, 1.6)])]
+
+
+def e_m(E):  # thân e của chữ mẫu, E: đầu vòng khuyết (cao 0,32 li); dừng 0,53 li khi e đứng cuối vần
+    return [('b', [(E, 0.32), (E + 1.18, 1.75), (E + 0.0, 0.93), (E + 0.62, 0.07), (E + 1.49, 0.53)])]
+
+
+def uy_(U, end):  # u + y (Y = U + 3); end: chỗ dừng khuyết dưới của y
+    Y = U + 3.0
+    return u_(U)[:2] + [('b', [(U + 1.5, 2.02), (U + 1.5, 0.41), (U + 2.53, 1.0)]), ('b', [(U + 2.53, 0.98), (Y, 2.0)]),
+                        ('b', [(Y, 2.02), (Y, 0.44), (Y + 1.48, 1.24), (Y + 1.48, 2.02)]),
+                        ('b', [(Y + 1.48, 2.02), (Y + 1.48, -1.0), (Y + 0.7, -2.95), end])]
+
+
+def ye_m(end):  # ê sau uy (tr. 102): từ chấm cắt nét khuyết (9,01; 0,33); end: đuôi e = điểm nối sang n, t
+    return [('b', [(9.01, 0.33), (10.22, 1.69), (9.0, 1.03), (9.62, 0.06), end])]
+
 # Vần không có chữ chấm mờ riêng: ghi rõ nguồn dựng vào `nhap` của mọi nét.
 NHAP_RIENG = {
     **{v: ('tr. 67 không có chấm to (chấm đặt bút, điểm nối): ngắt nét như chữ mẫu ng (tr. 25) — móc n dừng ở chỗ chạm '
@@ -196,6 +296,13 @@ NHAP_RIENG = {
     **{v: ('tr. 66 không có chấm to (chấm đặt bút, điểm nối): ngắt nét theo ac (Bài 46) và chữ mẫu ch (tr. 20) — a, i, e '
            'dừng ở chỗ chạm thân c; c và khuyết h một nét')
        for v in ('van-ach', 'van-eech', 'van-ich')},
+    **{v: ('tr. 73, 75: hàng này không có chấm to (chấm đặt bút, điểm nối): ngắt nét như iêc, iên, iêp tr. 71 và yên tr. 73')
+       for v in ('van-ieeng', 'van-ieem', 'van-ieet', 'van-ieeu', 'van-yeeu')},
+    **{v: ('tr. 78–84 không có chấm to (chấm đặt bút, điểm nối): ngắt nét như uc và ôi, ôm, ôc, ôt, ôn, ông, ơi')
+       for v in ('van-uooi', 'van-uoom', 'van-uooc', 'van-uoot', 'van-uoon', 'van-uoong', 'van-uwowi', 'van-uwowu')},
+    **{v: ('tr. 89–102 không in chữ chấm mờ: nét lấy từ đường tâm CHỮ MẪU của vở, ngắt nét như các vần có chữ chấm mờ')
+       for v in ('van-uwowc', 'van-uwowt', 'van-uwowm', 'van-uwowp', 'van-uwown', 'van-uwowng', 'van-oa', 'van-oe', 'van-oan',
+                 'van-oawn', 'van-oat', 'van-oawt', 'van-oai', 'van-uee', 'van-uy', 'van-uaan', 'van-uaat', 'van-uyeen', 'van-uyeet')},
     'van-ooc': 'hàng ôc tr. 54 chỉ có chữ mẫu, không có chữ chấm mờ: lấy phần ôc trong chữ chấm mờ "cốc" cùng trang',
     'van-uwc': 'hàng ưc tr. 54 chỉ có chữ mẫu, không có chữ chấm mờ: lấy phần ưc trong chữ chấm mờ "mực" cùng trang',
     'van-owt': ('đầu nét hất t: chuỗi chấm của vở bắt đầu ở (1,86; 1,56) trên vòng o; app bước thẳng từ điểm khép o '
@@ -206,9 +313,10 @@ NHAP_RIENG = {
 # ở đầu nét nhưng đã duyệt / đã phát hành — giữ nguyên, chờ Minh quyết (việc "bỏ chấm trùng").
 BO_TRUNG_DAU = {'van-op', 'van-oop', 'van-owp', 'van-ep', 'van-eep', 'van-ip', 'van-up',
                 'van-anh', 'van-eenh', 'van-inh', 'van-ach', 'van-eech', 'van-ich', 'van-ang', 'van-awng', 'van-aang',
-                'van-ong', 'van-oong', 'van-ung', 'van-uwng'}
+                'van-ong', 'van-oong', 'van-ung', 'van-uwng',
+                'van-ieec', 'van-ieen', 'van-ieep', 'van-ieeng', 'van-ieem', 'van-yeen', 'van-ieet', 'van-ieeu', 'van-yeeu'}
 
-# id: (chữ, bài, trang, số chữ trên trang (montage), nét)
+# id: (chữ, bài, trang, số chữ trên trang (montage) — hoặc ('mau', k): chữ mẫu thứ k ở hàng đầu trang (mau.py), nét)
 SPEC = {
     'van-an': ('an', 31, 37, 0, a_(2.5) + n_((5.0, 1.0), 6.0)),
     'van-awn': ('ăn', 31, 37, 4, a_(0) + n_((2.5, 1.0), 3.5) + trang((0.42, 2.66), (1.2, 2.66))),
@@ -307,6 +415,63 @@ SPEC = {
                  + mu((0.38, 2.35), (0.77, 2.65), (1.16, 2.36))),
     'van-ung': ('ung', 61, 69, 8, u_(4.0) + n_((6.5, 1.0), 7.5, (10.01, 1.01)) + g_(11.51)),
     'van-uwng': ('ưng', 61, 69, 12, u_(0.5) + n_((3.0, 1.0), 4.0, (6.51, 1.01)) + g_(8.01) + rau_u(0.5)),
+    # nhóm 5 — Bài 62 (tr. 71)
+    'van-ieec': ('iêc', 62, 71, 0, ie_c(4.0) + c_(7.0) + CHAM + mu_e(5.02)),
+    'van-ieen': ('iên', 62, 71, 4, ie_(4.0) + n_((7.0, 1.04), 8.0) + CHAM + mu_e(5.02)),
+    'van-ieep': ('iêp', 62, 71, 8, ie_(4.0) + [('b', [(7.0, 1.0), (7.496, 2.007)])] + p_(7.499, None, 2.007)[1:] + CHAM + mu_e(5.02)),
+    # Bài 63 (tr. 73)
+    'van-ieeng': ('iêng', 63, 73, 0, ie_(4.0) + n_((7.0, 1.04), 8.0, (10.51, 1.024)) + g_(12.01) + CHAM + mu_e(5.02)),
+    'van-ieem': ('iêm', 63, 73, 4, ie_(4.0)
+                 # nét sổ đầu của m: đi thẳng qua chấm (8,01; 1,01), không rẽ sang chấm (8,07; 1,04) của nét nối
+                 + [('b', [(7.0, 1.0), (7.65, 1.99), (8.01, 1.23), ('~', 8.01, 1.01), ('~', 8.01, 0.83), (8.01, 0.04)])]
+                 + m_((7.0, 1.0), 8.01)[1:] + CHAM + mu_e(5.02)),
+    'van-yeen': ('yên', 63, 73, 8, ye_(4.0) + n_((8.0, 1.04), 9.0) + mu_e(6.02)),
+    # Bài 64 (tr. 75)
+    'van-ieet': ('iêt', 64, 75, 0, ie_(4.0) + t_(7.5) + CHAM + mu_e(5.02)),
+    'van-ieeu': ('iêu', 64, 75, 4, ie_(4.0) + u_(7.5) + CHAM + mu_e(5.02)),
+    'van-yeeu': ('yêu', 64, 75, 8, ye_(4.0) + u_(8.5) + mu_e(6.02)),
+    # Bài 66 (tr. 78)
+    'van-uooi': ('uôi', 66, 78, 0, uo_2(4.0) + i_(9.0, khep(6.5)) + mu_o2(6.5) + CHAM),
+    'van-uoom': ('uôm', 66, 78, 4, uo_(4.0) + n1(6.5) + m_((7.75, 1.72), 8.99)[1:] + mu_o(6.5)),
+    # Bài 67 (tr. 80)
+    'van-uooc': ('uôc', 67, 80, 0, uo_2(4.0) + noi_oc(6.5, 8.5) + c_(8.5) + mu_o2(6.5)),
+    'van-uoot': ('uôt', 67, 80, 4, uo_(4.0) + t_(9.01, [(7.75, 1.72), (7.86, 1.56), (7.76, 1.42)]) + mu_o(6.5)),
+    # Bài 68 (tr. 82)
+    'van-uoon': ('uôn', 68, 82, 0, uo_(4.0) + n1(6.5) + n_((7.75, 1.72), 8.99, (11.5, 1.03))[1:] + mu_o(6.5)),
+    'van-uoong': ('uông', 68, 82, 4, uo_(4.0) + n1(6.5) + n_((7.75, 1.72), 8.99, (11.5, 1.02))[1:] + g_(13.01) + mu_o(6.5)),
+    # Bài 69 (tr. 84)
+    'van-uwowi': ('ươi', 69, 84, 0, uo_2(4.0) + i_(9.0, khep(6.5)) + rau_u(4.0) + rau_o(6.5) + CHAM),
+    'van-uwowu': ('ươu', 69, 84, 4, uo_2(4.0) + [('b', khep(6.5) + [(9.003, 2.009)])] + u_(9.0)[1:] + rau_u(4.0) + rau_o(6.5)),
+    # Bài 71 (tr. 89) — từ đây vở chỉ có chữ mẫu
+    'van-uwowc': ('ươc', 71, 89, ('mau', 0), uo_(4.0) + [('b', [(7.72, 1.71), (7.63, 1.55), (8.73, 1.69)])] + c_(8.5) + rau_uo(4.0)),
+    'van-uwowt': ('ươt', 71, 89, ('mau', 1), uo_(4.0) + t_(9.0, [(7.73, 1.71), (7.62, 1.5)]) + rau_uo(4.0)),
+    # Bài 72 (tr. 90)
+    'van-uwowm': ('ươm', 72, 90, ('mau', 0), uo_(4.0) + m_((7.72, 1.7), 9.0) + rau_uo(4.0)),
+    'van-uwowp': ('ươp', 72, 90, ('mau', 1), uo_(4.0) + p_(9.0, [(7.73, 1.71), (7.62, 1.5)], 2.03) + rau_uo(4.0)),
+    # Bài 73 (tr. 92)
+    'van-uwown': ('ươn', 73, 92, ('mau', 0), uo_(4.0) + n_((7.72, 1.7), 9.0) + rau_uo(4.0)),
+    'van-uwowng': ('ương', 73, 92, ('mau', 1), uo_(4.0) + n_((7.72, 1.7), 9.0, (11.49, 1.0)) + g_(13.0) + rau_uo(4.0)),
+    # nhóm 6 — Bài 74 (tr. 94)
+    'van-oa': ('oa', 74, 94, ('mau', 0), o_(2.5) + noi_oa(2.5) + a_m(4.5, (7.0, 1.02))),
+    'van-oe': ('oe', 74, 94, ('mau', 1), o_(2.5) + [('b', [(3.73, 1.71), (3.72, 1.32), (4.47, 0.8)] + e_m(4.5)[0][1][1:])]),
+    # Bài 76 (tr. 96)
+    'van-oan': ('oan', 76, 96, ('mau', 0), o_(2.5) + noi_oa(2.5) + a_m(4.5, (7.03, 1.02)) + n_((7.03, 1.02), 8.0)),
+    'van-oawn': ('oăn', 76, 96, ('mau', 1), o_(0) + noi_oa(0) + a_m(2.0, (4.53, 1.02)) + n_((4.53, 1.02), 5.5) + trang((2.39, 2.71), (3.21, 2.71))),
+    'van-oat': ('oat', 76, 96, ('mau', 2), o_(2.5) + noi_oa(2.5) + a_m(4.5, (7.06, 1.02)) + t_(7.5, [(7.06, 1.01)])),
+    'van-oawt': ('oăt', 76, 96, ('mau', 3), o_(0) + noi_oa(0) + a_m(2.0, (4.56, 1.02)) + t_(5.0, [(4.56, 1.01)]) + trang((2.39, 2.71), (3.21, 2.71))),
+    # Bài 77 (tr. 98)
+    'van-oai': ('oai', 77, 98, ('mau', 0), o_(2.5) + noi_oa(2.5) + a_m(4.5, (7.04, 1.01)) + i_(7.5, [(7.04, 1.0)]) + CHAM),
+    'van-uee': ('uê', 77, 98, ('mau', 1), u_(4.0)[:2] + [('b', [(5.5, 2.02), (5.5, 0.53), (6.51, 0.31)])] + e_m(6.5)
+                + mu((6.88, 2.33), (7.36, 2.63), (7.76, 2.33))),
+    'van-uy': ('uy', 77, 98, ('mau', 2), uy_(4.0, (9.0, 1.02))),
+    # Bài 78 (tr. 100)
+    'van-uaan': ('uân', 78, 100, ('mau', 0), u_(4.0) + a_m(6.5, (9.04, 1.03)) + n_((9.03, 1.02), 10.0) + mu((6.92, 2.36), (7.36, 2.66), (7.8, 2.35))),
+    'van-uaat': ('uât', 78, 100, ('mau', 1), u_(4.0) + a_m(6.5, (9.06, 1.02)) + t_(9.5, [(9.06, 1.01)]) + mu((6.91, 2.36), (7.36, 2.66), (7.8, 2.35))),
+    # Bài 79 (tr. 102)
+    'van-uyeen': ('uyên', 79, 102, ('mau', 0), uy_(4.0, (9.01, 0.33)) + ye_m((10.99, 1.01)) + n_((10.99, 1.0), 11.99)
+                  + mu((9.36, 2.34), (9.8, 2.65), (10.24, 2.34))),
+    'van-uyeet': ('uyêt', 79, 102, ('mau', 1), uy_(4.0, (9.01, 0.33)) + ye_m((11.01, 1.0)) + t_(11.5, [(11.0, 1.0)])
+                  + mu((9.36, 2.34), (9.8, 2.65), (10.24, 2.34))),
 }
 
 
@@ -392,9 +557,19 @@ def big_dots(pg, base, x0, li):
     return out
 
 
+def thua(pts, d=0.18):
+    """Thưa chuỗi điểm 0,05 li của chữ mẫu về cỡ khoảng cách chấm của vở; giữ hai đầu nét."""
+    out = [pts[0]]
+    for p in pts[1:-1]:
+        if math.dist(out[-1], p) >= d and math.dist(p, pts[-1]) >= d / 2:
+            out.append(p)
+    return out + [pts[-1]]
+
+
 def build(pdf, vid):
     text, bai, page, gid, strokes = SPEC[vid]
-    pg, _, base, x0, li = load(pdf, page, gid)
+    mau_ = isinstance(gid, tuple)
+    pg, _, base, x0, li = mau.load(pdf, page, gid[1]) if mau_ else load(pdf, page, gid)
     pos, adj = graph(li)
     big = big_dots(pg, base, x0, li)
     out = []
@@ -413,14 +588,18 @@ def build(pdf, vid):
                 straight = a is None or b is None or wp[k + 1][0] == '~'
                 seg = [xy[k], xy[k + 1]] if straight else shortest(pos, adj, a, b)
                 pts += seg if not pts else seg[1:]
-            pts = no_backtrack(pts, vid in BO_TRUNG_DAU)
+            pts = no_backtrack(pts, vid in BO_TRUNG_DAU or bai >= 66)
+            if bai >= 66:  # chấm in trùng nhau ở hai cụm (vd. chỗ u chạm o): giữ một
+                pts = [p for k, p in enumerate(pts) if k == 0 or math.dist(p, pts[k - 1]) >= 0.005]
+            if mau_:
+                pts = thua(pts)
         s = {'kind': 'base' if kind == 'b' else 'mark', 'points': [list(p) for p in pts],
              'draft': NHAP_TRANG if kind == 'm!' else (NHAP + '; ' + NHAP_RIENG[vid] if vid in NHAP_RIENG else NHAP)}
         out.append(s)
     minx = min(p[0] for s in out for p in s['points'])
     for s in out:
         s['points'] = [[round(x - minx + 0.2, 2), round(y, 2)] for x, y in s['points']]
-    return {'page': page, 'source': f'{SRC}, tr. {page} (vần {text}, Bài {bai})', 'strokes': out}
+    return {'page': page, 'source': f'{SRC}, tr. {page} (vần {text}, Bài {bai}{", chữ mẫu" if mau_ else ""})', 'strokes': out}
 
 
 if __name__ == '__main__':

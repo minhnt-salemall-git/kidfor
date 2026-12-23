@@ -47,9 +47,31 @@ function load(file: string) {
 export async function play(file: string) {
   if (!ctx || !canPlay(file)) return;
   const buf = await load(file);
-  if (!buf) return;
-  const src = ctx.createBufferSource();
+  if (buf) source(buf).start();
+}
+
+function source(buf: AudioBuffer) {
+  const src = ctx!.createBufferSource();
   src.buffer = buf;
   src.connect(gain);
-  src.start();
+  return src;
+}
+
+let talk: AudioBufferSourceNode | null = null;
+let turn = 0;
+/** Dừng câu đang đọc (nếu có). */
+export function hush() {
+  turn++;
+  talk?.stop();
+  talk = null;
+}
+
+/** Đọc một câu dài: dừng câu trước, xong khi hết file (hoặc bị câu khác cắt ngang). */
+export async function say(file: string) {
+  hush();
+  if (!ctx || !canPlay(file)) return;
+  const me = turn, buf = await load(file);
+  if (!buf || me !== turn) return;
+  const src = talk = source(buf);
+  await new Promise<void>((done) => { src.onended = () => done(); src.start(); });
 }

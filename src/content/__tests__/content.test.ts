@@ -1,6 +1,6 @@
 // content:check — kiểm tra gói nội dung theo docs/chuan-tieng-viet.md.
 import { describe, expect, it } from 'vitest';
-import { ALL_VAN, BOARD_STROKES, byId, DIGITS, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, TONE_LESSONS, VAN_LESSONS } from '..';
+import { ALL_VAN, BOARD_STROKES, byId, DIGITS, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, tabOf, TONE_LESSONS, VAN_LESSONS } from '..';
 import { createTracker } from '../../tracing';
 import { marks, telex, toneOf } from '../../mindmap';
 import mindmap from '../mindmap.json';
@@ -34,7 +34,7 @@ describe('chữ và nét (mục 2–4)', () => {
   // rồi lùi về. Hướng nét phải liền mạch (mục 4): không có hai đoạn liền nhau gấp ngược quá 120°.
   it('hồi quy: không nét nào (chữ, chữ ghép, dấu, chữ số, vần) quay ngược hướng — góc gấp ≤ 120°', () => {
     const bad: string[] = [];
-    for (const l of [...LESSONS, ...VAN_LESSONS]) {
+    for (const l of [...LESSONS, ...DIGITS, ...VAN_LESSONS]) {
       for (const [k, s] of l.strokes.entries()) {
         const p = s.points;
         for (let i = 1; i + 1 < p.length; i++) {
@@ -136,7 +136,7 @@ describe('chữ và nét (mục 2–4)', () => {
   // Chốt phát hành: `npm run release:check` (vitest --mode release) THẤT BẠI khi còn dữ liệu chưa xác minh.
   it('chốt phát hành: không còn nét nháp hay cách đọc chưa xác minh', () => {
     // Quét mọi bài (chữ cái, dấu thanh, chữ ghép, chữ số, vần), không chỉ 29 chữ.
-    const all = [...LESSONS, ...VAN_LESSONS];
+    const all = [...LESSONS, ...DIGITS, ...VAN_LESSONS];
     const drafts = all.filter((l) => l.strokes.some((s) => s.source === DRAFT)).map((l) => l.char);
     const sounds = all.filter((l) => !l.soundVerified).map((l) => l.char);
     const msg = `[XÁC MINH] nét nháp: ${drafts.join(' ') || '—'}; cách đọc chưa xác minh: ${sounds.join(' ') || '—'}`;
@@ -184,8 +184,8 @@ describe('file ghi âm chữ cái (mục 5)', () => {
     }
   });
 
-  it('meta.json đủ 29 chữ cái + các chữ ghép + 125 vần, không trùng, chữ khớp NFC, có nguồn', () => {
-    const all = [...LETTERS, ...DIGRAPHS, ...ALL_VAN.map((v) => ({ id: `van-${telex(v)}`, char: v }))];
+  it('meta.json đủ 29 chữ cái + các chữ ghép + 10 chữ số + 125 vần, không trùng, chữ khớp NFC, có nguồn', () => {
+    const all = [...LETTERS, ...DIGRAPHS, ...DIGITS, ...ALL_VAN.map((v) => ({ id: `van-${telex(v)}`, char: v }))];
     expect(meta).toHaveLength(all.length);
     expect(new Set(meta.map((m) => m.id)).size).toBe(all.length);
     for (const m of meta as unknown as { id: string; chu: string; nguon: string }[]) {
@@ -245,7 +245,7 @@ describe('trò Sơ đồ từ (mindmap.json)', () => {
   });
 
   it('khoá "chu" là chữ có thật; khoá "dau" là dấu thanh của một bài trong lessons.json', () => {
-    for (const id of Object.keys(MAP.chu)) expect(LESSONS.filter((l) => l.kind !== 'tone').map((l) => l.id)).toContain(id);
+    for (const id of Object.keys(MAP.chu)) expect([...LESSONS, ...DIGITS].filter((l) => l.kind !== 'tone').map((l) => l.id)).toContain(id);
     const dau = lessons.baiHoc.map((b) => (b as { dau?: string }).dau).filter(Boolean);
     expect(Object.keys(MAP.dau).sort()).toEqual([...dau].sort());
   });
@@ -298,7 +298,7 @@ describe('trò Sơ đồ từ (mindmap.json)', () => {
   it('mỗi từ, tên dấu và câu hướng dẫn có file ghi âm, metadata khớp chữ', () => {
     const tones = TONE_LESSONS.map((t) => ({ file: `${mindmapBoards(t.id)[0].audio}.mp3`, text: t.upper }));
     const need = [...allWords.map((w) => ({ file: `words/${telex(w)}.mp3`, text: w })), ...tones,
-      { file: `${S.mindmapTitle.audio}.mp3`, text: S.mindmapTitle.text }, { file: `${S.playAgain.audio}.mp3`, text: S.playAgain.text }];
+      { file: `${S.mindmapTitle.audio}.mp3`, text: S.mindmapTitle.text }, { file: `${S.playAgain.audio}.mp3`, text: S.playAgain.text }, ...[S.pickHelp, S.pickHelpSo, S.pickHelpVan, S.pickHelpDoc].map((l) => ({ file: `${l.audio}.mp3`, text: l.text }))];
     for (const { file, text } of need) {
       expect(mp3, file).toContain(`/public/audio/${file}`);
       const m = metas.find((x) => x.file === file);
@@ -391,9 +391,9 @@ describe('bài phụ âm ghép', () => {
   // Số nét theo chữ mẫu (số đánh trên chữ mẫu từng trang).
   const NET: Record<string, number> = { ch: 2, kh: 3, gi: 4, gh: 3, nh: 3, ng: 4, ngh: 5, tr: 3, th: 4, ph: 4, qu: 5 };
 
-  it('đủ 11 chữ ghép, đứng sau các chữ cái (trước chữ số), theo thứ tự bài trong Vở luyện viết 1', () => {
+  it('đủ 11 chữ ghép, đứng sau các chữ cái (cuối tab Chữ), theo thứ tự bài trong Vở luyện viết 1', () => {
     expect(DIGRAPHS.map((d) => d.id)).toEqual(ORDER);
-    const ids = LESSONS.map((l) => l.id).filter((id) => byId(id).kind !== 'digit');
+    const ids = LESSONS.map((l) => l.id);
     expect(ids.slice(-DIGRAPHS.length)).toEqual(ORDER);
     expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
   });
@@ -446,11 +446,27 @@ describe('bài chữ số 0–9', () => {
   // Số nét theo số đánh trên chữ mẫu.
   const NET: Record<string, number> = { 0: 1, 1: 2, 2: 2, 3: 3, 4: 3, 5: 3, 6: 1, 7: 3, 8: 1, 9: 2 };
 
-  it('đủ 10 chữ số 0 → 9, đứng cuối danh sách bài', () => {
+  it('đủ 10 chữ số 0 → 9, ở tab Số riêng: tab Chữ không lẫn số, bài tiếp đi trong tab Số', () => {
     expect(DIGITS.map((d) => d.char)).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
     expect(DIGITS.map((d) => d.id)).toEqual(DIGITS.map((d) => `so-${d.char}`));
-    expect(LESSONS.slice(-10)).toEqual(DIGITS);
+    expect(LESSONS.some((l) => l.kind === 'digit')).toBe(false);
+    for (const d of DIGITS) { expect(byId(d.id)).toBe(d); expect(tabOf(d.id)).toBe(DIGITS); }
+    expect(tabOf('a')).toBe(LESSONS);
+    expect(tabOf('van-an')).toBe(VAN_LESSONS);
     expect(LESSONS.filter((l) => l.kind === 'letter')).toEqual(LETTERS);
+  });
+
+  it('mỗi số có ghi âm letters/so-<n>.mp3, metadata đọc đúng tên số; số 7 đọc "bảy" (Minh chọn 2026-12-22)', () => {
+    const files = Object.keys(import.meta.glob('/public/audio/letters/so-*.mp3', { query: '?url', eager: true }));
+    const meta = import.meta.glob('/public/audio/letters/meta.json', { import: 'default', eager: true })['/public/audio/letters/meta.json'] as
+      { id: string; file: string; chu: string; cachDoc: string; nguon: string }[];
+    for (const d of DIGITS) {
+      expect(files).toContain(`/public/audio/letters/${d.id}.mp3`);
+      const m = meta.find((x) => x.id === d.id);
+      expect([m?.file, m?.chu, m?.cachDoc], d.id).toEqual([`letters/${d.id}.mp3`, d.char, d.sound]);
+      expect(m!.nguon.trim()).not.toBe('');
+    }
+    expect(DIGITS[7].sound).toBe('bảy');
   });
 
   for (const d of DIGITS) {

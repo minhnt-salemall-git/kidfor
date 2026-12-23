@@ -10,11 +10,17 @@ export const LI_MAX = 5;
 /** Toạ độ y trên bảng của đường kẻ 1 (y = 0 li). */
 export const BASELINE = (BOARD - (LI_MAX - LI_MIN) * LI) / 2 + LI_MAX * LI;
 
+/** Bề ngang bảng: 10 li; vần dài (uông, ương, uyên) thêm ô li cho đủ chỗ, mỗi bên hở ít nhất ~0,25 li. */
+export function boardWidth(strokes: Pt[][]): number {
+  const xs = strokes.flat().map((p) => p[0]);
+  return Math.max(BOARD, Math.ceil(Math.max(...xs) - Math.min(...xs) + 0.9) * LI);
+}
+
 /** Độ lệch ngang để chữ nằm giữa bảng; làm tròn theo li để đường kẻ dọc khớp với chữ. */
 export function offsetX(strokes: Pt[][]): number {
   const xs = strokes.flat().map((p) => p[0]);
   const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
-  return BOARD / 2 - Math.round(mid * 2) / 2 * LI;
+  return boardWidth(strokes) / 2 - Math.round(mid * 2) / 2 * LI;
 }
 
 export const toBoard = (strokes: Pt[][]): Pt[][] => {

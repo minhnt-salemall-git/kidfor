@@ -8,9 +8,17 @@ const nfc = (s: string) => s.normalize('NFC');
 export const S = {
   pickTitle: nfc('Bé chọn chữ nào?'),
   pickTitleVan: nfc('Bé chọn vần nào?'),
+  pickTitleSo: nfc('Bé chọn số nào?'),
   tabLetters: nfc('Chữ'),
+  tabDigits: nfc('Số'),
   tabRhymes: nfc('Vần'),
+  tabRead: nfc('Đọc'),
+  pickTitleDoc: nfc('Bé chọn bài đọc nào?'),
+  readDone: nfc('Bé đọc xong rồi'),
   pickHelp: line('Bé chọn một chữ để tô nhé!', 'help/pick'),
+  pickHelpSo: line('Bé chọn một số để tô nhé!', 'help/pick-so'),
+  pickHelpVan: line('Bé chọn một vần để tô nhé!', 'help/pick-van'),
+  pickHelpDoc: line('Bé chọn một bài để đọc nhé!', 'help/pick-doc'),
   startHere: line('Bé bắt đầu từ chấm xanh nhé!', 'help/start'),
   reviewTitle: nfc('Ôn tập 5 từ'),
   reviewIntro: line('Mình cùng ôn 5 từ nhé!', 'help/review'),
@@ -22,6 +30,8 @@ export const S = {
   mindmapTitle: line('Kéo hình vào đúng từ', 'help/mindmap'),
   playAgain: line('Chơi lại', 'help/play-again'),
   nextLetter: nfc('Chữ tiếp'),
+  nextDigit: nfc('Số tiếp'),
+  nextRhyme: nfc('Vần tiếp'),
   sleep: nfc('Mèo con đi ngủ rồi. Hẹn bé lần sau nhé!'),
 };
 

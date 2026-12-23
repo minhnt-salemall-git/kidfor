@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<rect width="160" height="120" rx="14" fill="#e6f4fb"/>
+<path d="M50 104h60l-6 14H56z" fill="#c0693a" stroke="#6d3516" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 104q-2-24 2-44h16q4 20 2 44z" fill="#8d6e63" stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 72h16M71 82h18M70 93h20" fill="none" stroke="#4e342e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q47 28 14 72" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q47 28 14 72" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q113 28 146 72" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q113 28 146 72" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q49 12 18 42" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q49 12 18 42" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q111 12 142 42" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q111 12 142 42" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q61 4 42 16" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q61 4 42 16" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q99 4 118 16" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q99 4 118 16" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q80 28 80 6" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q80 28 80 6" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q55 48 30 92" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q55 48 30 92" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+<path d="M80 58Q105 48 130 92" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 58Q105 48 130 92" fill="none" stroke="#66bb6a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1.500 5" style="stroke-linecap:butt"/>
+</svg>

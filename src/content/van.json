@@ -1,6 +1,7 @@
 {
   "nguon": "Minh đưa danh sách 2026-12-05 theo SHS Tiếng Việt 1 — Kết nối tri thức (số bài, tuần). Số bài nhóm 1 khớp tiêu đề trang Vở luyện viết 1 tập 1 (tr. 37–44).",
-  "TODO(chuan)": "Đối chiếu số bài / tuần của nhóm 2–6 với SHS khi làm từng nhóm.",
+  "soBai": "Từ Bài 66: số bài và cách ghép vần theo tiêu đề trang Vở luyện viết 1 tập 1 (tr. 78–102) — Minh quyết 2026-12-22, thay danh sách 2026-12-05. bai = null: vần có trong danh sách Minh đưa nhưng vở tập 1 không có trang riêng.",
+  "TODO(chuan)": "Đối chiếu số bài / tuần của nhóm 2–6 với SHS khi làm từng nhóm. oay, oao, oang, oăng, oanh, oach nằm ở bài nào của SHS (tập 1 hay tập 2)? Bài 81, 82 cũng chưa có trong vở tập 1.",
   "nhom": [
     {
       "am": "n, m",
@@ -64,12 +65,13 @@
         { "bai": 62, "van": ["iêc", "iên", "iêp"] },
         { "bai": 63, "van": ["iêng", "iêm", "yên"] },
         { "bai": 64, "van": ["iêt", "iêu", "yêu"] },
-        { "bai": 66, "van": ["uôc", "uôm"] },
-        { "bai": 67, "van": ["uôn", "uông"] },
-        { "bai": 68, "van": ["uôt", "uôi"] },
-        { "bai": 69, "van": ["ươc", "ươm", "ươp"] },
-        { "bai": 71, "van": ["ươn", "ương"] },
-        { "bai": 72, "van": ["ươt", "ươi", "ươu"] }
+        { "bai": 66, "van": ["uôi", "uôm"] },
+        { "bai": 67, "van": ["uôc", "uôt"] },
+        { "bai": 68, "van": ["uôn", "uông"] },
+        { "bai": 69, "van": ["ươi", "ươu"] },
+        { "bai": 71, "van": ["ươc", "ươt"] },
+        { "bai": 72, "van": ["ươm", "ươp"] },
+        { "bai": 73, "van": ["ươn", "ương"] }
       ]
     },
     {
@@ -77,14 +79,14 @@
       "ten": "Vần có âm đệm o, u",
       "tuan": "16–17",
       "bai": [
-        { "bai": 73, "van": ["oa", "oe"] },
-        { "bai": 74, "van": ["oai", "oay", "oao"] },
+        { "bai": 74, "van": ["oa", "oe"] },
         { "bai": 76, "van": ["oan", "oăn", "oat", "oăt"] },
-        { "bai": 77, "van": ["oang", "oăng", "oanh", "oach"] },
-        { "bai": 78, "van": ["uê", "uy"] },
-        { "bai": 79, "van": ["uân", "uât", "uyên", "uyêt"] },
+        { "bai": 77, "van": ["oai", "uê", "uy"] },
+        { "bai": 78, "van": ["uân", "uât"] },
+        { "bai": 79, "van": ["uyên", "uyêt"] },
         { "bai": 81, "van": ["uynh", "uych"] },
-        { "bai": 82, "van": ["uya", "uyu"] }
+        { "bai": 82, "van": ["uya", "uyu"] },
+        { "bai": null, "van": ["oay", "oao", "oang", "oăng", "oanh", "oach"] }
       ]
     }
   ]

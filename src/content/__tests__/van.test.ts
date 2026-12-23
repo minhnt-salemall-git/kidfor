@@ -3,24 +3,24 @@ import { describe, expect, it } from 'vitest';
 import { ALL_VAN, BOARD_STROKES, byId, LESSONS, mindmapBoards, SAMPLES, VAN_LESSONS, VAN_NHOM } from '..';
 import { createTracker } from '../../tracing';
 import { marks, telex } from '../../mindmap';
-import { BOARD } from '../board';
+import { BOARD, boardWidth } from '../board';
 import { DRAFT } from '../strokes';
 import vlv from '../strokes-vlv.json';
 import mindmap from '../mindmap.json';
 
 const isNfc = (s: string) => s === s.normalize('NFC');
 
-// Danh sách đúng như Minh dán (nhóm → bài → vần). Bài 28 (ia, ua, ưa) gộp một dòng.
-const EXPECTED: [string, [number, string][]][] = [
+// Danh sách Minh dán (nhóm → bài → vần); từ Bài 66 số bài theo Vở luyện viết 1 (Minh quyết 2026-12-22). null: vở tập 1 không có trang riêng.
+const EXPECTED: [string, [number | null, string][]][] = [
   ['n, m', [[31, 'an ăn ân'], [32, 'on ôn ơn'], [33, 'en ên in un'], [34, 'am ăm âm'], [36, 'om ôm ơm'], [37, 'em êm im um']]],
   ['i, y, o, u', [[38, 'ai ay ây'], [39, 'oi ôi ơi'], [41, 'ui ưi'], [42, 'ao eo'], [43, 'au âu êu'], [44, 'iu ưu']]],
   ['c, t, p', [[46, 'ac ăc âc'], [47, 'oc ôc uc ưc'], [48, 'at ăt ât'], [49, 'ot ôt ơt'], [51, 'et êt it'], [52, 'ut ưt'],
     [53, 'ap ăp âp'], [54, 'op ôp ơp'], [56, 'ep êp ip up']]],
   ['nh, ch, ng', [[57, 'anh ênh inh'], [58, 'ach êch ich'], [59, 'ang ăng âng'], [61, 'ong ông ung ưng']]],
-  ['ia/iê, ua/uô, ưa/ươ', [[28, 'ia ua ưa'], [62, 'iêc iên iêp'], [63, 'iêng iêm yên'], [64, 'iêt iêu yêu'], [66, 'uôc uôm'],
-    [67, 'uôn uông'], [68, 'uôt uôi'], [69, 'ươc ươm ươp'], [71, 'ươn ương'], [72, 'ươt ươi ươu']]],
-  ['o, u', [[73, 'oa oe'], [74, 'oai oay oao'], [76, 'oan oăn oat oăt'], [77, 'oang oăng oanh oach'], [78, 'uê uy'],
-    [79, 'uân uât uyên uyêt'], [81, 'uynh uych'], [82, 'uya uyu']]],
+  ['ia/iê, ua/uô, ưa/ươ', [[28, 'ia ua ưa'], [62, 'iêc iên iêp'], [63, 'iêng iêm yên'], [64, 'iêt iêu yêu'], [66, 'uôi uôm'],
+    [67, 'uôc uôt'], [68, 'uôn uông'], [69, 'ươi ươu'], [71, 'ươc ươt'], [72, 'ươm ươp'], [73, 'ươn ương']]],
+  ['o, u', [[74, 'oa oe'], [76, 'oan oăn oat oăt'], [77, 'oai uê uy'], [78, 'uân uât'],
+    [79, 'uyên uyêt'], [81, 'uynh uych'], [82, 'uya uyu'], [null, 'oay oao oang oăng oanh oach']]],
 ];
 
 describe('danh sách vần (van.json)', () => {
@@ -60,20 +60,22 @@ describe('danh sách vần (van.json)', () => {
   });
 });
 
-describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 46–56 (ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up), nhóm 4 bài 57–61 (anh ênh inh ach êch ich ang ăng âng ong ông ung ưng)', () => {
+describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 46–56 (ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up), nhóm 4 bài 57–61 (anh ênh inh ach êch ich ang ăng âng ong ông ung ưng), nhóm 5 bài 62–73, nhóm 6 bài 74–79', () => {
   const NHOM1 = ('an ăn ân on ôn ơn en ên in un am ăm âm om ôm ơm em êm im um '
-    + 'ai ay ây oi ôi ơi ui ưi ao eo au âu êu iu ưu ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up anh ênh inh ach êch ich ang ăng âng ong ông ung ưng').split(' ');
-  // Trang Vở luyện viết 1 của từng bài.
-  const PAGE: Record<number, number> = { 31: 37, 32: 38, 33: 39, 34: 41, 36: 43, 37: 44, 38: 45, 39: 46, 41: 48, 42: 49, 43: 50, 44: 51, 46: 53, 47: 54, 48: 55, 49: 56, 51: 58, 52: 59, 53: 60, 54: 61, 56: 63, 57: 65, 58: 66, 59: 67, 61: 69 };
+    + 'ai ay ây oi ôi ơi ui ưi ao eo au âu êu iu ưu ac ăc âc oc ôc uc ưc at ăt ât ot ôt ơt et êt it ut ưt ap ăp âp op ôp ơp ep êp ip up anh ênh inh ach êch ich ang ăng âng ong ông ung ưng iêc iên iêp iêng iêm yên iêt iêu yêu '
+    + 'uôi uôm uôc uôt uôn uông ươi ươu ươc ươt ươm ươp ươn ương oa oe oan oăn oat oăt oai uê uy uân uât uyên uyêt').split(' ');
+  // Trang Vở luyện viết 1 của từng bài. Từ tr. 89 vở không in chữ chấm mờ: nét lấy từ chữ mẫu.
+  const PAGE: Record<number, number> = { 31: 37, 32: 38, 33: 39, 34: 41, 36: 43, 37: 44, 38: 45, 39: 46, 41: 48, 42: 49, 43: 50, 44: 51, 46: 53, 47: 54, 48: 55, 49: 56, 51: 58, 52: 59, 53: 60, 54: 61, 56: 63, 57: 65, 58: 66, 59: 67, 61: 69, 62: 71, 63: 73, 64: 75, 66: 78, 67: 80, 68: 82, 69: 84, 71: 89, 72: 90, 73: 92, 74: 94, 76: 96, 77: 98, 78: 100, 79: 102 };
   // Số nét = tổng số nét chữ mẫu của từng chữ (a 2, o 1, e 1, i 2 + chấm, u 3, ư 3 + râu, y 3, n 2, m 3, c 1, t 3, p 3, h 2, g 2) + dấu phụ
   // (mũ 2, trăng 1, râu 1). o → c (oc, ôc): thêm 1 nét nối — vở có chấm to ở điểm khép o, ở điểm nối trên thân c và ở
   // điểm đặt bút riêng của c (trên-phải), nên nét nối dừng ở điểm nối rồi c đặt bút lại.
   const NET: Record<string, number> = {};
+  // o → a (oa, oan…): thêm 1 nét nối như oc. o → e (oe): nét nối đi liền vào vòng khuyết e nên không thêm.
   // nh, ch (anh … ich): móc hai đầu n / c và khuyết trên của h là MỘT nét như chữ mẫu nh (tr. 24), ch (tr. 20) → bớt 1.
   const LETTER: Record<string, number> = { a: 2, ă: 3, â: 4, o: 1, ô: 3, ơ: 2, e: 1, ê: 3, i: 3, u: 3, ư: 4, y: 3, n: 2, m: 3, c: 1, t: 3, p: 3, h: 2, g: 2 };
-  for (const v of NHOM1) NET[v] = Array.from(v).reduce((n, c) => n + LETTER[c], 0) + (/^[oô]c$/.test(v) ? 1 : 0) - (/[nc]h$/.test(v) ? 1 : 0);
+  for (const v of NHOM1) NET[v] = Array.from(v).reduce((n, c) => n + LETTER[c], 0) + (/[oôơ]c$/.test(v) || /^oa|^oă/.test(v) ? 1 : 0) - (/[nc]h$/.test(v) ? 1 : 0);
 
-  it('tab Vần có đúng 76 vần (nhóm 1–2, bài 46–61), theo thứ tự bài; tab Chữ không lẫn vần', () => {
+  it('tab Vần có đúng 112 vần (nhóm 1–2, bài 46–79), theo thứ tự bài; tab Chữ không lẫn vần', () => {
     expect(VAN_LESSONS.map((l) => l.char)).toEqual(NHOM1);
     expect(VAN_LESSONS.map((l) => l.id)).toEqual(NHOM1.map((v) => `van-${telex(v)}`));
     expect(LESSONS.some((l) => l.kind === 'van')).toBe(false);
@@ -94,7 +96,7 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
 
       it('nét lấy từ trang vần của Vở luyện viết 1 (đúng trang, đúng bài); còn nháp cho tới khi duyệt thứ tự nét', () => {
         const src = (vlv.chu as Record<string, { nguon: string; net: { nhap?: string }[] }>)[l.id];
-        expect(src.nguon).toBe(`Vở luyện viết 1 (KNTT) tập 1, tr. ${PAGE[bai]} (vần ${l.char}, Bài ${bai})`);
+        expect(src.nguon).toBe(`Vở luyện viết 1 (KNTT) tập 1, tr. ${PAGE[bai!]} (vần ${l.char}, Bài ${bai}${bai! >= 71 ? ', chữ mẫu' : ''})`);
         expect(src.net.every((n) => n.nhap)).toBe(true);
         l.strokes.forEach((s) => expect(s.source).toBe(DRAFT));
       });
@@ -111,12 +113,12 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
 
       it('chữ gốc cao 2 li, ngồi trên đường kẻ 1 (±0,15 li; y, g có khuyết dưới 3 li; t cao 3 li; h cao 5 li; p sổ xuống 2 li dưới đường kẻ 1); dấu phụ ở trên', () => {
         const ys = l.strokes.filter((s) => s.kind === 'base').flatMap((s) => s.points.map((p) => p[1]));
-        expect(Math.abs(Math.min(...ys) - (/[yg]$/.test(l.char) ? -3 : l.char.endsWith('p') ? -2 : 0))).toBeLessThanOrEqual(0.15);
+        expect(Math.abs(Math.min(...ys) - (/[yg]/.test(l.char) ? -3 : l.char.endsWith('p') ? -2 : 0))).toBeLessThanOrEqual(0.15);
         expect(Math.abs(Math.max(...ys) - (l.char.endsWith('t') ? 3 : l.char.endsWith('h') ? 5 : 2))).toBeLessThanOrEqual(0.15);
         for (const s of l.strokes.filter((s) => s.kind === 'mark')) for (const [, y] of s.points) expect(y).toBeGreaterThanOrEqual(1.5);
       });
 
-      it('vần viết liền: nét cuối dừng bút ở đuôi bên phải, cao ~1 li (o: khép vòng ở điểm đặt bút trên-phải; c: chấm dừng ~0,5 li; t: nét ngang viết sau cùng nên xét nét sổ móc)', () => {
+      it('vần viết liền: nét cuối dừng bút ở đuôi bên phải, cao ~1 li (o: khép vòng ở điểm đặt bút trên-phải; c, e, ê: chấm dừng ~0,5 li; t: nét ngang viết sau cùng nên xét nét sổ móc)', () => {
         const last = l.strokes.filter((s) => s.kind === 'base').at(l.char.endsWith('t') ? -2 : -1)!.points;
         const end = last[last.length - 1];
         const xs = l.strokes.flatMap((s) => s.points.map((p) => p[0]));
@@ -127,11 +129,12 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
           return;
         }
         expect(end[0]).toBeCloseTo(Math.max(...xs), 1);
-        expect(Math.abs(end[1] - (l.char.endsWith('c') ? 0.52 : 1))).toBeLessThanOrEqual(0.1);
+        expect(Math.abs(end[1] - (/[ceê]$/.test(l.char) ? 0.52 : 1))).toBeLessThanOrEqual(0.1);
       });
 
       it('nằm trong bảng tô và tô theo đúng nét thì xong bài', () => {
-        BOARD_STROKES.get(l.id)!.flat().forEach(([x, y]) => expect(x >= 0 && x <= BOARD && y >= 0 && y <= BOARD).toBe(true));
+        const w = boardWidth(l.strokes.map((s) => s.points));
+        BOARD_STROKES.get(l.id)!.flat().forEach(([x, y]) => expect(x >= 9 && x <= w - 9 && y >= 0 && y <= BOARD).toBe(true));
         const ss = SAMPLES.get(l.id)!, tr = createTracker(ss);
         let r = '';
         for (const s of ss) { expect(tr.down(s[0])).toBe(true); s.forEach((p) => tr.move(p)); r = tr.up(s[s.length - 1]); }
@@ -156,7 +159,8 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
 
   // Râu ơ viết từ trên xuống (chuẩn mục 7) — cả trong vần ơn, ơm.
   it('hồi quy: râu ơ, ư trong vần là nét mark đầu, đi từ trên xuống, dừng chạm chữ gốc', () => {
-    for (const id of ['van-own', 'van-owm', 'van-owi', 'van-uwi', 'van-uwu', 'van-uwc', 'van-owt', 'van-uwt', 'van-owp']) {
+    for (const id of ['van-own', 'van-owm', 'van-owi', 'van-uwi', 'van-uwu', 'van-uwc', 'van-owt', 'van-uwt', 'van-owp',
+      'van-uwowi', 'van-uwowu', 'van-uwowc', 'van-uwowt', 'van-uwowm', 'van-uwowp', 'van-uwown', 'van-uwowng']) {
       const l = byId(id);
       const horn = l.strokes.filter((s) => s.kind === 'mark')[0];
       expect(horn.kind).toBe('mark');
@@ -465,6 +469,85 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
     }
   });
 
+  // Bài 62–64 (tr. 71, 73, 75): vở in chấm to ở đầu vòng khuyết e (iêc, iên, iêp, yên) → ê đặt bút đúng chỗ móc i / khuyết y dừng.
+  it('iê, yê: ê đặt bút ở chỗ móc i / khuyết y dừng (~0,33 li), vòng lên phải rồi sang trái; chấm i viết trước mũ ê', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    const ids = ['ieec', 'ieen', 'ieep', 'ieeng', 'ieem', 'yeen', 'ieet', 'ieeu', 'yeeu'];
+    for (const k of ids) {
+      const id = `van-${k}`, y = k.startsWith('y');
+      const base = byId(id).strokes.filter((s) => s.kind === 'base').map((s) => s.points);
+      const truoc = base[y ? 2 : 1], e = base[y ? 3 : 2];
+      expect(truoc.at(-1), id).toEqual(e[0]);
+      expect(Math.abs(e[0][1] - 0.33), id).toBeLessThanOrEqual(0.02);
+      const dinh = e.findIndex((p) => p[1] === Math.max(...e.map((q) => q[1])));
+      const phai = e.findIndex((p) => p[0] === Math.max(...e.slice(0, dinh + 1).map((q) => q[0])));
+      expect(phai > 0 && phai < dinh, `${id}: lên bên phải trước, tới đỉnh sau`).toBe(true);
+      expect(Math.min(...e.slice(dinh).map((p) => p[0])), `${id}: từ đỉnh vòng sang trái`).toBeLessThanOrEqual(e[0][0]);
+      expect(Math.min(...e.slice(dinh).map((p) => p[1])), `${id}: chạm đường kẻ 1`).toBeLessThanOrEqual(0.1);
+      expect(e.at(-1)![1], `${id}: đuôi e dừng ~1 li`).toBeGreaterThanOrEqual(0.8);
+      if (y) expect(Math.min(...truoc.map((p) => p[1])), `${id}: khuyết dưới 3 li`).toBeLessThanOrEqual(-2.9);
+      const m = byId(id).strokes.filter((s) => s.kind === 'mark').map((s) => s.points);
+      expect(m, id).toHaveLength(y ? 2 : 3);
+      for (let i = 1; i < m.length; i++) expect(m[i][0][0], `${id}: dấu phụ trái → phải`).toBeGreaterThan(m[i - 1][0][0]);
+      if (['ieeng', 'ieem', 'ieet', 'ieeu', 'yeeu'].includes(k)) expect(chu[id].net.every((n) => /không có chấm to/.test(n.nhap!)), id).toBe(true);
+    }
+    // iêc: đuôi e đi tới chấm nối trên thân c (1 li), c đặt bút lại ở trên-phải.
+    const c = byId('van-ieec').strokes.filter((s) => s.kind === 'base').map((s) => s.points);
+    const noi = c[2].at(-1)!;
+    expect(Math.abs(noi[1] - 1)).toBeLessThanOrEqual(0.05);
+    expect(Math.min(...c[3].map((p) => Math.hypot(p[0] - noi[0], p[1] - noi[1])))).toBeLessThanOrEqual(0.2);
+    expect(c[3][0][1]).toBeGreaterThanOrEqual(1.7);
+  });
+
+  // Bài 66–73: uô, ươ viết như u rồi ô/ơ; chữ sau đặt bút ở điểm khép vòng o. Bài 71 trở đi vở chỉ có chữ mẫu.
+  it('uô, ươ: móc cuối u dừng chạm thân o (~1 li); chữ sau đặt bút ở điểm khép vòng o; ươ: râu ư rồi râu ơ, trước chấm i', () => {
+    const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
+    const ls = VAN_LESSONS.filter((l) => /^(uô|ươ)/.test(l.char));
+    expect(ls).toHaveLength(14);
+    for (const l of ls) {
+      const base = l.strokes.filter((s) => s.kind === 'base').map((s) => s.points), m = l.strokes.filter((s) => s.kind === 'mark').map((s) => s.points);
+      const [, , u3, o, sau] = base, trai = Math.min(...o.map((p) => p[0]));
+      // hồi quy (vi-chuan-reviewer 2026-12-22): vòng o từng rẽ sang chấm đuôi u rồi quay lại — mép trái phải trùng đáy + 0,75 li, không điểm lặp
+      const day = o.reduce((a, p) => (p[1] < a[1] ? p : a));
+      expect(day[0] - trai, `${l.char}: vòng o không lấn sang u`).toBeLessThanOrEqual(0.78);
+      for (let i = 1; i < o.length; i++) expect(Math.hypot(o[i][0] - o[i - 1][0], o[i][1] - o[i - 1][1]), `${l.char}: điểm lặp ${i}`).toBeGreaterThan(0.02);
+      if (/[mng]$/.test(l.char)) expect(Math.min(...sau.slice(0, 4).map((p) => p[0])), `${l.char}: vòng nhỏ lùi sang trái điểm khép`).toBeLessThanOrEqual(sau[0][0] - 0.02);
+      expect(Math.hypot(u3.at(-1)![0] - trai, u3.at(-1)![1] - 1), `${l.char}: u chạm o`).toBeLessThanOrEqual(0.1);
+      expect(Math.hypot(sau[0][0] - o[0][0], sau[0][1] - o[0][1]), `${l.char}: đặt bút ở điểm khép`).toBeLessThanOrEqual(0.1);
+      for (let i = 1; i < m.length; i++) expect(m[i][0][0], `${l.char}: dấu phụ trái → phải`).toBeGreaterThan(m[i - 1][0][0]);
+      expect(chu[l.id].net.every((n) => (Number(/\d+/.exec(l.upper)![0]) >= 71 ? /CHỮ MẪU/ : /không có chấm to/).test(n.nhap!)), l.char).toBe(true);
+    }
+  });
+
+  it('oa…, oe: sau vòng o là nét nối từ điểm khép; oa… nối tới thân a rồi a đặt bút lại; oe đi liền vào vòng khuyết e', () => {
+    for (const l of VAN_LESSONS.filter((x) => /^o[aăe]/.test(x.char))) {
+      const [o, noi, a] = l.strokes.filter((s) => s.kind === 'base').map((s) => s.points);
+      expect(Math.hypot(noi[0][0] - o[0][0], noi[0][1] - o[0][1]), l.char).toBeLessThanOrEqual(0.05);
+      if (l.char === 'oe') { expect(noi.at(-1)![0]).toBeCloseTo(Math.max(...noi.map((p) => p[0])), 1); continue; }
+      expect(Math.min(...a.map((p) => Math.hypot(p[0] - noi.at(-1)![0], p[1] - noi.at(-1)![1]))), `${l.char}: nối chạm thân a`).toBeLessThanOrEqual(0.1);
+      expect(a[0][0] - Math.min(...a.map((p) => p[0])), `${l.char}: a đặt bút trên-phải`).toBeGreaterThan(1);
+    }
+  });
+
+  it('uê, uyên, uyêt: ê đặt bút đúng chỗ nét trước dừng (~0,33 li); khuyết dưới y xuống 3 li; các nét u → y nối nhau', () => {
+    for (const [id, k] of [['van-uee', 3], ['van-uyeen', 6], ['van-uyeet', 6]] as const) {
+      const base = byId(id).strokes.filter((s) => s.kind === 'base').map((s) => s.points);
+      expect(Math.hypot(base[k][0][0] - base[k - 1].at(-1)![0], base[k][0][1] - base[k - 1].at(-1)![1]), id).toBeLessThanOrEqual(0.03);
+      expect(Math.abs(base[k][0][1] - 0.32), id).toBeLessThanOrEqual(0.03);
+    }
+    for (const id of ['van-uy', 'van-uyeen', 'van-uyeet']) {
+      const base = byId(id).strokes.filter((s) => s.kind === 'base').map((s) => s.points);
+      expect(Math.min(...base[5].map((p) => p[1])), id).toBeLessThanOrEqual(-2.9);
+      for (const k of [1, 3, 4, 5]) expect(Math.hypot(base[k][0][0] - base[k - 1].at(-1)![0], base[k][0][1] - base[k - 1].at(-1)![1]), `${id} nét ${k + 1}`).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  it('bảng tô rộng thêm cho vần dài (uông, ương, uyên), vần khác giữ 400', () => {
+    const rong = VAN_LESSONS.filter((l) => boardWidth(l.strokes.map((s) => s.points)) > BOARD).map((l) => l.char);
+    expect(rong).toEqual(expect.arrayContaining(['uông', 'ương', 'uyên']));
+    for (const l of VAN_LESSONS.filter((x) => !rong.includes(x.char))) expect(boardWidth(l.strokes.map((s) => s.points))).toBe(BOARD);
+  });
+
   it('ôc, ưc: hàng vần không có chữ chấm mờ — lấy trong "cốc", "mực" cùng trang, nét nháp ghi rõ', () => {
     const chu = vlv.chu as Record<string, { net: { nhap?: string }[] }>;
     expect(chu['van-ooc'].net.every((n) => /cốc/.test(n.nhap!))).toBe(true);
@@ -496,7 +579,23 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
       expect(MAP[id].tu, id).toContain(tu);
       expect(MAP[id].nguon, id).toContain(`"${tu}" (Vở luyện viết tr. ${trang}`);
     }
-    const CHO_DUYET = ['van-eech']; // "ếch" / "con ếch" cùng hình: chờ Minh đổi một từ (2026-12-14)
+    // Bài 62–64: từ trong vở có trong bảng, nguồn ghi trang.
+    for (const [id, tu, trang] of [['van-ieen', 'biển', 71], ['van-ieep', 'sò điệp', 71], ['van-ieen', 'kiến lửa', 72], ['van-ieeng', 'sầu riêng', 73],
+      ['van-ieem', 'cá kiếm', 73], ['van-yeen', 'yến', 73], ['van-ieeng', 'củ riềng', 74], ['van-ieem', 'cái liềm', 74], ['van-ieet', 'nhiệt kế', 75],
+      ['van-yeeu', 'yêu chiều', 75], ['van-ieeu', 'con diều', 76]] as const) {
+      expect(MAP[id].tu, id).toContain(tu);
+      expect(MAP[id].nguon, id).toContain(`"${tu}" (Vở luyện viết tr. ${trang}`);
+    }
+    // Bài 66–79: từ trong vở có trong bảng, nguồn ghi trang.
+    for (const [id, tu, trang] of [['van-uooi', 'con suối', 78], ['van-uoom', 'cánh buồm', 79], ['van-uooc', 'ngọn đuốc', 80], ['van-uoon', 'cuộn chỉ', 82],
+      ['van-uwowu', 'ốc bươu', 84], ['van-uwowt', 'lướt ván', 89], ['van-uwowp', 'giàn mướp', 91], ['van-uwown', 'khu vườn', 93], ['van-oe', 'chích choè', 94],
+      ['van-oawn', 'tóc xoăn', 97], ['van-uy', 'tàu thuỷ', 99], ['van-uaat', 'võ thuật', 101]] as const) {
+      expect(MAP[id].tu, id).toContain(tu);
+      expect(MAP[id].nguon, id).toContain(`"${tu}" (Vở luyện viết tr. ${trang}`);
+    }
+    // "ếch" / "con ếch" cùng hình: chờ Minh đổi một từ (2026-12-14). Bài 62–79: bảng mới, chờ Minh duyệt (2026-12-22).
+    const CHO_DUYET = ['van-eech', 'van-ieec', 'van-ieen', 'van-ieep', 'van-ieeng', 'van-ieem', 'van-yeen', 'van-ieet', 'van-ieeu', 'van-yeeu',
+      ...VAN_LESSONS.filter((l) => Number(/\d+/.exec(l.upper)![0]) >= 66).map((l) => l.id)];
     for (const [id, e] of Object.entries(MAP)) {
       expect(e.nguon, id).toMatch(/chưa đối chiếu SHS/);
       if (CHO_DUYET.includes(id)) { expect(e.daXacMinh, id).toBe(false); continue; }

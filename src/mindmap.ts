@@ -26,6 +26,19 @@ const INITIALS = ['ngh', 'ng', 'nh', 'gh', 'kh', 'ph', 'th', 'tr', 'ch', 'qu', '
 const FINALS = ['ng', 'nh', 'ch'];
 const VOWELS = 'aăâeêioôơuưy';
 
+/** Tách một tiếng thành [âm đầu, vần] (vần còn nguyên dấu thanh). Âm đầu là chữ ghép (kể cả qu), không thì một phụ âm đơn. */
+export function splitSyllable(syl: string): [string, string] {
+  const chars = Array.from(syl.normalize('NFC'));
+  const base = chars.map(baseLetter).join('').toLowerCase();
+  // "gi" is an initial only when a vowel follows ("giỏ"); in "gì", "gìn" the i is the vowel.
+  const ini = INITIALS.find((d) => base.startsWith(d) && base.length > d.length && (d !== 'gi' || VOWELS.includes(base[2])));
+  const n = ini ? ini.length : VOWELS.includes(base[0]) ? 0 : 1; // không có âm đầu: cả tiếng là vần ("ấm")
+  return [chars.slice(0, n).join(''), chars.slice(n).join('')];
+}
+
+/** Vần của một tiếng, bỏ dấu thanh, chữ thường: "Khướu" → "ươu". */
+export const rhymeOf = (syl: string) => Array.from(splitSyllable(syl.replace(/[^\p{L}\p{M}]/gu, ''))[1]).map(baseLetter).join('').toLowerCase();
+
 /** Split a word into units — digraphs stay together — and mark the units that are the lesson's letter or carry its tone.
  *  Bài vần ('van'): mỗi tiếng tách âm đầu | vần; tô cả phần vần (kể cả dấu thanh) khi vần đúng là vần của bài. */
 export function marks(word: string, target: string, kind: 'letter' | 'tone' | 'van' = 'letter') {
@@ -37,12 +50,12 @@ export function marks(word: string, target: string, kind: 'letter' | 'tone' | 'v
     // "gi" is an initial only when a vowel follows ("giỏ"); in "gì", "gìn" the i is the vowel.
     const ini = INITIALS.find((d) => base.startsWith(d) && base.length > d.length && (d !== 'gi' || VOWELS.includes(base[2]))) ?? '';
     if (kind === 'van') {
-      // Âm đầu: chữ ghép (kể cả qu), không thì một phụ âm đơn ("gìn" → g | ìn). Không có âm đầu: cả tiếng là vần ("ấm").
-      const n = ini ? ini.length : VOWELS.includes(base[0]) ? 0 : 1;
-      const rhyme = chars.slice(n).join('');
-      const hit = baseLetter(rhyme).toLowerCase() === target.normalize('NFC').toLowerCase();
-      if (!hit) out.push({ text: syl, hit: false });
-      else for (const text of [chars.slice(0, n).join(''), rhyme].filter(Boolean)) out.push({ text, hit: text === rhyme });
+      const [dau, rhyme] = splitSyllable(syl);
+      if (rhymeOf(syl) !== target.normalize('NFC').toLowerCase()) out.push({ text: syl, hit: false });
+      else {
+        if (dau) out.push({ text: dau, hit: false });
+        out.push({ text: rhyme, hit: true });
+      }
       continue;
     }
     const fin = FINALS.find((d) => base.endsWith(d) && base.length - d.length >= ini.length + 1) ?? '';
