@@ -3,7 +3,7 @@ import { home, type Go } from '../App';
 import { byId, pictureOf, S, tabOf } from '../content';
 import { play } from '../audio';
 import { Pic, Stars } from '../ui';
-import { Cat, Icon } from '../art';
+import { Cat, Icon, Loco } from '../art';
 
 export default function Reward({ letterId, stars, go }: { letterId: string; stars: number; go: Go }) {
   const l = byId(letterId);
@@ -15,7 +15,8 @@ export default function Reward({ letterId, stars, go }: { letterId: string; star
   const image = pictureOf(l.word);
   return (
     <div className="screen center reward">
-      <Cat face="happy" />
+      <div className="passing" key={letterId}><Loco /></div>
+      <Cat face="happy" wave />
       <div className="big-stars"><Stars n={stars} /></div>
       <button className="prize pop" onClick={hear} aria-label="Nghe">{image ? <Pic image={image} /> : l.char}</button>
       <h1>{l.kind === 'tone' ? l.upper : l.kind === 'van' ? l.char : `${l.char} — ${l.word.text}`}</h1>

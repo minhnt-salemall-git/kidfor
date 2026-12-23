@@ -70,5 +70,17 @@
     "ngayDuyet": "2026-12-22",
     "trangThai": "da-duyet",
     "ghiChu": "minh nghe duyệt 2026-12-22, chỉ có 1 bản. | Trước đó: người lớn nghe kiểm tra thanh điệu trước khi duyệt. Chỉ có bản Universal. Bản gốc: audio-src/tts/universal/help/. Gửi UTF-8, đã đối chiếu khác bản bỏ dấu."
+  },
+  {
+    "id": "pick-en",
+    "file": "help/pick-en.mp3",
+    "chu": "Bé chọn một trò để chơi nhé!",
+    "cachDoc": "Bé chọn một trò để chơi nhé!",
+    "nguon": "TTS speecher.org, giọng 'Vietnamese (Universal)', 2026-12-23 — fade vào 30 ms, fade ra 40 ms cuối, thêm 180 ms lặng cuối, loudnorm −16 LUFS, mono 24 kHz 96 kbps. Bản gốc: audio-src/tts/universal/help/pick-en.mp3",
+    "nguoiDoc": "TTS speecher.org (Universal)",
+    "nguoiDuyet": "MIN",
+    "ngayDuyet": "2026-12-23",
+    "trangThai": "da-duyet",
+    "ghiChu": "MIN nghe duyệt 2026-12-23, chỉ có 1 bản. | Trước đó: Chỉ có 1 bản."
   }
 ]

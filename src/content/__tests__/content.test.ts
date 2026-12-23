@@ -1,6 +1,6 @@
 // content:check — kiểm tra gói nội dung theo docs/chuan-tieng-viet.md.
 import { describe, expect, it } from 'vitest';
-import { ALL_VAN, BOARD_STROKES, byId, DIGITS, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, PRAISE, S, SAMPLES, tabOf, TONE_LESSONS, VAN_LESSONS } from '..';
+import { ALL_VAN, BOARD_STROKES, byId, DIGITS, DIGRAPHS, ENCOURAGE, LESSON_ORDER, LESSONS, LETTERS, mindmapBoards, pictureOf, PRAISE, S, SAMPLES, tabOf, TONE_LESSONS, VAN_LESSONS } from '..';
 import { createTracker } from '../../tracing';
 import { marks, telex, toneOf } from '../../mindmap';
 import mindmap from '../mindmap.json';
@@ -284,6 +284,11 @@ describe('trò Sơ đồ từ (mindmap.json)', () => {
     for (const id of [...Object.keys(MAP.chu), ...TONE_LESSONS.map((t) => t.id)]) {
       for (const board of mindmapBoards(id)) for (const w of board.words) expect(w.image, `thiếu src/assets/mindmap/${w.id}.svg`).toBeTruthy();
     }
+  });
+
+  it('từ khoá có tranh riêng; chỉ ba từ còn dùng emoji', () => {
+    const emoji = [...LETTERS, ...DIGRAPHS].filter((l) => pictureOf(l.word) === l.word.image).map((l) => l.word.text);
+    expect(emoji.sort()).toEqual(['ăn', 'mì', 'ly'].sort());
   });
 
   it('ảnh không tải gì từ ngoài máy', () => {

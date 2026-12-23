@@ -66,6 +66,22 @@ function source(buf: AudioBuffer) {
   return src;
 }
 
+/** Tiếng "keng" khi đồng xu rơi vào heo đất: tạo bằng dao động, không phải lời nói nên không cần file. */
+export function ding() {
+  if (!ctx) return;
+  for (const [hz, wait] of [[1568, 0], [2349, 0.07]]) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + wait;
+    o.type = 'triangle';
+    o.frequency.value = hz;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    o.connect(g).connect(gain);
+    o.start(t);
+    o.stop(t + 0.75);
+  }
+}
+
 let talk: AudioBufferSourceNode | null = null;
 let turn = 0;
 /** Dừng câu đang đọc (nếu có). */

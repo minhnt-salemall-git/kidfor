@@ -70,3 +70,12 @@
 - Kiểm tra: `vitest` 1321/1321, build. Chrome ẩn, camera giả: ghi hình 26/26 (mp4; webm chạy trước lần sửa `isBlocked`), lựa chọn 14/14, xem lại 13/13,
   đoạn cuối 1/1, câu báo lỗi 8/8, đường về danh sách 6/6; khung camera 167 bài × 6 cỡ màn ngang không che nút, 7 cỡ màn không che nét.
 - `/code-review low`: lần đầu 1 lỗi (iPad cũ kẹt ở "Đang mở camera"), đã sửa; lần sau không có lỗi quan trọng.
+
+## Vẽ lại tranh én, ủng, nghé (Minh: "vẽ lại ba tranh én, ủng, nghé")
+
+- `src/assets/mindmap/`: `ens.svg` (mới, thay emoji chim), `ungr.svg` (mới, thay emoji ủng cao gót), `nghes.svg` (vẽ lại: bản cũ có một sừng rời khỏi đầu). Tranh tự vẽ
+  bằng SVG, không lấy từ sách.
+- `content/index.ts`: `pictureOf` tìm tranh theo tên telex của từ. Từ khoá, thứ tự bài, âm thanh không đổi. Còn emoji: ăn, mì, ly (có test).
+- `vi-chuan-reviewer`: ĐẠT; đã theo góp ý đổi nghé sang xám đậm và sửa chú thích. `/code-review low`: không có lỗi quan trọng.
+- **Còn mở, có từ trước:** từ khoá của 29 chữ cái không có tiếng ở màn Thưởng và Ôn tập, vì app tìm `words/<id chữ>.mp3` (vd. `words/e.mp3`) mà không có
+  file nào tên như vậy. Một số từ đã có ghi âm dưới tên telex (`aos.mp3`, `bof.mp3`); "én", "ủng" chưa có ghi âm. Chưa sửa, chờ Minh.

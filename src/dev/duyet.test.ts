@@ -51,6 +51,7 @@ describe('duyệt ghi âm', () => {
   it('đường dẫn meta.json chỉ nhận thư mục âm thanh hợp lệ, chặn đi ra ngoài', () => {
     expect(metaPath('letters/a.mp3')).toBe('letters');
     expect(metaPath('words/caf-phee.mp3')).toBe('words');
+    expect(metaPath('en/piggy-bank.mp3')).toBe('en');
     expect(metaPath('../src/a.mp3')).toBeNull();
     expect(metaPath('letters/../../x.mp3')).toBeNull();
     expect(metaPath('other/a.mp3')).toBeNull();

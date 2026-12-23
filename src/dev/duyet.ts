@@ -18,11 +18,11 @@ export type ReviewInput = {
   soBan?: 1 | 2;
 };
 
-export const AUDIO_DIRS = ['letters', 'tones', 'help', 'words', 'doc'] as const;
+export const AUDIO_DIRS = ['letters', 'tones', 'help', 'words', 'doc', 'en'] as const;
 
 /** Thư mục chứa meta.json của file, hoặc null nếu đường dẫn không hợp lệ. */
 export function metaPath(file: string): string | null {
-  const m = /^(letters|tones|help|words|doc)\/[a-z0-9-]+\.mp3$/.exec(file);
+  const m = /^(letters|tones|help|words|doc|en)\/[a-z0-9-]+\.mp3$/.exec(file);
   return m ? m[1] : null;
 }
 

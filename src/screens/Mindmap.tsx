@@ -10,7 +10,7 @@ import { Icon } from '../art';
 
 // Sơ đồ có tỉ lệ cố định 160 × 100 để mũi tên SVG và ô HTML dùng chung một hệ toạ độ.
 const W = 160, H = 100;
-const COLORS = [['#ff9a6b', '#d9642f'], ['#ffd23f', '#d99a00'], ['#7fd98a', '#3e9e4c'], ['#c3a6ff', '#8a63d9']]; // viền, cạnh dưới
+const COLORS = ['orange', 'yellow', 'green', 'purple'].map((c) => [`var(--${c})`, `var(--${c}-d)`]); // viền, cạnh dưới
 const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
 /** Từ tâm một thẻ đi về hướng (dx, dy): đi bao nhiêu phần đường thì ra khỏi thẻ (nửa rộng hw, nửa cao hh). */
@@ -137,7 +137,7 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
         <svg viewBox={`0 0 ${W} ${H}`} className="mm-arrows" aria-hidden="true">
           <defs>
             <marker id="mm-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto">
-              <path d="M0 0L10 5L0 10z" fill="#14305a" />
+              <path d="M0 0L10 5L0 10z" style={{ fill: 'var(--navy)' }} />
             </marker>
           </defs>
           {nodes.map((n, k) => {

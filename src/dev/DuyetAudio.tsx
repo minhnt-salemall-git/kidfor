@@ -6,7 +6,7 @@ import { AUDIO_DIRS, currentVoice, VOICES, type AudioMeta, type ReviewInput } fr
 import './duyet.css';
 
 type Dir = (typeof AUDIO_DIRS)[number];
-const DIR_NAME: Record<Dir, string> = { letters: 'Chữ cái', tones: 'Dấu thanh', help: 'Câu hướng dẫn', words: 'Từ', doc: 'Bài đọc' };
+const DIR_NAME: Record<Dir, string> = { letters: 'Chữ cái', tones: 'Dấu thanh', help: 'Câu hướng dẫn', words: 'Từ', doc: 'Bài đọc', en: 'Tiếng Anh' };
 const API = '/__duyet/audio';
 const SWAP = '/__duyet/swap';
 const post = (url: string, body: unknown) =>
