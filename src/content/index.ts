@@ -1,4 +1,4 @@
-// Gói nội dung: 29 chữ cái, mỗi chữ một từ minh hoạ. Ảnh là emoji tạm; âm thanh là file thu sẵn trong
+// Gói nội dung: 29 chữ cái, mỗi chữ một từ minh hoạ. Ảnh là tranh vẽ, từ chưa có tranh thì dùng emoji (pictureOf); âm thanh là file thu sẵn trong
 // public/audio/ (chưa có file thì im lặng; không gọi TTS lúc chạy — docs/chuan-tieng-viet.md mục 5).
 import { resample, type Pt } from '../tracing';
 import { telex } from '../mindmap';
@@ -11,6 +11,7 @@ import doc from './doc.json';
 
 export type { Stroke, StrokeKind } from './strokes';
 export { PRAISE, ENCOURAGE, S, type Line } from './strings';
+export * from './english';
 
 export type Word = { id: string; text: string; image: string };
 export type Letter = {
@@ -112,7 +113,7 @@ const digraphRows: [string, string[], string, string, string][] = [
   ['gh', ['g', 'h'], 'gờ', 'ghế', '🪑'],
   ['nh', ['n', 'h'], 'nhờ', 'nhà', '🏠'],
   ['ng', ['n', 'g'], 'ngờ', 'ngựa', '🐴'],
-  ['ngh', ['n', 'g', 'h'], 'ngờ', 'nghé', ''], // chưa có emoji con nghé: màn Thưởng hiện chữ
+  ['ngh', ['n', 'g', 'h'], 'ngờ', 'nghé', ''], // không có emoji con nghé; tranh ở nghes.svg
   ['tr', ['t', 'r'], 'trờ', 'trống', '🥁'],
   ['th', ['t', 'h'], 'thờ', 'thỏ', '🐇'],
   ['ph', ['p', 'h'], 'phờ', 'phở', '🍜'],
@@ -223,6 +224,6 @@ export function mindmapBoards(lessonId: string): Board[] {
   return board.words.length ? [board] : [];
 }
 
-/** Tranh của từ khoá: dùng lại tranh đã duyệt trong các sơ đồ (cùng từ); từ chưa có tranh thì giữ emoji. */
-const PICTURES = new Map([...LESSONS, ...VAN_LESSONS].flatMap((l) => mindmapBoards(l.id)).flatMap((b) => b.words).map((w) => [w.text, w.image]));
-export const pictureOf = (w: Word) => PICTURES.get(w.text) ?? w.image;
+/** Tranh của từ khoá: tranh cùng tên telex với các sơ đồ (én → ens.svg); từ chưa có tranh thì giữ emoji.
+ *  Không qua cờ daXacMinh: thêm tranh trùng tên một từ khoá là bản build hiện ngay, nên chỉ thêm tranh đã duyệt. */
+export const pictureOf = (w: Word) => mapImages[`/src/assets/mindmap/${telex(w.text)}.svg`] ?? w.image;

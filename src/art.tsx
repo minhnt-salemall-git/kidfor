@@ -43,24 +43,62 @@ const CatHead = ({ face, cap }: { face: Face; cap: boolean }) => (
   </>
 );
 
-export const Cat = ({ face = 'awake', className = '' }: { face?: Face; className?: string }) => (
-  <svg className={`cat ${className}`} viewBox="0 0 120 112" aria-hidden="true"><CatHead face={face} cap={face !== 'asleep'} /></svg>
+/** `wave`: thêm một chân trước vẫy chào. */
+export const Cat = ({ face = 'awake', wave = false, className = '' }: { face?: Face; wave?: boolean; className?: string }) => (
+  <svg className={`cat ${className}`} viewBox={wave ? '0 0 138 112' : '0 0 120 112'} aria-hidden="true">
+    {wave && (
+      <g className="paw">
+        <path d="M98 112Q100 84 108 66a13 13 0 0 1 24 9Q124 96 120 112z" fill="#ff9f45" stroke="#7a3e10" strokeWidth="4" strokeLinejoin="round" />
+        <ellipse cx="119" cy="76" rx="6" ry="5" fill="#ffc2c2" /><g fill="#ffc2c2"><circle cx="113" cy="67" r="2.6" /><circle cx="120" cy="64.5" r="2.6" /><circle cx="127" cy="68" r="2.6" /></g>
+      </g>
+    )}
+    <CatHead face={face} cap={face !== 'asleep'} />
+  </svg>
 );
 
-/** Đầu tàu có mèo con lái: đứng trước toa của bài đầu tiên. */
+/** Vương miện trên nóc toa đạt ba sao, hai bên có sao lấp lánh. */
+export const Crown = () => (
+  <svg className="crown" viewBox="0 0 92 44" aria-hidden="true">
+    <path d="M24 40 20 13l14 11L46 6l12 18 14-11-4 27z" fill="#ffd23f" stroke="#b36b00" strokeWidth="3" strokeLinejoin="round" />
+    <path d="M25 34h42" stroke="#f0a400" strokeWidth="4" /><circle cx="46" cy="28" r="4" fill="#f0503c" /><circle cx="33" cy="31" r="2.6" fill="#2563c9" /><circle cx="59" cy="31" r="2.6" fill="#2563c9" />
+    <g className="twinkle" fill="#fff" stroke="#f0a400" strokeWidth="1.5"><path d="M9 14l2.5 6 6 2.5-6 2.5L9 31l-2.5-6-6-2.5 6-2.5z" /><path d="M83 8l2.2 5.3 5.3 2.2-5.3 2.2L83 23l-2.2-5.3-5.3-2.2 5.3-2.2z" /></g>
+  </svg>
+);
+
+/** Hình bao của đầu tàu: vẽ hai lần, lần dưới tô đỏ đậm và hạ xuống 6 đơn vị để thành khối đồ chơi. */
+const LocoShape = () => (
+  <>
+    <rect x="52.5" width="73.5" height="12" rx="6" /><rect x="57" y="8" width="64.5" height="62" rx="8" /><rect x="13" y="6" width="26.4" height="9" rx="4.5" />
+    <rect x="10.7" y="31" width="58" height="42" rx="13" /><circle cx="12.9" cy="50" r="9.4" /><path d="M.5 73 18 56.5V73z" /><rect x="10.3" y="66" width="111.2" height="10.5" rx="5" />
+    {WHEELS.map((x) => <circle key={x} cx={x} cy="77.9" r="14.7" />)}
+  </>
+);
+const WHEELS = [33.6, 73, 105.4];
+
+/** Đầu tàu đồ chơi, mèo con lái: nồi hơi cam, buồng lái đỏ, mái xanh, bánh viền vàng (theo ảnh mẫu). */
 export const Loco = () => (
-  <svg className="loco" viewBox="0 0 234 146" aria-hidden="true">
-    <circle cx="62" cy="14" r="10" fill="#fff" /><circle cx="84" cy="9" r="7" fill="#fff" />
-    <path d="M6 128l22-30h14v30z" fill="#ffd23f" /><path d="M40 28h34l-6 30H46z" fill="#14305a" />
-    <rect x="24" y="52" width="130" height="62" rx="28" fill="#f0503c" /><rect x="24" y="96" width="130" height="18" rx="9" fill="#c93425" />
-    <path d="M92 52v62" stroke="#ffd23f" strokeWidth="7" /><circle cx="28" cy="80" r="11" fill="#fff3b0" stroke="#14305a" strokeWidth="4" />
-    <rect x="138" y="18" width="92" height="104" rx="12" fill="#f0503c" /><rect x="130" y="8" width="104" height="16" rx="8" fill="#14305a" />
-    <rect x="148" y="32" width="72" height="54" rx="10" fill="#e7f7ff" />
-    <g transform="translate(151 26) scale(0.55)"><CatHead face="awake" cap /></g>
-    <rect x="138" y="86" width="92" height="36" rx="8" fill="#c93425" />
-    {[[52, 15], [94, 15], [182, 22]].map(([x, r]) => (
-      <g key={x}><circle cx={x} cy={146 - r} r={r} fill="#14305a" /><circle cx={x} cy={146 - r} r={r * 0.45} fill="#ffd23f" /></g>
-    ))}
+  <svg className="loco" viewBox="0 0 126 99" aria-hidden="true">
+    <defs>
+      <linearGradient id="lc-cam" x2="0" y2="1"><stop stopColor="#ffa654" /><stop offset=".45" stopColor="#f97316" /><stop offset="1" stopColor="#e05c08" /></linearGradient>
+      <linearGradient id="lc-do" x2="0" y2="1"><stop stopColor="#ff6f68" /><stop offset=".5" stopColor="#ef4444" /><stop offset="1" stopColor="#d93434" /></linearGradient>
+      <linearGradient id="lc-mai" x2="0" y2="1"><stop stopColor="#4468d6" /><stop offset=".7" stopColor="#1e3a8a" /></linearGradient>
+      <linearGradient id="lc-ong"><stop stopColor="#1e293b" /><stop offset=".35" stopColor="#4d5f7a" /><stop offset="1" stopColor="#1e293b" /></linearGradient>
+      <linearGradient id="lc-vang" x2="0" y2="1"><stop stopColor="#ffe36b" /><stop offset="1" stopColor="#ffc41f" /></linearGradient>
+      <radialGradient id="lc-banh" cx=".38" cy=".3" r=".8"><stop stopColor="#64748b" /><stop offset=".5" stopColor="#334155" /><stop offset="1" stopColor="#1e293b" /></radialGradient>
+      <radialGradient id="lc-den" cx=".4" cy=".35" r=".8"><stop stopColor="#fffce0" /><stop offset="1" stopColor="#ffe46b" /></radialGradient>
+    </defs>
+    {[[26, 0, 7], [30, -9, 9], [35, -19, 6.5]].map(([x, y, r]) => <circle key={x} className="puff" cx={x} cy={y} r={r} fill="#fff" />)}
+    <g fill="#b91c1c" transform="translate(0 6)"><LocoShape /></g>
+    <rect x="17.4" y="12" width="17.6" height="24" fill="url(#lc-ong)" /><rect x="13" y="6" width="26.4" height="9" rx="4.5" fill="url(#lc-ong)" />
+    <rect x="57" y="8" width="64.5" height="62" rx="8" fill="url(#lc-do)" stroke="#b91c1c" strokeWidth="2.6" />
+    <rect x="68.5" y="17.5" width="41.5" height="35.5" rx="8" fill="#e0f2fe" stroke="#b91c1c" strokeWidth="2.2" />
+    <g transform="translate(68.8 15.6) scale(0.34)"><CatHead face="awake" cap /></g>
+    <rect x="52.5" width="73.5" height="12" rx="6" fill="url(#lc-mai)" /><rect x="58" y="2.2" width="60" height="2.8" rx="1.4" fill="#fff" opacity=".35" />
+    <rect x="10.7" y="31" width="58" height="42" rx="13" fill="url(#lc-cam)" stroke="#c2410c" strokeWidth="2.6" /><rect x="22" y="35.5" width="37" height="4.2" rx="2.1" fill="#fff" opacity=".45" />
+    <path d="M1.5 72.5 18 57.5V72.5z" fill="url(#lc-vang)" stroke="#ca8a04" strokeWidth="2.2" strokeLinejoin="round" />
+    <circle cx="12.9" cy="50" r="8" fill="url(#lc-den)" stroke="#ca8a04" strokeWidth="2.8" />
+    <rect x="10.3" y="66" width="111.2" height="10.5" rx="5" fill="#334155" /><rect x="16" y="67.5" width="100" height="2" rx="1" fill="#fff" opacity=".18" />
+    {WHEELS.map((x) => <circle key={x} cx={x} cy="77.9" r="12.4" fill="url(#lc-banh)" stroke="url(#lc-vang)" strokeWidth="4.6" />)}
   </svg>
 );
 
@@ -74,6 +112,7 @@ const ICONS = {
   home: 'M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M10.5 20v-5.5h3V20',
   book: 'M12 6.5q-4-3-9-2v14q5-1 9 2q4-3 9-2v-14q-5-1-9 2zM12 6.5v14',
   check: 'M4.5 12.5l5 5L19.5 7',
+  bulb: 'M9.5 20.5h5M9 17.5h6c0-2.5 3-4 3-7.5a6 6 0 0 0-12 0c0 3.5 3 5 3 7.5z',
   erase: 'M9 5.5h12v13H9L2.5 12zM12.5 9.5l5 5M17.5 9.5l-5 5',
 };
 export const Icon = ({ name }: { name: keyof typeof ICONS }) => (
@@ -87,7 +126,7 @@ export const Star = ({ on = true }: { on?: boolean }) => (
 );
 
 const Cloud = ({ n }: { n: number }) => (
-  <svg className={`cloud c${n}`} viewBox="0 0 120 54"><path d="M20 52a17 17 0 0 1 2-34a26 26 0 0 1 48-4a20 20 0 0 1 30 14a12 12 0 0 1 0 24z" fill="#fff" /></svg>
+  <svg className={`cloud c${n}`} viewBox="0 0 98 53"><rect y="22" width="98" height="31" rx="15.5" /><circle cx="35" cy="22" r="21.5" /><circle cx="66" cy="24" r="17" /></svg>
 );
 
 const NIGHT_STARS = [[80, 90, 4], [180, 210, 3], [300, 70, 5], [420, 160, 3], [540, 60, 4], [650, 190, 5], [700, 90, 3], [960, 240, 4], [60, 330, 4], [900, 380, 3], [240, 330, 3], [130, 430, 3], [770, 330, 4]];
@@ -95,15 +134,12 @@ const CONFETTI: [number, number, string, number][] = [[9, 12, '#f0503c', 20], [1
   [91, 14, '#2563c9', -20], [80, 25, '#f0503c', 30], [94, 38, '#8a63d9', 35], [75, 10, '#1a7a41', 50], [85, 52, '#f0503c', -50], [68, 17, '#8a63d9', 10], [88, 73, '#2563c9', 25], [78, 83, '#1a7a41', -35]];
 
 export type SceneName = 'day' | 'party' | 'night';
-/** Cảnh nền phía sau mọi màn: ngày (học), tia nắng và giấy màu (thưởng), đêm (đi ngủ). */
+/** Cảnh nền phía sau mọi màn: ngày (trời xanh, bãi cỏ), tia nắng và giấy màu (thưởng), đêm (đi ngủ). */
 export function Scene({ name }: { name: SceneName }) {
   const inside: Record<SceneName, ReactNode> = {
     day: (
       <>
-        <Cloud n={1} /><Cloud n={2} /><Cloud n={3} />
-        <svg className="hills" viewBox="0 0 1024 210" preserveAspectRatio="none">
-          <path d="M0 90Q200-30 430 70T1024 40V210H0z" fill="#a5df7a" /><path d="M0 150Q260 50 560 130T1024 110V210H0z" fill="#7cc957" />
-        </svg>
+        <Cloud n={1} /><Cloud n={2} /><div className="grass" />
       </>
     ),
     party: CONFETTI.map(([x, y, c, r], k) => <i key={k} style={{ left: `${x}%`, top: `${y}%`, background: c, transform: `rotate(${r}deg)` }} />),

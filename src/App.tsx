@@ -12,6 +12,7 @@ import Parent from './screens/Parent';
 import Review from './screens/Review';
 import Mindmap from './screens/Mindmap';
 import Doc from './screens/Doc';
+import Piggy from './screens/Piggy';
 import RecPanel from './screens/RecPanel';
 import { Scene } from './art';
 import { ParentButton } from './ui';
@@ -23,6 +24,7 @@ export type Screen =
   | { name: 'mindmap'; letterId: string; stars: number; step: number }
   | { name: 'reward'; letterId: string; stars: number }
   | { name: 'doc'; docId: string }
+  | { name: 'english'; lessonId: string }
   | { name: 'parent' }
   | { name: 'review'; words: Word[]; lastCompletedAt: number }
   | { name: 'sleep' };
@@ -72,6 +74,7 @@ export default function App() {
       )}
       {s.name === 'reward' && <Reward letterId={s.letterId} stars={s.stars} go={go} />}
       {s.name === 'doc' && <Doc key={s.docId} docId={s.docId} go={go} />}
+      {s.name === 'english' && <Piggy lessonId={s.lessonId} go={go} />}
       {s.name === 'parent' && <Parent go={go} onOpen={() => setSession(0)} onSaved={() => setSession((n) => n + 1)} />}
       {s.name === 'review' && <Review words={s.words} lastCompletedAt={s.lastCompletedAt} go={go} />}
       {s.name === 'sleep' && (

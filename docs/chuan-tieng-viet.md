@@ -100,3 +100,19 @@ Thêm dòng mới mỗi khi phát hiện lỗi. Mỗi lỗi phải có test hồ
 
 - Mọi chuỗi tiếng Việt chuẩn hoá **NFC** khi build. So sánh trong trò Ghép chữ dùng NFC.
 - Không tách dấu thanh thành ký tự tổ hợp riêng trong dữ liệu hiển thị.
+
+## 9. Tab Tiếng Anh
+
+Minh quyết định ngày 23/12/2026: app có thêm tab Tiếng Anh, bài đầu là 7 từ về tiền (trò "Cho heo đất ăn").
+Ngoài hai ngoại lệ về âm thanh dưới đây, tab này không thay đổi luật nào ở mục 1–8.
+
+- **Tách riêng:** bài tiếng Anh chỉ nằm ở tab Tiếng Anh, không chen vào thứ tự bài và trò ôn tập tiếng Việt.
+- **Từ và phiên âm:** lấy từ danh sách Minh đưa, giọng Mỹ. Không tự thêm từ, phiên âm. Không ghi cách đọc tiếng Anh bằng chữ
+  tiếng Việt (kiểu "quó-tờ"), vì bé đang học đọc âm tiếng Việt.
+- **Lời tiếng Việt đi kèm** (dịch, hướng dẫn) theo đúng mục 5 và mục 8.
+- **Âm thanh:** như mục 5: file mp3 tạo sẵn trong `public/audio/en/`, có metadata, có người nghe duyệt. Bản build chỉ hiện bài
+  khi mọi file của bài đã duyệt.
+- **Ngoại lệ về giọng đọc** (Minh chốt ngày 23/12/2026): câu tiếng Anh dùng một giọng Anh Mỹ thống nhất, nên không áp dụng hai ý "một giọng cho
+  toàn bộ app" và "phát âm chuẩn tiếng Việt" của mục 5.
+- **Ngoại lệ về số bản ghi** (Minh chốt ngày 23/12/2026): bài Money và câu hướng dẫn của tab (19 file) chỉ cần 1 bản mỗi câu, không cần 2 bản
+  như mục 5. Vẫn phải có người nghe duyệt từng file. Các yêu cầu khác của mục 5 giữ nguyên.

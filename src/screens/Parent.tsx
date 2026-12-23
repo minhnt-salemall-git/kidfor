@@ -5,7 +5,8 @@ import { setVolume } from '../audio';
 import { startRec, stopRec, type StartResult } from '../rec/recorder';
 import Recordings from './Recordings';
 import { Icon } from '../art';
-import { byId, DIGITS, DOCS, DIGRAPHS, LETTERS, TONE_LESSONS, VAN_LESSONS } from '../content';
+import { SMALL } from '../stations';
+import { byId, DIGITS, DOCS, DIGRAPHS, EN_LESSONS, LETTERS, TONE_LESSONS, VAN_LESSONS } from '../content';
 
 const REC_ERRORS: Partial<Record<StartResult, string>> = {
   insecure: 'Trình duyệt chỉ cho dùng camera khi trang mở bằng địa chỉ https:// hoặc localhost.',
@@ -21,6 +22,8 @@ const REC_ERRORS: Partial<Record<StartResult, string>> = {
 
 type RecMode = 'off' | 'child' | 'both';
 const REC_MODES: [RecMode, string][] = [['off', 'Không ghi hình'], ['child', 'Chỉ ghi bé, không ghi màn hình'], ['both', 'Ghi bé và màn hình bài học']];
+
+const TRAIN_MODES: [number, string][] = [[0, 'Đầy đủ, hiện hết các bài'], [SMALL, `Từng nhóm nhỏ, tối đa ${SMALL} toa mỗi lần (hợp với bé 3–4 tuổi)`]];
 
 /** Câu báo nằm cuối trang cài đặt: cuộn tới, không thì trên màn thấp phụ huynh bấm mà không thấy gì. */
 const showUp = (el: HTMLElement | null) => { el?.scrollIntoView({ block: 'nearest' }); };
@@ -58,24 +61,27 @@ export default function Parent({ go, onOpen, onSaved }: { go: Go; onOpen: () => 
 function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   const [minutes, setMinutes] = useState(15);
   const [volume, setVol] = useState(1);
+  const [cars, setCars] = useState(0);
   const [rec, setRec] = useState<RecMode>('off'); // không nhớ lần trước: mỗi buổi phụ huynh tự chọn ghi
   const [docs, setDocs] = useState(0);
   const [recs, setRecs] = useState(false); // đang xem các bản ghi
   const [busy, setBusy] = useState(false); // đang chờ phụ huynh cho phép camera
   const [recError, setRecError] = useState('');
-  const [stats, setStats] = useState({ done: 0, tones: 0, digraphs: 0, digits: 0, van: 0, stars: 0, reviews: 0 });
+  const [stats, setStats] = useState({ done: 0, tones: 0, digraphs: 0, digits: 0, van: 0, en: 0, stars: 0, reviews: 0 });
 
   useEffect(() => {
     getValue('sessionMinutes').then(setMinutes);
     getValue('volume').then(setVol);
+    getValue('maxCars').then(setCars);
     doneDocs().then((s) => setDocs(DOCS.filter((d) => s.has(d.id)).length));
     Promise.all([db.progress.toArray(), getValue('starsTotal'), db.reviewSessions.filter((s) => !!s.finishedAt).count()])
-      .then(([ps, bonus, reviews]) => setStats({ done: ps.filter((p) => byId(p.letterId)?.kind === 'letter').length, tones: ps.filter((p) => byId(p.letterId)?.kind === 'tone').length, digraphs: ps.filter((p) => byId(p.letterId)?.kind === 'digraph').length, digits: ps.filter((p) => byId(p.letterId)?.kind === 'digit').length, van: ps.filter((p) => byId(p.letterId)?.kind === 'van').length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
+      .then(([ps, bonus, reviews]) => setStats({ done: ps.filter((p) => byId(p.letterId)?.kind === 'letter').length, tones: ps.filter((p) => byId(p.letterId)?.kind === 'tone').length, digraphs: ps.filter((p) => byId(p.letterId)?.kind === 'digraph').length, digits: ps.filter((p) => byId(p.letterId)?.kind === 'digit').length, van: ps.filter((p) => byId(p.letterId)?.kind === 'van').length, en: EN_LESSONS.filter((l) => ps.some((p) => p.letterId === l.id)).length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
   }, []);
 
   const save = async () => {
     await setValue('sessionMinutes', minutes);
     await setValue('volume', volume);
+    await setValue('maxCars', cars);
     setVolume(volume);
     onSaved();
     go({ name: 'picker' }); // không qua home(): phụ huynh vừa cài đặt xong, chưa phải lúc mời bé ôn tập
@@ -95,13 +101,21 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   return (
     <div className="screen settings">
       <h1>Cài đặt</h1>
-      <p>Bé đã tô {stats.done}/{LETTERS.length} chữ, {stats.tones}/{TONE_LESSONS.length} dấu thanh, {stats.digraphs}/{DIGRAPHS.length} chữ ghép, {stats.digits}/{DIGITS.length} chữ số, {stats.van}/{VAN_LESSONS.length} vần,{DOCS.length > 0 && ` ${docs}/${DOCS.length} bài đọc,`} {stats.reviews} lần ôn tập, tổng {stats.stars} ⭐.</p>
+      <p>Bé đã học {stats.done}/{LETTERS.length} chữ, {stats.tones}/{TONE_LESSONS.length} dấu thanh, {stats.digraphs}/{DIGRAPHS.length} chữ ghép, {stats.digits}/{DIGITS.length} chữ số, {stats.van}/{VAN_LESSONS.length} vần,{DOCS.length > 0 && ` ${docs}/${DOCS.length} bài đọc,`}{EN_LESSONS.length > 0 && ` ${stats.en}/${EN_LESSONS.length} bài tiếng Anh,`} {stats.reviews} lần ôn tập, tổng {stats.stars} ⭐.</p>
       <label>Thời gian mỗi phiên: {minutes} phút
         <input type="range" min={5} max={30} step={5} value={minutes} onChange={(e) => setMinutes(+e.target.value)} />
       </label>
       <label>Âm lượng: {Math.round(volume * 100)}%
         <input type="range" min={0} max={1} step={0.1} value={volume} onChange={(e) => setVol(+e.target.value)} />
       </label>
+      <div className="rec-box">
+        <fieldset disabled={busy}>
+          <legend>Đoàn tàu bài học</legend>
+          {TRAIN_MODES.map(([n, text]) => (
+            <label key={n}><input type="radio" name="train" checked={cars === n} onChange={() => setCars(n)} /> {text}</label>
+          ))}
+        </fieldset>
+      </div>
       <div className="rec-box">
         <fieldset disabled={busy}>
           <legend>Ghi hình buổi này</legend>
