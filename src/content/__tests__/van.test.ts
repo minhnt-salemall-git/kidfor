@@ -593,9 +593,8 @@ describe('bài tô vần — nhóm 1 (n, m), nhóm 2 (i, y, o, u), nhóm 3 bài 
       expect(MAP[id].tu, id).toContain(tu);
       expect(MAP[id].nguon, id).toContain(`"${tu}" (Vở luyện viết tr. ${trang}`);
     }
-    // "ếch" / "con ếch" cùng hình: chờ Minh đổi một từ (2026-12-14). Bài 62–79: bảng mới, chờ Minh duyệt (2026-12-22).
-    const CHO_DUYET = ['van-eech', 'van-ieec', 'van-ieen', 'van-ieep', 'van-ieeng', 'van-ieem', 'van-yeen', 'van-ieet', 'van-ieeu', 'van-yeeu',
-      ...VAN_LESSONS.filter((l) => Number(/\d+/.exec(l.upper)![0]) >= 66).map((l) => l.id)];
+    // "ếch" / "con ếch" cùng hình: Minh quyết để ẩn (2026-12-23), chờ từ thay thế.
+    const CHO_DUYET = ['van-eech'];
     for (const [id, e] of Object.entries(MAP)) {
       expect(e.nguon, id).toMatch(/chưa đối chiếu SHS/);
       if (CHO_DUYET.includes(id)) { expect(e.daXacMinh, id).toBe(false); continue; }
