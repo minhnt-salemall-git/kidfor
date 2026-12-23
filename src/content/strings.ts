@@ -32,6 +32,7 @@ export const S = {
   nextLetter: nfc('Chữ tiếp'),
   nextDigit: nfc('Số tiếp'),
   nextRhyme: nfc('Vần tiếp'),
+  parent: nfc('Phụ huynh'),
   sleep: nfc('Mèo con đi ngủ rồi. Hẹn bé lần sau nhé!'),
 };
 

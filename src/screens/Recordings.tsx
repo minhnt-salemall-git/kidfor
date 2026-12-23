@@ -3,6 +3,7 @@ import { fileName, KEEP, type Rec, type ScreenEvent } from '../rec/rec';
 import { deleteRecs, listRecs, recScreen, recVideo, tidyRecs } from '../rec/recDb';
 import { stopRec } from '../rec/recorder';
 import Replay, { findLength } from './Replay';
+import { Icon } from '../art';
 
 const when = (r: Rec) => new Date(r.startedAt).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
 const long = (r: Rec) => { const s = Math.round(r.durationMs / 1000); return `${Math.floor(s / 60)} phút ${s % 60} giây`; };
@@ -28,7 +29,7 @@ export default function Recordings({ onBack }: { onBack: () => void }) {
   if (open) return <Player {...open} onBack={() => setOpen(null)} />;
   return (
     <div className="screen settings">
-      <header><button onClick={onBack} aria-label="Quay lại">⬅</button><h1>Bản ghi</h1></header>
+      <header><button onClick={onBack} aria-label="Quay lại"><Icon name="back" /></button><h1>Bản ghi</h1></header>
       <p>Bản ghi chỉ nằm trong máy này. App giữ {KEEP} bản mới nhất và tự xoá sau 7 ngày.</p>
       {msg && <p role="alert">{msg}</p>}
       {recs?.length === 0 && <p>Chưa có bản ghi nào.</p>}
@@ -72,7 +73,7 @@ function Player({ rec, video, events, onBack }: { rec: Rec; video: Blob; events:
   return (
     <div className={events.length ? 'screen replay' : 'screen settings'}>
       <header>
-        <button onClick={onBack} aria-label="Quay lại">⬅</button>
+        <button onClick={onBack} aria-label="Quay lại"><Icon name="back" /></button>
         <h1>{when(rec)}</h1>
         <button className="primary" onClick={save} disabled={!url}>Lưu vào máy</button>
       </header>

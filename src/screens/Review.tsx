@@ -1,11 +1,12 @@
 // Review after every 5 letters: intro → Nối từ → Tìm từ → Ghép chữ → Nhận quà.
 import { useEffect, useMemo, useState } from 'react';
 import { home, later, type Go } from '../App';
-import { S, type Word } from '../content';
+import { pictureOf, S, type Word } from '../content';
 import { BONUS_STARS, db, finishReview } from '../db';
 import { derange, distractors, shuffle } from '../review';
 import { play } from '../audio';
-import { useFeedback } from '../ui';
+import { Pic, useFeedback } from '../ui';
+import { Cat, Icon, Star } from '../art';
 
 type Game = { words: Word[]; onDone: (mistakes: number) => void };
 const GAMES = ['match', 'find', 'spell'] as const;
@@ -27,8 +28,8 @@ export default function Review({ words, lastCompletedAt, go }: { words: Word[]; 
 
   if (step === -1) return (
     <div className="screen center review">
-      <h1>{S.reviewTitle}</h1>
-      <div className="row">{words.map((w) => <button key={w.id} className="card" onClick={() => sayWord(w)}><span className="big">{w.image}</span>{w.text}</button>)}</div>
+      <div className="says"><Cat /><h1>{S.reviewTitle}</h1></div>
+      <div className="row">{words.map((w) => <button key={w.id} className="card" onClick={() => sayWord(w)}><span className="big"><Pic image={pictureOf(w)} /></span>{w.text}</button>)}</div>
       <div className="row">
         <button onClick={() => { later.review = true; go({ name: 'picker' }); }}>{S.later}</button>
         <button className="primary" onClick={start}>{S.play}</button>
@@ -40,10 +41,10 @@ export default function Review({ words, lastCompletedAt, go }: { words: Word[]; 
   if (step === 2) return <Spell words={words} onDone={onDone} />;
   return (
     <div className="screen center review">
-      <div className="huge pop">🏆</div>
-      <div className="row">{words.map((w) => <span key={w.id} className="sticker">{w.image}</span>)}</div>
-      <h1>+{BONUS_STARS} ⭐ {S.seeYou}</h1>
-      <button className="primary" onClick={() => home(go)}>🏠</button>
+      <Cat face="happy" className="winner pop" />
+      <div className="row">{words.map((w) => <span key={w.id} className="sticker"><Pic image={pictureOf(w)} /></span>)}</div>
+      <h1>+{BONUS_STARS} <Star /> {S.seeYou}</h1>
+      <button className="primary" onClick={() => home(go)} aria-label="Về trang chọn chữ"><Icon name="home" /></button>
     </div>
   );
 }
@@ -55,6 +56,8 @@ function Match({ words, onDone }: Game) {
   const [matched, setMatched] = useState<string[]>([]);
   const [mistakes, setMistakes] = useState(0);
   const [fb, feedback] = useFeedback();
+
+  const mid = (row: number) => ((row + 0.5) / words.length) * 100;
 
   const tapWord = (w: Word) => {
     if (!picked || matched.includes(w.id)) return;
@@ -68,10 +71,14 @@ function Match({ words, onDone }: Game) {
 
   return (
     <div className="screen review">
-      <h1>{S.matchTitle}</h1>
+      <div className="says"><Cat /><h1>{S.matchTitle}</h1></div>
       <div className="columns">
-        <div>{words.map((w) => <button key={w.id} className={`card ${matched.includes(w.id) ? 'ok' : picked === w.id ? 'picked' : ''}`} onClick={() => { setPicked(w.id); sayWord(w); }}><span className="big">{w.image}</span></button>)}</div>
-        <div>{order.map((w) => <button key={w.id} className={`card word ${matched.includes(w.id) ? 'ok' : ''}`} onClick={() => tapWord(w)}>{w.text}</button>)}</div>
+        <div>{words.map((w, k) => <button key={w.id} className={`card ${matched.includes(w.id) ? `ok p${k}` : picked === w.id ? 'picked' : ''}`} onClick={() => { setPicked(w.id); sayWord(w); }}><span className="big"><Pic image={pictureOf(w)} /></span></button>)}</div>
+        {/* Cặp đã nối đúng: cùng một màu và có đường nối. */}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {words.map((w, k) => matched.includes(w.id) && <path key={w.id} className={`p${k}`} d={`M4 ${mid(k)}L96 ${mid(order.indexOf(w))}`} />)}
+        </svg>
+        <div>{order.map((w) => <button key={w.id} className={`card word ${matched.includes(w.id) ? `ok p${words.indexOf(w)}` : ''}`} onClick={() => tapWord(w)}>{w.text}</button>)}</div>
       </div>
       {fb}
     </div>
@@ -95,8 +102,8 @@ function Find({ words, onDone }: Game) {
 
   return (
     <div className="screen center review">
-      <h1><button onClick={() => sayWord(word)}>🔊</button> {word.text}</h1>
-      <div className="row choices">{choices.map((w) => <button key={w.id} className="card" onClick={() => tap(w)}><span className="big">{w.image}</span></button>)}</div>
+      <h1 className="ask"><button className="sun" onClick={() => sayWord(word)} aria-label="Nghe"><Icon name="sound" /></button> <span className="lesson">{word.text}</span></h1>
+      <div className="row choices">{choices.map((w) => <button key={w.id} className="card" onClick={() => tap(w)}><span className="big"><Pic image={pictureOf(w)} /></span></button>)}</div>
       {fb}
     </div>
   );
@@ -128,11 +135,11 @@ function Spell({ words, onDone }: Game) {
 
   return (
     <div className="screen center review">
-      <button className="huge" onClick={() => sayWord(word)}>{word.image}</button>
+      <button className="huge" onClick={() => sayWord(word)} aria-label="Nghe"><Pic image={pictureOf(word)} /></button>
       <div className="row">{target.map((_, k) => <span key={k} className="slot">{typed[k] ?? ''}</span>)}</div>
       <div className="row">
         {tiles.map((ch, k) => <button key={k} className="card word" onClick={() => tap(ch)}>{ch}</button>)}
-        <button onClick={() => setTyped(typed.slice(0, -1))} aria-label="Xoá">⌫</button>
+        <button onClick={() => setTyped(typed.slice(0, -1))} aria-label="Xoá"><Icon name="erase" /></button>
       </div>
       {fb}
     </div>

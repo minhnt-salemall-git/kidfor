@@ -17,6 +17,13 @@ export const MIN_FREE = 200 * 1024 * 1024;
 const MIMES = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'];
 export const pickMime = (supported: (mime: string) => boolean) => MIMES.find(supported) ?? null;
 
+/** Vì sao không mở được camera. `framed` = trang nằm trong khung của app khác (như cửa sổ xem trước của VS Code), `blocked` = trình duyệt đang chặn sẵn nên không hỏi nữa. */
+export type CamError = 'denied' | 'blocked' | 'framed' | 'nocamera' | 'inuse' | 'error';
+export const camError = (name: string, { framed, blocked }: { framed: boolean; blocked: boolean }): CamError =>
+  name === 'NotAllowedError' ? (framed ? 'framed' : blocked ? 'blocked' : 'denied')
+    : name === 'NotFoundError' ? 'nocamera'
+      : name === 'NotReadableError' || name === 'AbortError' ? 'inuse' : 'error';
+
 /** Id các bản phải xoá: quá 7 ngày, hoặc ngoài 5 bản mới nhất. */
 export const toDelete = (recs: Rec[], now: number) =>
   [...recs].sort((a, b) => b.startedAt - a.startedAt).filter((r, k) => k >= KEEP || now - r.startedAt > KEEP_MS).map((r) => r.id);

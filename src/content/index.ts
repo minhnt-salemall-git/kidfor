@@ -222,3 +222,7 @@ export function mindmapBoards(lessonId: string): Board[] {
       : { kind: 'letter', target: l.char, label: l.char, audio: `letters/${l.id}`, words: shown(MAP.chu[lessonId]) };
   return board.words.length ? [board] : [];
 }
+
+/** Tranh của từ khoá: dùng lại tranh đã duyệt trong các sơ đồ (cùng từ); từ chưa có tranh thì giữ emoji. */
+const PICTURES = new Map([...LESSONS, ...VAN_LESSONS].flatMap((l) => mindmapBoards(l.id)).flatMap((b) => b.words).map((w) => [w.text, w.image]));
+export const pictureOf = (w: Word) => PICTURES.get(w.text) ?? w.image;

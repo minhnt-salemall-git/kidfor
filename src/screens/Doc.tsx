@@ -7,6 +7,7 @@ import { docParts } from '../doc';
 import { hush, say } from '../audio';
 import { markDoc } from '../db';
 import { useFeedback } from '../ui';
+import { Icon } from '../art';
 
 export default function Doc({ docId, go }: { docId: string; go: Go }) {
   const d = docById(docId);
@@ -38,14 +39,14 @@ export default function Doc({ docId, go }: { docId: string; go: Go }) {
   return (
     <div className="screen doc">
       <header>
-        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại">⬅</button>
-        <button onClick={() => read(0, d.cau.length)} aria-label="Nghe cả bài">🔊</button>
-        <span className="letter-pair" aria-hidden="true"><small>Bài {d.bai}</small></span>
-      </header>
-      <div className="doc-body">
-        <div className="doc-van">
+        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại"><Icon name="back" /></button>
+        <button className="sun" onClick={() => read(0, d.cau.length)} aria-label="Nghe cả bài"><Icon name="sound" /></button>
+        <div className={d.onTap ? 'doc-van many' : 'doc-van'}>
           {d.van.map((v) => <button key={v} onClick={() => one(`letters/van-${telex(v)}`)}>{v}</button>)}
         </div>
+        <span className="doc-bai" aria-hidden="true">Bài {d.bai}</span>
+      </header>
+      <div className="doc-body">
         {words.length > 0 && (
           <div className="doc-tu">
             {words.map(({ w, v }) => (
@@ -69,7 +70,7 @@ export default function Doc({ docId, go }: { docId: string; go: Go }) {
           </p>
         </div>
       </div>
-      <button className="primary" onClick={finish} disabled={done}>{S.readDone}</button>
+      <button className="primary" onClick={finish} disabled={done}>{S.readDone} <Icon name="check" /></button>
       {fb}
     </div>
   );

@@ -6,11 +6,15 @@ import { derange } from '../review';
 import { drop, hitSlot, marks, REVEAL_MS, ring, type Tone } from '../mindmap';
 import { play } from '../audio';
 import { useFeedback } from '../ui';
+import { Icon } from '../art';
 
 // Sơ đồ có tỉ lệ cố định 160 × 100 để mũi tên SVG và ô HTML dùng chung một hệ toạ độ.
 const W = 160, H = 100;
-const COLORS = ['#f4a36b', '#f2cf4a', '#8fd16a', '#8fd16a', '#f2cf4a', '#f08c8c', '#86bdea', '#86bdea'];
+const COLORS = [['#ff9a6b', '#d9642f'], ['#ffd23f', '#d99a00'], ['#7fd98a', '#3e9e4c'], ['#c3a6ff', '#8a63d9']]; // viền, cạnh dưới
 const pct = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
+
+/** Từ tâm một thẻ đi về hướng (dx, dy): đi bao nhiêu phần đường thì ra khỏi thẻ (nửa rộng hw, nửa cao hh). */
+const leave = (dx: number, dy: number, hw: number, hh: number) => Math.min(hw / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9));
 
 type Drag = { id: string; x: number; y: number; x0: number; y0: number };
 const sayWord = (w: MapWord) => play(`words/${w.id}`);
@@ -55,7 +59,7 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
   const { words } = board;
   const [round, setRound] = useState(0);
   const tray = useMemo(() => derange(words), [words, round]);
-  const nodes = useMemo(() => ring(words.length, 58, 36).map((p) => ({ x: W / 2 + p.x, y: H / 2 + p.y })), [words]);
+  const nodes = useMemo(() => ring(words.length, 62, 37.5).map((p) => ({ x: W / 2 + p.x, y: H / 2 + p.y })), [words]);
   const [placed, setPlaced] = useState<string[]>([]);
   const [picked, setPicked] = useState<string | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -119,11 +123,11 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
   return (
     <div className="screen mm">
       <header>
-        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại">⬅</button>
-        <button onClick={() => play(S.mindmapTitle.audio)} aria-label="Nghe hướng dẫn">🔊</button>
+        <button onClick={() => go({ name: 'picker' })} aria-label="Quay lại"><Icon name="back" /></button>
+        <button className="sun" onClick={() => play(S.mindmapTitle.audio)} aria-label="Nghe hướng dẫn"><Icon name="sound" /></button>
         <h1>{S.mindmapTitle.text}</h1>
         <span className="mm-count">{placed.length} / {words.length}</span>
-        <button onClick={() => { play(S.playAgain.audio); restart(); }}>{S.playAgain.text}</button>
+        <button className="sky" onClick={() => { play(S.playAgain.audio); restart(); }}>{S.playAgain.text}</button>
       </header>
 
       {/* Màn rộng: sơ đồ trên, khay ảnh dưới. Màn nhỏ: khay ảnh thành cột bên phải (styles.css). */}
@@ -133,12 +137,13 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
         <svg viewBox={`0 0 ${W} ${H}`} className="mm-arrows" aria-hidden="true">
           <defs>
             <marker id="mm-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto">
-              <path d="M0 0L10 5L0 10z" fill="#ef3b2d" />
+              <path d="M0 0L10 5L0 10z" fill="#14305a" />
             </marker>
           </defs>
           {nodes.map((n, k) => {
             const [dx, dy] = [n.x - W / 2, n.y - H / 2];
-            return <line key={k} x1={W / 2 + dx * 0.36} y1={H / 2 + dy * 0.36} x2={W / 2 + dx * 0.6} y2={H / 2 + dy * 0.6} markerEnd="url(#mm-head)" />;
+            const a = leave(dx, dy, 18.6, 11.5), b = 1 - leave(dx, dy, 19.3, 14.5); // cỡ thẻ: styles.css .mm-center, .mm-node
+            return <line key={k} x1={W / 2 + dx * a} y1={H / 2 + dy * a} x2={W / 2 + dx * b} y2={H / 2 + dy * b} markerEnd="url(#mm-head)" />;
           })}
         </svg>
 
@@ -161,7 +166,7 @@ export default function Mindmap({ letterId, board, onDone, go }: { letterId: str
         {words.map((w, k) => {
           const done = placed.includes(w.id);
           return (
-            <div key={w.id} data-id={w.id} className={`mm-node ${done ? 'done' : ''}`} style={{ ...pct(nodes[k].x, nodes[k].y), '--c': COLORS[k % COLORS.length] } as React.CSSProperties}
+            <div key={w.id} data-id={w.id} className={`mm-node ${done ? 'done' : ''}`} style={{ ...pct(nodes[k].x, nodes[k].y), '--c': COLORS[k % COLORS.length][0], '--edge': COLORS[k % COLORS.length][1] } as React.CSSProperties}
               onClick={() => tapSlot(w)}>
               <span className="mm-label">
                 {/* Ảnh gợi ý nhỏ: bé chưa đọc được từ nên ghép theo hình. */}

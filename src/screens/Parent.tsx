@@ -1,18 +1,29 @@
 import { useEffect, useState } from 'react';
-import { home, type Go } from '../App';
+import type { Go } from '../App';
 import { db, doneDocs, getValue, setValue } from '../db';
 import { setVolume } from '../audio';
 import { startRec, stopRec, type StartResult } from '../rec/recorder';
 import Recordings from './Recordings';
+import { Icon } from '../art';
 import { byId, DIGITS, DOCS, DIGRAPHS, LETTERS, TONE_LESSONS, VAN_LESSONS } from '../content';
 
 const REC_ERRORS: Partial<Record<StartResult, string>> = {
-  unsupported: 'Máy hoặc trình duyệt này không ghi hình được.',
-  denied: 'Chưa có quyền dùng camera và micro. Bạn cho phép trong cài đặt của trình duyệt rồi thử lại.',
-  nocamera: 'Không tìm thấy camera hoặc micro.',
+  insecure: 'Trình duyệt chỉ cho dùng camera khi trang mở bằng địa chỉ https:// hoặc localhost.',
+  unsupported: 'Trình duyệt này không ghi hình được. Bạn thử mở bằng Chrome, Edge hoặc Safari bản mới.',
+  denied: 'Chưa có quyền dùng camera và micro. Bạn bấm nút ghi lần nữa, rồi chọn “Cho phép” khi trình duyệt hỏi. Nếu trình duyệt không hỏi, bạn xem quyền camera trong cài đặt của máy.',
+  blocked: 'Trình duyệt đang chặn camera hoặc micro của trang này. Bạn bấm biểu tượng bên trái địa chỉ trang, cho phép cả camera và micro, tải lại trang rồi thử lại.',
+  framed: 'Trang đang mở bên trong một ứng dụng khác nên không dùng được camera. Bạn mở địa chỉ này bằng trình duyệt như Chrome.',
+  nocamera: 'Không tìm thấy camera hoặc micro. Máy cần có cả hai.',
+  inuse: 'Camera hoặc micro không chạy. Có thể ứng dụng khác (như Zoom) đang dùng; bạn tắt ứng dụng đó rồi thử lại.',
   full: 'Máy sắp hết chỗ trống. Bạn xoá bớt bản ghi hoặc file khác rồi thử lại.',
-  error: 'Không mở được camera. Có thể ứng dụng khác đang dùng camera.',
+  error: 'Không bắt đầu ghi được. Bạn tải lại trang rồi thử lại.',
 };
+
+type RecMode = 'off' | 'child' | 'both';
+const REC_MODES: [RecMode, string][] = [['off', 'Không ghi hình'], ['child', 'Chỉ ghi bé, không ghi màn hình'], ['both', 'Ghi bé và màn hình bài học']];
+
+/** Câu báo nằm cuối trang cài đặt: cuộn tới, không thì trên màn thấp phụ huynh bấm mà không thấy gì. */
+const showUp = (el: HTMLElement | null) => { el?.scrollIntoView({ block: 'nearest' }); };
 
 const problem = () => [2 + Math.floor(Math.random() * 8), 2 + Math.floor(Math.random() * 8)];
 
@@ -32,11 +43,11 @@ export default function Parent({ go, onOpen, onSaved }: { go: Go; onOpen: () => 
   if (open) return <Settings go={go} onSaved={onSaved} />;
   return (
     <div className="screen center">
-      <header><button onClick={() => home(go)} aria-label="Quay lại">⬅</button></header>
+      <header><button onClick={() => go({ name: 'picker' })} aria-label="Quay lại"><Icon name="back" /></button></header>
       <h1>Dành cho phụ huynh: {a} × {b} = {input || '?'}</h1>
       <div className="keypad">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <button key={n} onClick={() => setInput(input + n)}>{n}</button>)}
-        <button onClick={() => setInput(input.slice(0, -1))} aria-label="Xoá">⌫</button>
+        <button onClick={() => setInput(input.slice(0, -1))} aria-label="Xoá"><Icon name="erase" /></button>
         <button onClick={() => setInput(input + 0)}>0</button>
         <button className="primary" onClick={submit}>OK</button>
       </div>
@@ -47,7 +58,7 @@ export default function Parent({ go, onOpen, onSaved }: { go: Go; onOpen: () => 
 function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   const [minutes, setMinutes] = useState(15);
   const [volume, setVol] = useState(1);
-  const [recScreen, setRecScreen] = useState(1); // 1 = ghi cả màn hình bài học, 0 = chỉ ghi bé
+  const [rec, setRec] = useState<RecMode>('off'); // không nhớ lần trước: mỗi buổi phụ huynh tự chọn ghi
   const [docs, setDocs] = useState(0);
   const [recs, setRecs] = useState(false); // đang xem các bản ghi
   const [busy, setBusy] = useState(false); // đang chờ phụ huynh cho phép camera
@@ -57,7 +68,6 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   useEffect(() => {
     getValue('sessionMinutes').then(setMinutes);
     getValue('volume').then(setVol);
-    getValue('recScreen').then(setRecScreen);
     doneDocs().then((s) => setDocs(DOCS.filter((d) => s.has(d.id)).length));
     Promise.all([db.progress.toArray(), getValue('starsTotal'), db.reviewSessions.filter((s) => !!s.finishedAt).count()])
       .then(([ps, bonus, reviews]) => setStats({ done: ps.filter((p) => byId(p.letterId)?.kind === 'letter').length, tones: ps.filter((p) => byId(p.letterId)?.kind === 'tone').length, digraphs: ps.filter((p) => byId(p.letterId)?.kind === 'digraph').length, digits: ps.filter((p) => byId(p.letterId)?.kind === 'digit').length, van: ps.filter((p) => byId(p.letterId)?.kind === 'van').length, stars: ps.reduce((n, p) => n + p.stars, bonus), reviews }));
@@ -66,16 +76,16 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
   const save = async () => {
     await setValue('sessionMinutes', minutes);
     await setValue('volume', volume);
-    await setValue('recScreen', recScreen);
     setVolume(volume);
     onSaved();
-    home(go);
+    go({ name: 'picker' }); // không qua home(): phụ huynh vừa cài đặt xong, chưa phải lúc mời bé ôn tập
   };
 
   const record = async () => {
+    if (busy) return;
     setBusy(true);
     setRecError('');
-    const r = await startRec(recScreen === 1);
+    const r = await startRec(rec === 'both');
     setBusy(false);
     if (r === 'ok') await save();
     else setRecError(REC_ERRORS[r] ?? '');
@@ -94,16 +104,17 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
       </label>
       <div className="rec-box">
         <fieldset disabled={busy}>
-          <legend>Khi ghi hình</legend>
-          <label><input type="radio" name="rec" checked={recScreen === 1} onChange={() => setRecScreen(1)} /> Ghi bé và màn hình bài học</label>
-          <label><input type="radio" name="rec" checked={recScreen === 0} onChange={() => setRecScreen(0)} /> Chỉ ghi bé, không ghi màn hình</label>
+          <legend>Ghi hình buổi này</legend>
+          {REC_MODES.map(([mode, text]) => (
+            <label key={mode}><input type="radio" name="rec" checked={rec === mode} onChange={() => { setRec(mode); setRecError(''); }} /> {text}</label>
+          ))}
         </fieldset>
-        <button onClick={record} disabled={busy}>🎥 Ghi hình buổi này</button>
         <button onClick={() => setRecs(true)} disabled={busy}>Bản ghi</button>
         <small>Ghi mặt và giọng bé trong lúc học. Video chỉ nằm trong máy này. Khi bạn vào lại trang này, app sẽ dừng ghi.</small>
-        {recError && <small role="alert">{recError}</small>}
       </div>
-      <button className="primary" onClick={save} disabled={busy}>Lưu và quay lại</button>
+      {busy && <p ref={showUp} className="rec-msg" role="status">Đang mở camera. Nếu trình duyệt hỏi, bạn chọn “Cho phép” để dùng camera và micro.</p>}
+      {recError && <p ref={showUp} className="rec-msg bad" role="alert">{recError}</p>}
+      <button className="primary" onClick={rec === 'off' ? save : record} disabled={busy}>{rec === 'off' ? 'Lưu và quay lại' : '🎥 Lưu và bắt đầu ghi'}</button>
     </div>
   );
 }

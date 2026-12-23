@@ -13,6 +13,8 @@ import Review from './screens/Review';
 import Mindmap from './screens/Mindmap';
 import Doc from './screens/Doc';
 import RecPanel from './screens/RecPanel';
+import { Scene } from './art';
+import { ParentButton } from './ui';
 
 export type Go = (s: Screen) => void;
 export type Screen =
@@ -58,6 +60,7 @@ export default function App() {
   const s = screen;
   return (
     <div className="app" onPointerDown={unlockAudio}>
+      <Scene name={s.name === 'sleep' ? 'night' : s.name === 'reward' ? 'party' : 'day'} />
       <RecPanel />
       {s.name === 'picker' && <Picker go={go} />}
       {s.name === 'trace' && <Trace key={s.letterId} letterId={s.letterId} go={go} />}
@@ -72,10 +75,9 @@ export default function App() {
       {s.name === 'parent' && <Parent go={go} onOpen={() => setSession(0)} onSaved={() => setSession((n) => n + 1)} />}
       {s.name === 'review' && <Review words={s.words} lastCompletedAt={s.lastCompletedAt} go={go} />}
       {s.name === 'sleep' && (
-        <div className="screen center">
-          <div className="huge">😴</div>
+        <div className="screen center asleep">
           <h1>{S.sleep}</h1>
-          <button className="corner" onClick={() => go({ name: 'parent' })} aria-label="Phụ huynh">🔒</button>
+          <ParentButton className="corner" onClick={() => go({ name: 'parent' })} />
         </div>
       )}
     </div>

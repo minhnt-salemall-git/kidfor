@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clockText, drifted, elapsed, enoughSpace, fileName, fileType, grow, KEEP, KEEP_MS, MAX_MS, MIN_FREE, pauseClock, pickMime, RATE, resumeClock, screenTime, toDelete, type Rec } from './rec';
+import { clockText, drifted, elapsed, enoughSpace, fileName, fileType, grow, camError, KEEP, KEEP_MS, MAX_MS, MIN_FREE, pauseClock, pickMime, RATE, resumeClock, screenTime, toDelete, type Rec } from './rec';
 
 const NOW = new Date(2026, 11, 23, 19, 5).getTime();
 const rec = (id: string, ageMs: number): Rec => ({ id, startedAt: NOW - ageMs, durationMs: 1000, mime: 'video/mp4', bytes: 1 });
@@ -10,6 +10,21 @@ describe('ghi hình: chọn định dạng', () => {
     expect(pickMime(() => true)).toMatch(/^video\/mp4/);
     expect(pickMime((m) => m.startsWith('video/webm'))).toMatch(/^video\/webm/);
     expect(pickMime(() => false)).toBeNull();
+  });
+});
+
+describe('ghi hình: vì sao không mở được camera', () => {
+  const at = { framed: false, blocked: false };
+  it('phân biệt vừa từ chối, trình duyệt đang chặn, và trang nằm trong khung của app khác', () => {
+    expect(camError('NotAllowedError', at)).toBe('denied');
+    expect(camError('NotAllowedError', { ...at, blocked: true })).toBe('blocked');
+    expect(camError('NotAllowedError', { framed: true, blocked: true })).toBe('framed');
+  });
+  it('không có camera, camera đang bận, lỗi khác', () => {
+    expect(camError('NotFoundError', at)).toBe('nocamera');
+    expect(camError('NotReadableError', at)).toBe('inuse');
+    expect(camError('AbortError', at)).toBe('inuse');
+    expect(camError('TypeError', at)).toBe('error');
   });
 });
 

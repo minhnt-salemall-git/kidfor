@@ -1,12 +1,20 @@
 // Ghi mặt và giọng bé bằng camera, micro của máy; nếu phụ huynh chọn thì ghi cả màn hình bài học và chỗ chạm bằng rrweb (web trên máy tính bảng không quay màn hình được). Chỉ phụ huynh bật (screens/Parent.tsx); không có gì được gửi đi đâu.
 import { mixWith } from '../audio';
-import { elapsed, enoughSpace, grow, MAX_MS, pauseClock, pickMime, RATE, resumeClock, screenTime, SLICE_MS, type Clock, type Rec, type ScreenEvent } from './rec';
+import { camError, elapsed, enoughSpace, grow, MAX_MS, pauseClock, pickMime, RATE, resumeClock, screenTime, SLICE_MS, type CamError, type Clock, type Rec, type ScreenEvent } from './rec';
 import { packScreen, saveChunk, tidyRecs } from './recDb';
 
-export type StartResult = 'ok' | 'busy' | 'unsupported' | 'denied' | 'nocamera' | 'full' | 'error';
+export type StartResult = 'ok' | 'busy' | 'insecure' | 'unsupported' | 'full' | CamError;
 
 /** Buổi đang ghi. Mỗi lần đổi trạng thái là một object mới, để màn hình biết mà vẽ lại. */
 type Live = { cam: MediaStream; paused: boolean; clock: Clock; mr: MediaRecorder; stop: () => void; limit: (ms: number | null) => void; snapshot: () => void };
+/** Trình duyệt đang chặn sẵn camera hoặc micro cho trang này? (trình duyệt cũ không trả lời được thì coi như không) */
+async function isBlocked() {
+  try {
+    const all = await Promise.all(['camera', 'microphone'].map((name) => navigator.permissions.query({ name: name as PermissionName })));
+    return all.some((p) => p.state === 'denied');
+  } catch { return false; }
+}
+
 let live: Live | null = null;
 let starting = false;
 let closing = Promise.resolve(true); // xong khi đoạn cuối của bản vừa dừng đã lưu; false = có đoạn không lưu được
@@ -40,7 +48,7 @@ export function togglePause() {
 /** Bắt đầu ghi. `withScreen` = ghi cả màn hình bài học, không thì chỉ ghi mặt và giọng bé. */
 export async function startRec(withScreen: boolean): Promise<StartResult> {
   if (live || starting) return 'busy';
-  // Trang không mở qua https/localhost thì trình duyệt không có mediaDevices.
+  if (!isSecureContext) return 'insecure'; // không mở qua https/localhost thì trình duyệt không cho dùng camera
   const mime = navigator.mediaDevices && window.MediaRecorder ? pickMime((m) => MediaRecorder.isTypeSupported(m)) : null;
   if (!mime) return 'unsupported';
   starting = true;
@@ -63,8 +71,8 @@ export async function startRec(withScreen: boolean): Promise<StartResult> {
     return 'ok';
   } catch (e) {
     release();
-    const name = (e as Error).name;
-    return name === 'NotAllowedError' ? 'denied' : name === 'NotFoundError' ? 'nocamera' : 'error';
+    console.warn('Không bắt đầu ghi hình được:', e);
+    return camError((e as Error).name, { framed: window.self !== window.top, blocked: await isBlocked() });
   } finally {
     starting = false;
   }
