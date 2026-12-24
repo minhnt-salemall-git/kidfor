@@ -36,7 +36,8 @@ export default function Picker({ go }: { go: Go }) {
   const setTab = (t: Tab) => { pickerTab.current = t; setTabState(t); };
   useEffect(() => {
     Promise.all([db.progress.toArray(), doneDocs(), getValue('maxCars')])
-      .then(([ps, read, max]) => setData({ progress: new Map(ps.map((p) => [p.letterId, p])), read, max }));
+      .then(([ps, read, max]) => setData({ progress: new Map(ps.map((p) => [p.letterId, p])), read, max }))
+      .catch(() => setData({ progress: new Map(), read: new Set(), max: 0 })); // không đọc được bộ nhớ máy: vẫn hiện đủ bài
   }, []);
 
   const done = data && (tab === 'doc' ? data.read : data.progress);

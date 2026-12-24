@@ -146,16 +146,17 @@ header h1 { flex: 1; text-align: center; }
 .tile::after { right: calc(12 * var(--u)); }
 .tile .window { flex: none; height: calc(69 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(4.5 * var(--u)); background: linear-gradient(#fff 65%, #eef4fa); border-radius: calc(19 * var(--u)) calc(19 * var(--u)) 0 0; }
 .tile .char { font-family: var(--lesson); font-size: calc(43 * var(--u)); line-height: 1.12; }
-.tile .char.mid { font-size: calc(34 * var(--u)); line-height: 1.4; }
+.tile .char.mid { font-size: calc(31 * var(--u)); line-height: 1.5; }
 .tile .char.long { font-size: calc(27 * var(--u)); line-height: 1.6; }
 .tile.en { --c: #f77fa6; --edge: #d2557f; --rim: #96305a; }
 .tile.en .upper { font-size: calc(14 * var(--u)); padding-bottom: calc(10 * var(--u)); } /* chân chữ y không chạm bánh xe */
 .pig-icon { width: calc(66 * var(--u)); height: calc(48 * var(--u)); }
 .pg-happy { display: none; }
-.tile.doc .char { font-size: calc(17 * var(--u)); line-height: 1.25; }
+.tile.doc .char { font-size: calc(16 * var(--u)); line-height: 1.25; }
 /* Chữ hoa, tên dấu, tên số cũng là chữ bé học: cùng phông với chữ chính. Viền chữ mảnh màu đậm để đọc rõ trên nền màu. */
 .tile .upper { flex: 1; display: grid; place-items: center; padding-bottom: calc(10 * var(--u)); font-family: var(--lesson); font-size: calc(13 * var(--u)); line-height: 1; color: var(--on); text-shadow: 0 0 1px var(--rim), 0 calc(0.8 * var(--u)) 0 var(--rim), 0 0 calc(2 * var(--u)) var(--rim); white-space: nowrap; }
-.tile.letter .upper, .tile.digraph .upper { padding-bottom: calc(6 * var(--u)); font-size: calc(15.5 * var(--u)); } /* chữ hoa không có đuôi; các nhãn khác đặt cao hơn để bánh xe không che đuôi y, g */
+.tile.letter .upper, .tile.digraph .upper { padding-bottom: calc(6 * var(--u)); font-size: calc(15.5 * var(--u)); } /* nhãn ngắn, nằm giữa hai bánh xe; các nhãn khác đặt cao hơn để bánh xe không che đuôi y, g */
+.tile.digit .upper { padding-bottom: calc(12 * var(--u)); }
 .tile.tone .upper { font-size: calc(12 * var(--u)); text-shadow: none; }
 .tile .stars { font-size: calc(12 * var(--u)); }
 .tile .star { stroke: none; }
@@ -392,7 +393,17 @@ header h1 { flex: 1; text-align: center; }
   .picker .says { visibility: hidden; }
   .picker .tabs { margin: calc(-54px - 0.6rem) 132px 0 66px; }
 }
-@media (max-width: 480px) { .picker header .cat { display: none; } } /* nhường chỗ cho tiêu đề; đầu tàu đã có mèo con */
+@media (orientation: landscape) and (max-width: 700px) { .picker .tabs .en { padding-inline: 0.4rem; } .picker .tabs .pig-icon { display: none; } } /* năm tab nằm giữa hai nút đầu trang */
+/* Điện thoại dọc: nhường chỗ cho tiêu đề (đầu tàu đã có mèo con). */
+@media (max-width: 480px) {
+  .picker header { gap: 0.5rem; }
+  .picker header .cat { display: none; }
+  .picker header button.parent { flex-direction: column; gap: 0; font-size: 0.85rem; }
+  /* Năm tab bằng nhau: hình mẫu trên, chữ dưới. */
+  .picker .tabs button { flex: 1 1 0; flex-direction: column; gap: 0; min-height: 60px; padding: 0 0 6px; font-size: min(0.95rem, 3.6vw); }
+  .picker .tabs .tab-sample { display: grid; place-items: center; height: 1.7rem; margin: 0; font-size: 1.35rem; }
+  .picker .tabs .en .pig-icon { display: block; width: 2.1rem; height: 1.6rem; }
+}
 /* Điện thoại dọc: chữ mẫu một hàng, sáu màu một hàng. */
 @media (orientation: portrait) and (max-width: 600px) {
   .stations { flex-wrap: wrap; }
@@ -635,7 +646,7 @@ header h1 { flex: 1; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ready .pg-slot, .pg-body, .pg-fall, .pg-tray .help svg { animation: none; }
+  .ready .pg-slot, .pg-body.jump, .pg-body.no, .pg-fall, .pg-tray .help svg { animation: none; }
   .pg-tray .help { background: rgb(255 255 255 / 0.6); }
   .tile.current, .pop, .train, .puff, .paw, .twinkle, .hint { animation: none; }
   .passing { display: none; }
