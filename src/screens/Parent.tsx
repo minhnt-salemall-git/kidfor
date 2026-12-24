@@ -23,7 +23,8 @@ const REC_ERRORS: Partial<Record<StartResult, string>> = {
 type RecMode = 'off' | 'child' | 'both';
 const REC_MODES: [RecMode, string][] = [['off', 'Không ghi hình'], ['child', 'Chỉ ghi bé, không ghi màn hình'], ['both', 'Ghi bé và màn hình bài học']];
 
-const TRAIN_MODES: [number, string][] = [[0, 'Đầy đủ, hiện hết các bài'], [SMALL, `Từng nhóm nhỏ, tối đa ${SMALL} toa mỗi lần (hợp với bé 3–4 tuổi)`]];
+/** Độ tuổi quyết định số toa mỗi lần (maxCars). Chỉ lưu số toa, không lưu tuổi của bé. */
+const AGES: [number, string][] = [[SMALL, `3–4 tuổi: từng nhóm nhỏ, tối đa ${SMALL} bài mỗi lần`], [0, '5–6 tuổi: hiện đủ các bài']];
 
 /** Câu báo nằm cuối trang cài đặt: cuộn tới, không thì trên màn thấp phụ huynh bấm mà không thấy gì. */
 const showUp = (el: HTMLElement | null) => { el?.scrollIntoView({ block: 'nearest' }); };
@@ -110,8 +111,8 @@ function Settings({ go, onSaved }: { go: Go; onSaved: () => void }) {
       </label>
       <div className="rec-box">
         <fieldset disabled={busy}>
-          <legend>Đoàn tàu bài học</legend>
-          {TRAIN_MODES.map(([n, text]) => (
+          <legend>Độ tuổi của bé</legend>
+          {AGES.map(([n, text]) => (
             <label key={n}><input type="radio" name="train" checked={cars === n} onChange={() => setCars(n)} /> {text}</label>
           ))}
         </fieldset>
