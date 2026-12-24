@@ -71,6 +71,11 @@ export const VOICES: Record<string, { service: string; name: string; short: stri
   'lan-cham': { service: 'speecher.org', name: 'Lan', short: 'Lan', label: 'Lan (chậm 85%)',
     xuLy: 'fade vào 30 ms, fade ra 40 ms cuối, thêm 180 ms lặng cuối rồi chậm còn 85% (giữ cao độ, lặng thành ~212 ms), loudnorm −16 LUFS, mono 24 kHz 96 kbps; không cắt khoảng lặng đầu' },
   universal: { service: 'speecher.org', name: 'Vietnamese (Universal)', short: 'Universal', label: 'Universal (gốc)' },
+  // Tab Tiếng Anh: giọng Anh-Anh của speecher.org (tl=en trùng từng byte với tl=en-GB, kiểm 2026-12-24). Gốc ở audio-src/tts/english/.
+  'english-xl': { service: 'speecher.org', name: 'British (Received Pronunciation)', short: 'British', label: 'Anh-Anh (đã xử lý)',
+    xuLy: 'fade vào 30 ms, fade ra 40 ms cuối, thêm 180 ms lặng cuối, loudnorm −16 LUFS, mono 24 kHz 96 kbps; không cắt khoảng lặng đầu' },
+  'english-cham': { service: 'speecher.org', name: 'British (Received Pronunciation)', short: 'British', label: 'Anh-Anh (chậm 85%)',
+    xuLy: 'fade vào 30 ms, fade ra 40 ms cuối, thêm 180 ms lặng cuối rồi chậm còn 85% (giữ cao độ, lặng thành ~212 ms), loudnorm −16 LUFS, mono 24 kHz 96 kbps; không cắt khoảng lặng đầu' },
 };
 
 /** Giọng của file đang dùng: theo đường dẫn audio-src/tts/<giọng>/ trong nguồn, nếu không thì theo "(Lan)" trong người đọc. */
