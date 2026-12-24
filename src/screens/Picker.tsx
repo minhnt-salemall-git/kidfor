@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent, type ReactNode, type WheelEvent } from 'react';
 import type { Go } from '../App';
-import { DOCS, EN_LESSONS, S, type Line } from '../content';
+import { DOCS, EN_LESSONS, S, type EnLesson, type Line } from '../content';
 import { db, doneDocs, getValue, type Progress } from '../db';
 import { say } from '../audio';
 import { findPage, groupsOf, nextLesson, openPage, SMALL, type Tab } from '../stations';
@@ -8,6 +8,13 @@ import { isRecording, onRecording } from '../rec/recorder';
 import { ParentButton, Stars } from '../ui';
 import { Cat, Crown, Icon, Loco, Star } from '../art';
 import { PigIcon } from '../money';
+import { PhonicsIcon } from '../phonicsArt';
+import { ButterflyIcon } from '../butterflyArt';
+import { BookCover } from '../bookArt';
+
+/** Hình trên toa của bài tiếng Anh, theo trò của bài; bài sách thì là bìa sách. */
+const EN_ICON: Record<Exclude<EnLesson['game'], 'book'>, ReactNode> = { money: <PigIcon />, phonics: <PhonicsIcon />, mindmap: <ButterflyIcon /> };
+const enIcon = (l: EnLesson) => (l.book ? <span className="bk-icon"><BookCover book={l.book} /></span> : l.game !== 'book' && EN_ICON[l.game]);
 
 /** Tab và ga đang mở — nhớ qua các màn (quay lại từ bài vần thì về đúng tab Vần).
  *  `at` = ga bé tự chọn (id nhóm, số ga); không có thì ga đi theo bài đang học. */
@@ -142,17 +149,20 @@ export default function Picker({ go }: { go: Go }) {
                 return (
                   <Fragment key={c.id}>
                     <i className="hook" />
-                    <button className={`tile ${'cau' in c ? 'doc' : c.kind} ${state}`}
+                    <button className={`tile ${'cau' in c ? 'doc' : c.kind} ${state} ${!('cau' in c) && c.kind === 'en' && c.title.length > 16 ? 'wide' : ''}`}
                       onClick={() => go('cau' in c ? { name: 'doc', docId: c.id } : c.kind === 'en' ? { name: 'english', lessonId: c.id } : { name: 'trace', letterId: c.id })}>
                       {state === 'best' && <Crown />}
                       {state === 'current' && <span className="now">{S.learning}</span>}
                       <span className="window">
                         {'cau' in c
                           ? <><span className="char">{c.ten}</span>{done.has(c.id) && <span className="stars" role="img" aria-label="đã đọc"><Star /></span>}</>
-                          : c.kind === 'en' ? <><PigIcon /><Stars n={stars} /></>
+                          : c.kind === 'en' ? <>{enIcon(c)}<Stars n={stars} /></>
                           : <><span className={`char ${c.char.length > 3 ? 'long' : c.char.length > 2 ? 'mid' : ''}`}>{c.char}</span><Stars n={stars} /></>}
                       </span>
-                      <span className="upper">{'cau' in c ? `Bài ${c.bai}` : c.kind === 'en' ? c.title : c.upper}</span>
+                      {/* Tên bài tiếng Anh dài (vd. "Hello, Butterfly"): --len cho CSS thu nhỏ chữ để nhãn một dòng vừa toa. */}
+                      <span className="upper" style={!('cau' in c) && c.kind === 'en' ? { '--len': c.title.length } as CSSProperties : undefined}>
+                        {'cau' in c ? `Bài ${c.bai}` : c.kind === 'en' ? c.title : c.upper}
+                      </span>
                     </button>
                   </Fragment>
                 );

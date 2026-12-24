@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { db, getValue } from './db';
 import { inLessonOrder, pendingReview } from './review';
-import { byId, lessonIndex, mindmapBoards, S, type Word } from './content';
+import { byId, EN_LESSONS, lessonIndex, mindmapBoards, S, type Word } from './content';
 import { setVolume, unlockAudio } from './audio';
 import { stopRec } from './rec/recorder';
 import { tidyRecs } from './rec/recDb';
@@ -13,6 +13,9 @@ import Review from './screens/Review';
 import Mindmap from './screens/Mindmap';
 import Doc from './screens/Doc';
 import Piggy from './screens/Piggy';
+import Phonics from './screens/Phonics';
+import EnMindmap from './screens/EnMindmap';
+import EnBook from './screens/EnBook';
 import RecPanel from './screens/RecPanel';
 import { Scene } from './art';
 import { ParentButton } from './ui';
@@ -40,6 +43,15 @@ export async function home(go: Go, otherwise: Screen = { name: 'picker' }) {
   // The 5 words are shown in lesson order, not completion order (chuẩn mục 6).
   const words = due && inLessonOrder(due.map((p) => p.letterId), lessonIndex).map((id) => byId(id).word);
   go(due && words ? { name: 'review', words, lastCompletedAt: due[4].completedAt } : otherwise);
+}
+
+/** Mở trò của bài tiếng Anh. Bài không có trong danh sách (vd. bản build đang ẩn vì chưa duyệt ghi âm) thì về màn chọn bài, không mở nhầm trò. */
+function English({ lessonId, go }: { lessonId: string; go: Go }) {
+  const lesson = EN_LESSONS.find((l) => l.id === lessonId), game = lesson?.game;
+  useEffect(() => { if (!game) go({ name: 'picker' }); }, [game]);
+  return game === 'phonics' ? <Phonics lessonId={lessonId} go={go} /> : game === 'mindmap' ? <EnMindmap lessonId={lessonId} go={go} />
+    : game === 'book' && lesson?.book ? <EnBook key={lessonId} lessonId={lessonId} book={lesson.book} go={go} />
+    : game === 'money' ? <Piggy lessonId={lessonId} go={go} /> : null;
 }
 
 export default function App() {
@@ -74,7 +86,7 @@ export default function App() {
       )}
       {s.name === 'reward' && <Reward letterId={s.letterId} stars={s.stars} go={go} />}
       {s.name === 'doc' && <Doc key={s.docId} docId={s.docId} go={go} />}
-      {s.name === 'english' && <Piggy lessonId={s.lessonId} go={go} />}
+      {s.name === 'english' && <English lessonId={s.lessonId} go={go} />}
       {s.name === 'parent' && <Parent go={go} onOpen={() => setSession(0)} onSaved={() => setSession((n) => n + 1)} />}
       {s.name === 'review' && <Review words={s.words} lastCompletedAt={s.lastCompletedAt} go={go} />}
       {s.name === 'sleep' && (

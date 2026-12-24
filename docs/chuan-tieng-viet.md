@@ -107,12 +107,57 @@ Minh quyết định ngày 23/12/2026: app có thêm tab Tiếng Anh, bài đầ
 Ngoài hai ngoại lệ về âm thanh dưới đây, tab này không thay đổi luật nào ở mục 1–8.
 
 - **Tách riêng:** bài tiếng Anh chỉ nằm ở tab Tiếng Anh, không chen vào thứ tự bài và trò ôn tập tiếng Việt.
-- **Từ và phiên âm:** lấy từ danh sách Minh đưa, giọng Mỹ. Không tự thêm từ, phiên âm. Không ghi cách đọc tiếng Anh bằng chữ
-  tiếng Việt (kiểu "quó-tờ"), vì bé đang học đọc âm tiếng Việt.
+- **Từ và phiên âm:** lấy nguyên văn từ danh sách Minh đưa (bài Money ghi phiên âm kiểu Mỹ, bài ck · qu và Hello, Butterfly kiểu Anh); bài sách Raz-Kids thì lấy nguyên văn từ sách Minh đưa).
+  Không tự thêm từ, phiên âm. Không ghi cách đọc tiếng Anh bằng chữ tiếng Việt (kiểu "quó-tờ"), vì bé đang học đọc âm tiếng Việt.
 - **Lời tiếng Việt đi kèm** (dịch, hướng dẫn) theo đúng mục 5 và mục 8.
 - **Âm thanh:** như mục 5: file mp3 tạo sẵn trong `public/audio/en/`, có metadata, có người nghe duyệt. Bản build chỉ hiện bài
   khi mọi file của bài đã duyệt.
-- **Ngoại lệ về giọng đọc** (Minh chốt ngày 23/12/2026): câu tiếng Anh dùng một giọng Anh Mỹ thống nhất, nên không áp dụng hai ý "một giọng cho
-  toàn bộ app" và "phát âm chuẩn tiếng Việt" của mục 5.
+- **Ngoại lệ về giọng đọc** (Minh chốt ngày 23/12/2026, đổi ngày 24/12/2026): câu tiếng Anh dùng một giọng **Anh-Anh** thống nhất
+  (speecher.org, giọng British — Received Pronunciation, `tl=en-GB`), nên không áp dụng hai ý "một giọng cho toàn bộ app" và
+  "phát âm chuẩn tiếng Việt" của mục 5. Tạo file mới thì gọi rõ `tl=en-GB`.
+  - Ngày 23/12 ghi là giọng Mỹ, nhưng ghi nhầm: kiểm ngày 24/12, các file tạo với `tl=en` trùng từng byte với `tl=en-GB` và khác `tl=en-US`.
+    Cả tab đã là giọng Anh-Anh từ đầu, không phải tạo lại file nào.
+  - Bài Money ghi phiên âm kiểu Mỹ (quarter /ˈkwɔːrtər/, dollar /ˈdɑːlər/) và nói về tiền Mỹ, trong khi 18 file đã duyệt đọc giọng Anh-Anh.
+    Minh chốt ngày 24/12/2026: để nguyên cả phiên âm lẫn âm thanh.
 - **Ngoại lệ về số bản ghi** (Minh chốt ngày 23/12/2026): bài Money và câu hướng dẫn của tab (19 file) chỉ cần 1 bản mỗi câu, không cần 2 bản
   như mục 5. Vẫn phải có người nghe duyệt từng file. Các yêu cầu khác của mục 5 giữ nguyên.
+- **Hai bản cho bài ck · qu và Hello, Butterfly** (Minh chốt ngày 24/12/2026, để Claude tạo): 26 file, mỗi câu 2 bản cùng giọng theo đúng mục 5
+  (hai thiết lập): bản thường `audio-src/tts/english-xl/` (đang dùng) và bản chậm 85% `audio-src/tts/english-cham/`. Người duyệt nghe cả hai
+  ở `#duyet`, chọn bản, rồi đánh dấu "Đã so sánh 2 bản".
+- **Bài ck · qu** (Minh yêu cầu ngày 24/12/2026, theo Oxford Phonics World 4, Unit 5): 4 từ duck, rocket (ck) và queen, quilt (qu). Từ, phiên âm,
+  nghĩa tiếng Anh chép nguyên văn từ danh sách Minh đưa. Trò chỉ hỏi chữ (ck hay qu), không đọc riêng âm /k/, /kw/, vì TTS không đọc âm rời đáng tin.
+  Phiên âm rocket /ˈrɒk.ɪt/ kiểu Anh, khớp giọng đọc: giữ nguyên (Minh chốt 24/12/2026).
+  Minh đồng ý ngày 24/12/2026: giữ miếng chữ "qu" như hiện tại dù trùng chữ ghép "qu" của tiếng Việt; nghĩa tiếng Việt "chăn bông" (quilt),
+  "nữ hoàng" (queen); hai câu Claude viết "Find the missing letters!" và "Hooray! You did it!".
+- **Bài Hello, Butterfly** (Minh yêu cầu ngày 24/12/2026, chủ đề "Hello, Butterfly", trò làm sơ đồ tư duy): 7 từ big, small, red, green, spotted,
+  striped, new. Từ, nghĩa tiếng Anh và hai phiên âm (spotted, striped) chép nguyên văn từ danh sách Minh đưa. Bé kéo thẻ từ vào một trong 4 nhánh
+  quanh chủ đề. Tên nhánh bằng tiếng Việt (To, nhỏ · Màu sắc · Chấm, sọc · Mới), vì bé 4–6 tuổi chưa đọc được tiếng Anh.
+  Bướm của big, small, spotted, striped cùng một màu (tím), để màu không kéo bé vào nhầm nhánh "Màu sắc".
+  Minh chốt ngày 24/12/2026:
+  - Giữ cách chia và tên 4 nhánh do Claude đề xuất, kể cả nhánh "Mới" chỉ có 1 từ.
+  - Phiên âm giữ nguyên danh sách: chỉ spotted /ˈspɒtɪd/ và striped /straɪpt/ (kiểu Anh, khớp giọng đọc). Không thêm phiên âm cho từ khác; trò không hiện phiên âm.
+  - Nghĩa tiếng Việt: big "to, lớn", small "nhỏ", red "màu đỏ", green "màu xanh lá", spotted "có chấm", striped "có sọc", new "mới".
+  - Giữ hình "new" là bướm vừa chui khỏi kén.
+  - Đồng ý các câu Claude viết: "Hello, Butterfly!", "Let's make a mind map!", "Bé kéo thẻ vào đúng nhánh nhé!", "Hoan hô, bé đã làm xong sơ đồ tư duy!".
+  - Tên toa đổi thành "Hello, Butterfly", cho khớp chủ đề.
+- **Sách Raz-Kids Level A** (Minh giao ngày 24/12/2026: 9 cuốn trong `docs/Razkids Level A-K2/` và giáo án 20 buổi của Fly English Group).
+  Mỗi cuốn một toa, hai bước (Minh chọn ngày 24/12/2026): **Đọc sách** (giáo án: "Read, correct pronunciation, discuss together") rồi
+  **Sơ đồ** ("Make mindmap and presentation"): tên sách ở giữa, mỗi trang một nhánh, bé kéo hình vào đúng chữ; xong thì "Thuyết trình":
+  app đọc lại tên sách và từng câu, chừa lúc cho bé nói theo. Đợt đầu làm 2 cuốn: Carlos Goes to School, Spring Weather.
+  - Tên sách và câu từng trang chép nguyên văn từ bản PDF. Từ chính của trang là danh từ cuối câu (backpack, fog…).
+  - Sách không có phiên âm nên không ghi phiên âm. Hình tự vẽ, không lấy tranh hay ảnh của sách.
+  - Âm thanh: 45 file mới (tên sách, câu, từng từ trong câu, "Let's read!"), giọng Anh-Anh `tl=en-GB`, mỗi câu 2 bản như bài Butterfly
+    (bản thường `audio-src/tts/english-xl/`, bản chậm 85% `audio-src/tts/english-cham/`). Chạm từng chữ thì đọc riêng từ đó,
+    kể cả "I", "get", "my", "the", "come", "comes": TTS đọc từ rời có thể khác khi đọc trong câu, người duyệt nghe kỹ.
+  - `TODO(chuan)`: nghĩa tiếng Việt Claude viết, chờ Minh duyệt: backpack "ba lô", pencils "bút chì", ruler "thước kẻ", eraser "cục tẩy",
+    crayons "bút sáp màu", sweater "áo len", sister "em gái" (tranh sách vẽ em nhỏ hơn Carlos; hay "chị gái"?), lunch "bữa trưa", hug "cái ôm",
+    ride "chuyến xe" (hay "được chở đi"?); fog "sương mù", clouds "mây", storm "cơn bão" (hay "cơn giông"?), rain "mưa", wind "gió",
+    sun "mặt trời", flowers "hoa", spring "mùa xuân".
+  - `TODO(chuan)`: câu Claude viết, chờ Minh duyệt: "Let's read!"; tiếng Việt: "Đọc sách", "Sơ đồ", "Bé nghe rồi đọc theo nhé! Chạm vào chữ
+    để nghe lại.", "Làm sơ đồ", "Bé kéo hình vào đúng chữ nhé!", "Thuyết trình", "Bé nói theo nhé!", "Dừng".
+  - Bài Hello, Butterfly và Money giữ trò cũ; chưa thêm bước đọc sách cho hai cuốn này.
+  - Cuốn thứ ba, He Runs (Minh giao ngày 24/12/2026), làm theo đúng khung trên: 8 trang "He runs to the bus." … "He runs home.".
+    Thêm 20 file âm thanh ("the" dùng chung với Spring Weather).
+  - `TODO(chuan)`: nghĩa tiếng Việt của He Runs, Claude viết, chờ Minh duyệt: bus "xe buýt", train "tàu hoả", boat "thuyền", plane "máy bay",
+    school "trường học", store "cửa hàng" (tranh sách là hiệu sách; hay ghi "hiệu sách"?), pool "bể bơi", home "nhà" (câu "He runs home."
+    là "chạy về nhà"; hay ghi "về nhà"?).
